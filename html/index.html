@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>游戏数值策划完全教程</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item active" >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">游戏数值策划完全教程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第1章：战斗数值系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第2章：角色成长与等级系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第3章：装备与道具系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第4章：技能与天赋树系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第5章：游戏经济系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第6章：抽卡与掉落系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第7章：商业化数值设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第8章：PVP平衡性设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第9章：匹配与排位系统</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第10章：组队与社交系统数值</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第11章：跨系统平衡与复杂度控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="_1">游戏数值策划完全教程</h1>
+<h2 id="_2">课程简介</h2>
+<p>本教程面向资深工程师和AI科学家，系统性地介绍游戏数值策划的理论基础、实践方法和前沿技术。从街机游戏的简单数值系统到《原神》等大型游戏的复杂经济体系，本课程涵盖了游戏数值设计的方方面面。</p>
+<h3 id="_3">学习目标</h3>
+<ul>
+<li>掌握游戏数值系统的设计原理和数学模型</li>
+<li>学会系统性地调试和解决平衡性问题</li>
+<li>理解玩家心理学在数值设计中的应用</li>
+<li>掌握现代AI/ML技术在游戏平衡中的应用</li>
+<li>熟悉上线运营中的数值管理策略</li>
+</ul>
+<h3 id="_4">课程特色</h3>
+<ul>
+<li>大量实际案例分析，包括成功经验和失败教训</li>
+<li>每章配备6-8道练习题，包含基础题和挑战题</li>
+<li>系统性的平衡问题调试方法论</li>
+<li>涵盖最新的机器学习和数据分析技术</li>
+</ul>
+<hr />
+<h2 id="_5">第一部分：基础系统</h2>
+<h3 id="1"><a href="chapter1.html">第1章：战斗数值系统</a></h3>
+<p><strong>核心内容：</strong> 伤害公式设计、属性体系、战斗节奏控制</p>
+<ul>
+<li>基础伤害公式：加法vs乘法模型</li>
+<li>属性克制与相性系统</li>
+<li>暴击、闪避等概率机制</li>
+<li>技能冷却与资源消耗平衡</li>
+<li>案例分析：街霸的帧数据、魔兽世界的DPS计算</li>
+<li>常见陷阱：伤害溢出、属性稀释、收益递减设计</li>
+</ul>
+<h3 id="2"><a href="chapter2.html">第2章：角色成长与等级系统</a></h3>
+<p><strong>核心内容：</strong> 经验曲线、属性成长、战力评分</p>
+<ul>
+<li>经验值曲线设计（多项式、指数、分段函数）</li>
+<li>属性成长模型与养成深度</li>
+<li>战力评分算法与误导性</li>
+<li>转生/突破系统的数值设计</li>
+<li>案例分析：宝可梦的努力值系统、原神的突破机制</li>
+<li>常见陷阱：等级碾压、成长断层、后期疲软</li>
+</ul>
+<h3 id="3"><a href="chapter3.html">第3章：装备与道具系统</a></h3>
+<p><strong>核心内容：</strong> 装备属性生成、强化系统、套装效果</p>
+<ul>
+<li>装备稀有度与属性分布</li>
+<li>随机属性生成算法（高斯分布、权重池）</li>
+<li>强化成功率曲线与保底机制</li>
+<li>套装效果的数值设计</li>
+<li>案例分析：暗黑破坏神的词缀系统、DNF的强化系统</li>
+<li>常见陷阱：装备膨胀、毕业过快、无效属性</li>
+</ul>
+<h3 id="4"><a href="chapter4.html">第4章：技能与天赋树系统</a></h3>
+<p><strong>核心内容：</strong> 技能数值设计、天赋加点、Build多样性</p>
+<ul>
+<li>技能伤害系数与成长</li>
+<li>技能组合与连携设计</li>
+<li>天赋树的拓扑结构与点数分配</li>
+<li>Build有效性验证</li>
+<li>案例分析：英雄联盟的技能设计、流放之路的天赋树</li>
+<li>常见陷阱：必点天赋、废案Build、组合爆炸</li>
+</ul>
+<hr />
+<h2 id="_6">第二部分：经济与概率系统</h2>
+<h3 id="5"><a href="chapter5.html">第5章：游戏经济系统</a></h3>
+<p><strong>核心内容：</strong> 货币体系、通货膨胀控制、交易系统</p>
+<ul>
+<li>多货币体系设计（硬通货、软通货、绑定货币）</li>
+<li>产出与消耗的动态平衡</li>
+<li>通货膨胀的预防与控制</li>
+<li>交易税与货币回收机制</li>
+<li>案例分析：EVE的经济系统、梦幻西游的经济调控</li>
+<li>常见陷阱：工作室泛滥、通胀失控、货币贬值</li>
+</ul>
+<h3 id="6"><a href="chapter6.html">第6章：抽卡与掉落系统</a></h3>
+<p><strong>核心内容：</strong> 概率模型、保底机制、期望值计算</p>
+<ul>
+<li>伪随机与真随机的选择</li>
+<li>保底机制设计（硬保底、软保底、概率递增）</li>
+<li>掉落表设计与稀有度控制</li>
+<li>期望值计算与玩家感知</li>
+<li>案例分析：原神的祈愿系统、FGO的召唤机制</li>
+<li>常见陷阱：概率欺骗、保底过高、欧非差距</li>
+</ul>
+<h3 id="7"><a href="chapter7.html">第7章：商业化数值设计</a></h3>
+<p><strong>核心内容：</strong> 付费点设计、性价比曲线、付费深度控制</p>
+<ul>
+<li>付费点的数值价值评估</li>
+<li>首充、月卡、战令的定价策略</li>
+<li>VIP系统的特权设计</li>
+<li>付费与非付费的平衡</li>
+<li>案例分析：王者荣耀的皮肤定价、原神的月卡设计</li>
+<li>常见陷阱：Pay to Win、付费墙、价值感缺失</li>
+</ul>
+<hr />
+<h2 id="_7">第三部分：多人游戏与匹配系统</h2>
+<h3 id="8pvp"><a href="chapter8.html">第8章：PVP平衡性设计</a></h3>
+<p><strong>核心内容：</strong> 职业平衡、Meta循环、版本迭代</p>
+<ul>
+<li>石头剪刀布式的克制链</li>
+<li>职业/英雄的强度评估</li>
+<li>Meta的形成与引导</li>
+<li>平衡性调整的数据驱动方法</li>
+<li>案例分析：守望先锋的英雄平衡、DOTA2的版本更迭</li>
+<li>常见陷阱：过度平衡、Meta固化、版本怪</li>
+</ul>
+<h3 id="9"><a href="chapter9.html">第9章：匹配与排位系统</a></h3>
+<p><strong>核心内容：</strong> ELO算法、TrueSkill、匹配公平性</p>
+<ul>
+<li>ELO及其变种算法</li>
+<li>TrueSkill的贝叶斯模型</li>
+<li>匹配时间与质量的权衡</li>
+<li>段位设计与分布控制</li>
+<li>案例分析：英雄联盟的匹配系统、CS:GO的段位机制</li>
+<li>常见陷阱：ELO地狱、代练识别、匹配操控</li>
+</ul>
+<h3 id="10"><a href="chapter10.html">第10章：组队与社交系统数值</a></h3>
+<p><strong>核心内容：</strong> 组队加成、公会系统、社交货币</p>
+<ul>
+<li>组队经验/掉落加成设计</li>
+<li>公会等级与福利系统</li>
+<li>社交货币与贡献度计算</li>
+<li>师徒系统的数值激励</li>
+<li>案例分析：魔兽世界的团队副本、剑网3的师徒系统</li>
+<li>常见陷阱：强制组队、公会垄断、社交压力</li>
+</ul>
+<hr />
+<h2 id="_8">第四部分：高级主题与系统集成</h2>
+<h3 id="11"><a href="chapter11.html">第11章：跨系统平衡与复杂度控制</a></h3>
+<p><strong>核心内容：</strong> 系统耦合、蝴蝶效应、复杂度管理</p>
+<ul>
+<li>系统间的数值依赖关系</li>
+<li>改动的连锁反应分析</li>
+<li>复杂度的度量与控制</li>
+<li>模块化设计与接口定义</li>
+<li>案例分析：炉石传说的卡牌互动、文明6的系统联动</li>
+<li>常见陷阱：过度耦合、意外combo、系统冲突</li>
+</ul>
+<h3 id="12"><a href="chapter12.html">第12章：数据分析与平衡性调试</a></h3>
+<p><strong>核心内容：</strong> 数据采集、异常检测、根因分析</p>
+<ul>
+<li>关键指标设计（KPI、北极星指标）</li>
+<li>数据采集与ETL流程</li>
+<li>异常检测算法（孤立森林、LSTM）</li>
+<li>根因分析方法论</li>
+<li>A/B测试的设计与分析</li>
+<li>案例分析：Supercell的数据驱动、网易的数据中台</li>
+<li>常见陷阱：数据偏见、过拟合、因果误判</li>
+</ul>
+<h3 id="13aiml"><a href="chapter13.html">第13章：AI/ML在游戏平衡中的应用</a></h3>
+<p><strong>核心内容：</strong> 强化学习、自动平衡、作弊检测</p>
+<ul>
+<li>强化学习训练AI对手</li>
+<li>基于ML的自动平衡系统</li>
+<li>玩家行为聚类与画像</li>
+<li>作弊与异常行为检测</li>
+<li>预测模型（流失、付费、活跃度）</li>
+<li>案例分析：AlphaStar、OpenAI Five、王者荣耀AI</li>
+<li>常见陷阱：过度自动化、黑箱问题、对抗样本</li>
+</ul>
+<h3 id="14"><a href="chapter14.html">第14章：版本更新与数值迁移</a></h3>
+<p><strong>核心内容：</strong> 版本规划、数值重构、玩家补偿</p>
+<ul>
+<li>版本节奏与内容规划</li>
+<li>大型数值重构的实施策略</li>
+<li>玩家资产的迁移与补偿</li>
+<li>版本回滚机制</li>
+<li>Power Creep的控制</li>
+<li>案例分析：魔兽世界的属性压缩、炉石的标准模式</li>
+<li>常见陷阱：激进改动、补偿不当、版本割裂</li>
+</ul>
+<h3 id="15"><a href="chapter15.html">第15章：玩家心理学与行为经济学</a></h3>
+<p><strong>核心内容：</strong> 心流理论、损失厌恶、行为激励</p>
+<ul>
+<li>心流状态与难度曲线</li>
+<li>前景理论在数值设计中的应用</li>
+<li>可变比率强化时间表</li>
+<li>锚定效应与价格歧视</li>
+<li>FOMO(Fear of Missing Out)机制</li>
+<li>赌徒谬误与沉没成本</li>
+<li>案例分析：Candy Crush的关卡设计、赌场的数值心理学</li>
+<li>常见陷阱：成瘾机制、道德风险、监管问题</li>
+</ul>
+<h3 id="16"><a href="chapter16.html">第16章：特殊类型游戏的数值设计</a></h3>
+<p><strong>核心内容：</strong> 放置游戏、卡牌游戏、MOBA、大逃杀</p>
+<ul>
+<li>放置游戏的指数增长控制</li>
+<li>卡牌游戏的费用曲线与节奏</li>
+<li>MOBA的经济系统与滚雪球控制</li>
+<li>大逃杀的圈缩机制与资源分布</li>
+<li>自走棋的概率池设计</li>
+<li>Roguelike的随机性与公平性</li>
+<li>案例分析：各类型代表作的核心数值机制</li>
+<li>常见陷阱：类型混搭失败、核心循环缺失</li>
+</ul>
+<h3 id="17"><a href="chapter17.html">第17章：数值策划工具链与工作流程</a></h3>
+<p><strong>核心内容：</strong> 专业工具使用、自动化流程、团队协作</p>
+<ul>
+<li>Excel高级数值建模（数据表、敏感度分析、蒙特卡洛模拟）</li>
+<li>Python数值模拟框架（NumPy、Pandas、SimPy）</li>
+<li>R语言统计分析与可视化</li>
+<li>数据可视化工具（Tableau、Power BI、Grafana）</li>
+<li>游戏引擎中的数值调试工具</li>
+<li>版本控制与配置管理</li>
+<li>数值文档规范与交接流程</li>
+<li>案例分析：大厂的数值工具链、独立游戏的轻量方案</li>
+<li>常见陷阱：工具依赖、自动化过度、沟通断层</li>
+</ul>
+<hr />
+<h2 id="_9">附录</h2>
+<h3 id="a"><a href="appendix_a.html">附录A：常用数学工具与公式</a></h3>
+<ul>
+<li>概率分布（二项、泊松、正态、幂律）</li>
+<li>马尔可夫链与稳态分析</li>
+<li>排队论基础</li>
+<li>博弈论基础</li>
+<li>优化算法</li>
+</ul>
+<h3 id="b"><a href="appendix_b.html">附录B：推荐阅读与资源</a></h3>
+<ul>
+<li>经典书籍推荐</li>
+<li>优秀的GDC演讲</li>
+<li>开源项目与工具</li>
+<li>社区与论坛</li>
+</ul>
+<hr />
+<h2 id="_10">使用说明</h2>
+<ol>
+<li>
+<p><strong>学习路径</strong>：建议按顺序学习前11章，建立完整的知识体系。12-17章可根据兴趣选择性深入。</p>
+</li>
+<li>
+<p><strong>练习题</strong>：每章练习题分为基础题和挑战题，建议全部完成。答案仅供参考，鼓励独立思考。</p>
+</li>
+<li>
+<p><strong>案例学习</strong>：每个案例都值得深入研究，建议实际体验相关游戏，对照理论分析。</p>
+</li>
+<li>
+<p><strong>实践项目</strong>：学完每个部分后，尝试设计一个小型游戏的相应系统，在实践中加深理解。</p>
+</li>
+</ol>
+<p>祝学习愉快！</p>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter1.html" class="nav-link next">第1章：战斗数值系统 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
