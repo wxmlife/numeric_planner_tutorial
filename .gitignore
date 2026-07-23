@@ -1,0 +1,7 @@
+.DS_Store
+examples
+html/
+__pycache__/
+*.pyc
+.DS_Store
+*.npy

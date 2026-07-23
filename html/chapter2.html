@@ -40,6 +40,7 @@
             </div>
             <div class="sidebar-search">
                 <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+                <span id="sidebar-search-clear" class="search-clear" role="button" tabindex="0" aria-label="清除搜索" title="清除">×</span>
             </div>
             <div id="tree-container">
                 <nav class="tree-nav" role="tree">
@@ -124,6 +125,48 @@
                         <a href="chapter11.html" class="tree-link">
                             <span class="tree-icon">📄</span>
                             <span class="tree-title">第11章：跨系统平衡与复杂度控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：数据分析与平衡性调试</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：AI/ML 在游戏平衡中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：版本更新与数值迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：玩家心理学与行为经济学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：特殊类型游戏的数值设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：数值策划工具链与工作流程</span>
                         </a>
                     </div>
                 
@@ -398,7 +441,7 @@ $$\text{CP} = \sum_{i} w_i \times \text{Attr}_i$$
 <p>实际战斗中存在大量非线性机制，需要特殊处理：</p>
 <p><strong>阈值效应处理</strong>：</p>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 暴击率的非线性权重</span>
-<span class="k">def</span> <span class="nf">crit_weight</span><span class="p">(</span><span class="n">crit_rate</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">crit_weight</span><span class="p">(</span><span class="n">crit_rate</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">crit_rate</span> <span class="o">&lt;</span> <span class="mf">0.2</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">crit_rate</span> <span class="o">*</span> <span class="mi">2000</span>  <span class="c1"># 低暴击高权重</span>
     <span class="k">elif</span> <span class="n">crit_rate</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">:</span>
@@ -812,7 +855,7 @@ $$\text{新等级} = \left\lceil \frac{\text{旧等级}}{120} \times 50 \right\r
 其中k为调整系数，保证相对强度不变。</p>
 <h4 id="_38">现代化改进</h4>
 <p><strong>动态等级缩放</strong>（Level Scaling）：</p>
-<div class="codehilite"><pre><span></span><code><span class="k">def</span> <span class="nf">scaled_level</span><span class="p">(</span><span class="n">player_level</span><span class="p">,</span> <span class="n">zone_min</span><span class="p">,</span> <span class="n">zone_max</span><span class="p">):</span>
+<div class="codehilite"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">scaled_level</span><span class="p">(</span><span class="n">player_level</span><span class="p">,</span> <span class="n">zone_min</span><span class="p">,</span> <span class="n">zone_max</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">player_level</span> <span class="o">&lt;</span> <span class="n">zone_min</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">zone_min</span>  <span class="c1"># 上调至最低</span>
     <span class="k">elif</span> <span class="n">player_level</span> <span class="o">&gt;</span> <span class="n">zone_max</span><span class="p">:</span>
@@ -963,7 +1006,7 @@ $$\frac{T_n}{T_{n-1}} &gt; 1.5$$
 <li><strong>经验曲线平滑处理</strong>：</li>
 </ol>
 <div class="codehilite"><pre><span></span><code><span class="c1"># 使用三次样条插值平滑曲线</span>
-<span class="kn">import</span> <span class="nn">scipy.interpolate</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">scipy.interpolate</span>
 <span class="n">exp_curve</span> <span class="o">=</span> <span class="n">scipy</span><span class="o">.</span><span class="n">interpolate</span><span class="o">.</span><span class="n">CubicSpline</span><span class="p">(</span><span class="n">levels</span><span class="p">,</span> <span class="n">exp_requirements</span><span class="p">)</span>
 </code></pre></div>
 

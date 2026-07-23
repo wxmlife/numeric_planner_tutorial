@@ -40,6 +40,7 @@
             </div>
             <div class="sidebar-search">
                 <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+                <span id="sidebar-search-clear" class="search-clear" role="button" tabindex="0" aria-label="清除搜索" title="清除">×</span>
             </div>
             <div id="tree-container">
                 <nav class="tree-nav" role="tree">
@@ -124,6 +125,48 @@
                         <a href="chapter11.html" class="tree-link">
                             <span class="tree-icon">📄</span>
                             <span class="tree-title">第11章：跨系统平衡与复杂度控制</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第12章：数据分析与平衡性调试</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第13章：AI/ML 在游戏平衡中的应用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第14章：版本更新与数值迁移</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第15章：玩家心理学与行为经济学</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章：特殊类型游戏的数值设计</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第17章：数值策划工具链与工作流程</span>
                         </a>
                     </div>
                 
@@ -240,7 +283,6 @@
 <p>对于目标概率 $P$，需要找到常数 $C$ 使得：
 $$P = \sum_{n=1}^{\infty} n \cdot C \cdot (1 - C) \cdot (1 - 2C) \cdots (1 - (n-1)C)$$
 常见概率对应的PRD常数：</p>
-<p>| 名义概率P | PRD常数C | 最大尝试次数 |</p>
 <table>
 <thead>
 <tr>
@@ -331,7 +373,6 @@ else:
 </code></pre></div>
 
 <p><strong>算法对比表：</strong></p>
-<p>| 算法类型 | 复杂度 | 可预测性 | 体验稳定性 | 适用场景 |</p>
 <table>
 <thead>
 <tr>
@@ -573,7 +614,6 @@ $$k = \frac{1 - p_0}{N - n_0}$$
 </li>
 </ol>
 <p><strong>继承策略设计矩阵：</strong></p>
-<p>| 卡池类型 | 继承策略 | 设计理由 |</p>
 <table>
 <thead>
 <tr>
