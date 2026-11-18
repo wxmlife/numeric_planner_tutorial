@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="13,14,15,16" data-interactive-tooltips="true">
+  <title id="title">保底要同时看概率、分布和期望</title>
+  <desc id="desc">失败累积、硬保底和期望近似的对比。参数：基础成功率10%，每败+3个百分点，最多20次；精确结果由逐次首次成功分布计算。。公式13·失败累积保底：Pactual=min(100%,Pbase+deltaP·f)，每失败一次，下次成功率增加deltaP；公式14·成功期望：E=sum k·P(第k次成功)，必须先得到每一次首次成功的概率分布；公式15·硬保底期望：E=sum kp(1−p)^(k−1)+n(1−p)^n，正文对失败n次/第n次保底的索引表述需统一；公式16·期望近似：E≈1/p−delta/(2p^2)，只是小步长近似，不能替代精确逐次计算。怎么看：左图看失败后下次概率，中图看累计成功，右图比较无保底、硬保底、失败累积和近似期望。。关键点：近似仅作校验，最终用精确分布。一句话结论：保底同时提高下一次概率并截断最坏情况；正文硬保底索引和近似式都需用精确分布复核。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">保底要同时看概率、分布和期望</text>
+  <rect x="670" y="28" width="248" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="794" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 13 · 14 · 15 · 16</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础成功率10%，每败+3个百分点，最多20次；精确结果由逐次首次成功分布计算。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="13" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 13 · 失败累积保底 ：Pactual=min(100%,Pbase+deltaP·f)</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">每失败一次，下次成功率增加deltaP</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="14" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 14 · 成功期望 ：E=sum k·P(第k次成功)</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">必须先得到每一次首次成功的概率分布</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="15" data-series="bar">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="184" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 15 · 硬保底期望 ：E=sum kp(1−p)^(k−1)+n(1−p)^n</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">正文对失败n次/第n次保底的索引表述需统一</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="16" data-series="point">
+  <rect x="485" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <circle cx="512" cy="192" r="5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <text x="537" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 16 · 期望近似 ：E≈1/p−delta/(2p^2)</text>
+  <text x="537" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">只是小步长近似，不能替代精确逐次计算</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">失败累积：10%起，每次+3pp</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="338.667" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="134" y1="296" x2="338.667" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式13">
+  <polyline points="134,451.619 144.772,446.705 155.544,441.79 166.316,436.876 177.088,431.962 187.86,427.048 198.632,422.133 209.404,417.219 220.175,412.305 230.947,407.39 241.719,402.476 252.491,397.562 263.263,392.648 274.035,387.733 284.807,382.819 295.579,377.905 306.351,372.99 317.123,368.076 327.895,363.162 338.667,358.248" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式13</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="338.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">19</text>
+  <text x="338.667" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">连续失败f</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">下次概率%</text>
+  <rect x="362.667" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="372.667" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">到第k次已成功</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="396.667" y1="382" x2="601.333" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="396.667" y1="296" x2="601.333" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="396.667" y1="296" x2="396.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="精确CDF">
+  <polyline points="396.667,451.619 407.439,432.453 418.211,411.931 428.982,391.461 439.754,372.261 450.526,355.243 461.298,340.949 472.07,329.554 482.842,320.93 493.614,314.736 504.386,310.518 515.158,307.797 525.93,306.138 536.702,305.184 547.474,304.667 558.246,304.405 569.018,304.281 579.789,304.226 590.561,304.203 601.333,304.19" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="372.667" y1="280" x2="392.667" y2="280" stroke="#00A6A6" stroke-width="2.6"/>
+  <text x="398.667" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">精确CDF</text>
+  <text x="396.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="601.333" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">20</text>
+  <text x="601.333" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">尝试次数k</text>
+  <text x="400.667" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">累计%</text>
+  <rect x="625.333" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="635.333" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">期望尝试次数</text>
+  <line x1="655.333" y1="474" x2="866" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="无保底" data-value="10">
+  <rect x="665.34" y="299" width="32.653" height="175" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="10">
+  <rect x="670.667" y="284" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="681.667" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">10</text>
+  </g>
+  <text x="681.667" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">无保底</text>
+  </g>
+  <g data-role="bar-mark" data-label="硬保底" data-value="8.78423">
+  <rect x="718.007" y="320.276" width="32.653" height="153.724" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="8.78423">
+  <rect x="705.833" y="305.276" width="57" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="734.333" y="316.276" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">8.78423</text>
+  </g>
+  <text x="734.333" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">硬保底</text>
+  </g>
+  <g data-role="bar-mark" data-label="失败累积" data-value="5.23014">
+  <rect x="770.673" y="382.473" width="32.653" height="91.527" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="5.23014">
+  <rect x="758.5" y="367.473" width="57" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="787" y="378.473" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">5.23014</text>
+  </g>
+  <text x="787" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">失败累积</text>
+  </g>
+  <g data-role="bar-mark" data-label="近似式" data-value="8.5">
+  <rect x="823.34" y="325.25" width="32.653" height="148.75" rx="3" fill="#E6A817"/>
+  <g data-role="bar-value-label" data-value="8.5">
+  <rect x="825.167" y="310.25" width="29" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="839.667" y="321.25" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">8.5</text>
+  </g>
+  <text x="839.667" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">近似式</text>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="近似仅作校验，最终用精确分布">
+  <circle cx="840.907" cy="403" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="840.907" cy="403" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="840.907" cy="403" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="633.333" y="327" width="190" height="30" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="643.333" y="347" font-size="12" font-weight="700" fill="#795100" text-anchor="start">近似仅作校验，最终用精确分布</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图看失败后下次概率，中图看累计成功，右图比较无保底、硬保底、失败累积和近似期望。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">保底同时提高下一次概率并截断最坏情况；正文硬保底索引和近似式都需用精确分布复核。</text>
+  </g>
+</svg>

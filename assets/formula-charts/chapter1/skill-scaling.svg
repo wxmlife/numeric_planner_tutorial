@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="28">
+  <title id="title">技能倍率改变攻击力的边际价值</title>
+  <desc id="desc">不同技能倍率下攻击力与技能伤害的关系曲线。参数：固定伤害=200；技能倍率1倍、2.5倍、4倍；1k表示1000点。。公式28·技能伤害缩放：技能伤害 = ATK×技能倍率 + 200，250% 就是乘 2.5；三条线只改变倍率。怎么看：从攻击力 ATK 向上碰到技能倍率那条线；线越陡，每一点 ATK 换来的伤害越多。。一句话结论：倍率越高，线越陡，每一点ATK换来的伤害越多；固定200只把三条线的起点抬高。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">技能倍率改变攻击力的边际价值</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 28</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">固定伤害=200；技能倍率1倍、2.5倍、4倍；1k表示1000点。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="28" data-series="family">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 28 · 技能伤害缩放 ：技能伤害 = ATK×技能倍率 + 200</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">250% 就是乘 2.5；三条线只改变倍率</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="110" y1="431.412" x2="872" y2="431.412" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="435.412" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">2k</text>
+  <line x1="110" y1="376.824" x2="872" y2="376.824" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="380.824" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">4k</text>
+  <line x1="110" y1="322.235" x2="872" y2="322.235" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="326.235" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">6k</text>
+  <line x1="110" y1="267.647" x2="872" y2="267.647" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="271.647" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">8k</text>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <line x1="262.4" y1="254" x2="262.4" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="262.4" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">400</text>
+  <line x1="414.8" y1="254" x2="414.8" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="414.8" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">800</text>
+  <line x1="567.2" y1="254" x2="567.2" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="567.2" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1.2k</text>
+  <line x1="719.6" y1="254" x2="719.6" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="719.6" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1.6k</text>
+  <line x1="872" y1="254" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="872" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">2k</text>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">攻击力 ATK（点）</text>
+  <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">技能伤害（点）</text>
+  <line x1="126" y1="271" x2="150" y2="271" stroke="#00A6A6" stroke-width="4"/>
+  <text x="158" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">技能倍率 = 1×</text>
+  <line x1="295" y1="271" x2="319" y2="271" stroke="#2F80ED" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="327" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">技能倍率 = 2.5×</text>
+  <line x1="490" y1="271" x2="514" y2="271" stroke="#F16B5B" stroke-width="4" stroke-dasharray="3 5"/>
+  <text x="522" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">技能倍率 = 4×</text>
+  <g data-role="line-series" data-series-name="技能倍率 = 1×">
+  <polyline points="110,480.541 119.525,479.859 129.05,479.176 138.575,478.494 148.1,477.812 157.625,477.129 167.15,476.447 176.675,475.765 186.2,475.082 195.725,474.4 205.25,473.718 214.775,473.035 224.3,472.353 233.825,471.671 243.35,470.988 252.875,470.306 262.4,469.624 271.925,468.941 281.45,468.259 290.975,467.576 300.5,466.894 310.025,466.212 319.55,465.529 329.075,464.847 338.6,464.165 348.125,463.482 357.65,462.8 367.175,462.118 376.7,461.435 386.225,460.753 395.75,460.071 405.275,459.388 414.8,458.706 424.325,458.024 433.85,457.341 443.375,456.659 452.9,455.976 462.425,455.294 471.95,454.612 481.475,453.929 491,453.247 500.525,452.565 510.05,451.882 519.575,451.2 529.1,450.518 538.625,449.835 548.15,449.153 557.675,448.471 567.2,447.788 576.725,447.106 586.25,446.424 595.775,445.741 605.3,445.059 614.825,444.376 624.35,443.694 633.875,443.012 643.4,442.329 652.925,441.647 662.45,440.965 671.975,440.282 681.5,439.6 691.025,438.918 700.55,438.235 710.075,437.553 719.6,436.871 729.125,436.188 738.65,435.506 748.175,434.824 757.7,434.141 767.225,433.459 776.75,432.776 786.275,432.094 795.8,431.412 805.325,430.729 814.85,430.047 824.375,429.365 833.9,428.682 843.425,428 852.95,427.318 862.475,426.635 872,425.953" fill="none" stroke="#00A6A6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-role="line-series" data-series-name="技能倍率 = 2.5×">
+  <polyline points="110,480.541 119.525,478.835 129.05,477.129 138.575,475.424 148.1,473.718 157.625,472.012 167.15,470.306 176.675,468.6 186.2,466.894 195.725,465.188 205.25,463.482 214.775,461.776 224.3,460.071 233.825,458.365 243.35,456.659 252.875,454.953 262.4,453.247 271.925,451.541 281.45,449.835 290.975,448.129 300.5,446.424 310.025,444.718 319.55,443.012 329.075,441.306 338.6,439.6 348.125,437.894 357.65,436.188 367.175,434.482 376.7,432.776 386.225,431.071 395.75,429.365 405.275,427.659 414.8,425.953 424.325,424.247 433.85,422.541 443.375,420.835 452.9,419.129 462.425,417.424 471.95,415.718 481.475,414.012 491,412.306 500.525,410.6 510.05,408.894 519.575,407.188 529.1,405.482 538.625,403.776 548.15,402.071 557.675,400.365 567.2,398.659 576.725,396.953 586.25,395.247 595.775,393.541 605.3,391.835 614.825,390.129 624.35,388.424 633.875,386.718 643.4,385.012 652.925,383.306 662.45,381.6 671.975,379.894 681.5,378.188 691.025,376.482 700.55,374.776 710.075,373.071 719.6,371.365 729.125,369.659 738.65,367.953 748.175,366.247 757.7,364.541 767.225,362.835 776.75,361.129 786.275,359.424 795.8,357.718 805.325,356.012 814.85,354.306 824.375,352.6 833.9,350.894 843.425,349.188 852.95,347.482 862.475,345.776 872,344.071" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <g data-role="line-series" data-series-name="技能倍率 = 4×">
+  <polyline points="110,480.541 119.525,477.812 129.05,475.082 138.575,472.353 148.1,469.624 157.625,466.894 167.15,464.165 176.675,461.435 186.2,458.706 195.725,455.976 205.25,453.247 214.775,450.518 224.3,447.788 233.825,445.059 243.35,442.329 252.875,439.6 262.4,436.871 271.925,434.141 281.45,431.412 290.975,428.682 300.5,425.953 310.025,423.224 319.55,420.494 329.075,417.765 338.6,415.035 348.125,412.306 357.65,409.576 367.175,406.847 376.7,404.118 386.225,401.388 395.75,398.659 405.275,395.929 414.8,393.2 424.325,390.471 433.85,387.741 443.375,385.012 452.9,382.282 462.425,379.553 471.95,376.824 481.475,374.094 491,371.365 500.525,368.635 510.05,365.906 519.575,363.176 529.1,360.447 538.625,357.718 548.15,354.988 557.675,352.259 567.2,349.529 576.725,346.8 586.25,344.071 595.775,341.341 605.3,338.612 614.825,335.882 624.35,333.153 633.875,330.424 643.4,327.694 652.925,324.965 662.45,322.235 671.975,319.506 681.5,316.776 691.025,314.047 700.55,311.318 710.075,308.588 719.6,305.859 729.125,303.129 738.65,300.4 748.175,297.671 757.7,294.941 767.225,292.212 776.75,289.482 786.275,286.753 795.8,284.024 805.325,281.294 814.85,278.565 824.375,275.835 833.9,273.106 843.425,270.376 852.95,267.647 862.475,264.918 872,262.188" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">从攻击力 ATK 向上碰到技能倍率那条线；线越陡，每一点 ATK 换来的伤害越多。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">倍率越高，线越陡，每一点ATK换来的伤害越多；固定200只把三条线的起点抬高。</text>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="11,12,13">
+  <title id="title">成长模型决定后期膨胀速度</title>
+  <desc id="desc">线性、多项式和指数属性成长在1到100级的对比曲线。参数：L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。。公式11·每级固定成长：S = Base + G×L，蓝实线：本图Base=100、G=20，每级固定加20；公式12·二次加速成长：S = Base + aL + bL²，绿虚线：本图Base=100、a=10、b=0.5；公式13·指数复利成长：S = Base×(1+r)ᴸ，红点线：本图Base=100、r=5%，按复利增长。怎么看：越往右等级越高；哪条线最后翘得最陡，哪种成长在后期涨得最快。。一句话结论：到后期红色指数线增长最快；本图严格按公式参数计算，L100约为2.1k、6.1k、13.15k。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">成长模型决定后期膨胀速度</text>
+  <rect x="725" y="28" width="193" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="821.5" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 11 · 12 · 13</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="11" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 11 · 每级固定成长 ：S = Base + G×L</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝实线：本图Base=100、G=20，每级固定加20</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="12" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 12 · 二次加速成长 ：S = Base + aL + bL²</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">绿虚线：本图Base=100、a=10、b=0.5</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="13" data-series="line">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="192" x2="102" y2="192" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 13 · 指数复利成长 ：S = Base×(1+r)ᴸ</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红点线：本图Base=100、r=5%，按复利增长</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="110" y1="439.6" x2="872" y2="439.6" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="443.6" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">3k</text>
+  <line x1="110" y1="393.2" x2="872" y2="393.2" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="397.2" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">6k</text>
+  <line x1="110" y1="346.8" x2="872" y2="346.8" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="350.8" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">9k</text>
+  <line x1="110" y1="300.4" x2="872" y2="300.4" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="304.4" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">12k</text>
+  <line x1="110" y1="254" x2="872" y2="254" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="258" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">15k</text>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <line x1="256.242" y1="254" x2="256.242" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="256.242" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">20</text>
+  <line x1="410.182" y1="254" x2="410.182" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="410.182" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">40</text>
+  <line x1="564.121" y1="254" x2="564.121" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="564.121" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">60</text>
+  <line x1="718.061" y1="254" x2="718.061" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="718.061" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">80</text>
+  <line x1="872" y1="254" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="872" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级 L（级）</text>
+  <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">属性值 S（点）</text>
+  <line x1="126" y1="271" x2="150" y2="271" stroke="#2F80ED" stroke-width="4"/>
+  <text x="158" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式11 · 线性</text>
+  <line x1="295" y1="271" x2="319" y2="271" stroke="#00A6A6" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="327" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式12 · 多项式</text>
+  <line x1="477" y1="271" x2="501" y2="271" stroke="#F16B5B" stroke-width="4" stroke-dasharray="3 5"/>
+  <text x="509" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式13 · 指数</text>
+  <g data-role="line-series" data-series-name="公式11 · 线性">
+  <polyline points="110,484.144 119.525,483.761 129.05,483.378 138.575,482.996 148.1,482.613 157.625,482.23 167.15,481.847 176.675,481.464 186.2,481.082 195.725,480.699 205.25,480.316 214.775,479.933 224.3,479.55 233.825,479.168 243.35,478.785 252.875,478.402 262.4,478.019 271.925,477.636 281.45,477.254 290.975,476.871 300.5,476.488 310.025,476.105 319.55,475.722 329.075,475.34 338.6,474.957 348.125,474.574 357.65,474.191 367.175,473.808 376.7,473.426 386.225,473.043 395.75,472.66 405.275,472.277 414.8,471.894 424.325,471.512 433.85,471.129 443.375,470.746 452.9,470.363 462.425,469.98 471.95,469.598 481.475,469.215 491,468.832 500.525,468.449 510.05,468.066 519.575,467.684 529.1,467.301 538.625,466.918 548.15,466.535 557.675,466.152 567.2,465.77 576.725,465.387 586.25,465.004 595.775,464.621 605.3,464.238 614.825,463.856 624.35,463.473 633.875,463.09 643.4,462.707 652.925,462.324 662.45,461.942 671.975,461.559 681.5,461.176 691.025,460.793 700.55,460.41 710.075,460.028 719.6,459.645 729.125,459.262 738.65,458.879 748.175,458.496 757.7,458.114 767.225,457.731 776.75,457.348 786.275,456.965 795.8,456.582 805.325,456.2 814.85,455.817 824.375,455.434 833.9,455.051 843.425,454.668 852.95,454.286 862.475,453.903 872,453.52" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式12 · 多项式">
+  <polyline points="110,484.291 119.525,484.069 129.05,483.822 138.575,483.553 148.1,483.259 157.625,482.942 167.15,482.601 176.675,482.237 186.2,481.849 195.725,481.437 205.25,481.001 214.775,480.542 224.3,480.059 233.825,479.552 243.35,479.022 252.875,478.468 262.4,477.891 271.925,477.289 281.45,476.664 290.975,476.015 300.5,475.343 310.025,474.647 319.55,473.927 329.075,473.184 338.6,472.416 348.125,471.626 357.65,470.811 367.175,469.973 376.7,469.111 386.225,468.225 395.75,467.316 405.275,466.383 414.8,465.427 424.325,464.446 433.85,463.442 443.375,462.415 452.9,461.363 462.425,460.288 471.95,459.189 481.475,458.067 491,456.921 500.525,455.751 510.05,454.557 519.575,453.34 529.1,452.099 538.625,450.835 548.15,449.547 557.675,448.235 567.2,446.899 576.725,445.54 586.25,444.157 595.775,442.75 605.3,441.32 614.825,439.866 624.35,438.388 633.875,436.887 643.4,435.361 652.925,433.813 662.45,432.24 671.975,430.644 681.5,429.024 691.025,427.381 700.55,425.713 710.075,424.023 719.6,422.308 729.125,420.57 738.65,418.808 748.175,417.022 757.7,415.213 767.225,413.38 776.75,411.523 786.275,409.643 795.8,407.739 805.325,405.811 814.85,403.859 824.375,401.884 833.9,399.885 843.425,397.863 852.95,395.817 862.475,393.747 872,391.653" fill="none" stroke="#00A6A6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式13 · 指数">
+  <polyline points="110,484.376 119.525,484.275 129.05,484.168 138.575,484.054 148.1,483.932 157.625,483.804 167.15,483.667 176.675,483.522 186.2,483.368 195.725,483.204 205.25,483.03 214.775,482.845 224.3,482.648 233.825,482.44 243.35,482.218 252.875,481.983 262.4,481.733 271.925,481.467 281.45,481.185 290.975,480.886 300.5,480.567 310.025,480.229 319.55,479.87 329.075,479.488 338.6,479.083 348.125,478.653 357.65,478.195 367.175,477.71 376.7,477.194 386.225,476.646 395.75,476.063 405.275,475.445 414.8,474.788 424.325,474.09 433.85,473.349 443.375,472.562 452.9,471.725 462.425,470.837 471.95,469.893 481.475,468.891 491,467.826 500.525,466.695 510.05,465.493 519.575,464.217 529.1,462.861 538.625,461.421 548.15,459.891 557.675,458.266 567.2,456.54 576.725,454.707 586.25,452.759 595.775,450.69 605.3,448.493 614.825,446.158 624.35,443.679 633.875,441.045 643.4,438.247 652.925,435.275 662.45,432.117 671.975,428.764 681.5,425.202 691.025,421.418 700.55,417.398 710.075,413.129 719.6,408.593 729.125,403.776 738.65,398.658 748.175,393.222 757.7,387.448 767.225,381.314 776.75,374.799 786.275,367.878 795.8,360.526 805.325,352.717 814.85,344.422 824.375,335.61 833.9,326.25 843.425,316.308 852.95,305.747 862.475,294.528 872,282.611" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">越往右等级越高；哪条线最后翘得最陡，哪种成长在后期涨得最快。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">到后期红色指数线增长最快；本图严格按公式参数计算，L100约为2.1k、6.1k、13.15k。</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="6">
+  <title id="title">正态品质被钳在0.5到1.5之间</title>
+  <desc id="desc">正态品质变量经过上下限钳制后的映射。参数：mu=1、sigma=0.25；横轴Z从−3到3，纵轴是最终品质Q。。公式6·品质钳制：Q=clamp(mu+sigma·Z,0.5,1.5)，正态尾部会被压到0.5和1.5两个边界。怎么看：沿Z向右看：碰到0.5或1.5后曲线变平，表示更极端的随机数也得到同一品质。。一句话结论：中段保持线性，但两端尾部都堆在边界；这会产生额外的最低档和最高档集中。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">正态品质被钳在0.5到1.5之间</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 6</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">mu=1、sigma=0.25；横轴Z从−3到3，纵轴是最终品质Q。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="6" data-series="line">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 6 · 品质钳制 ：Q=clamp(mu+sigma·Z,0.5,1.5)</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">正态尾部会被压到0.5和1.5两个边界</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">mu=1, sigma=0.25</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0.4</text>
+  <line x1="134" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1</text>
+  <line x1="134" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1.6</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式6">
+  <polyline points="134,453.667 141.374,453.667 148.747,453.667 156.121,453.667 163.495,453.667 170.869,453.667 178.242,453.667 185.616,453.667 192.99,453.667 200.364,453.667 207.737,453.667 215.111,453.667 222.485,453.667 229.859,453.667 237.232,453.667 244.606,453.667 251.98,453.667 259.354,452.581 266.727,450.409 274.101,448.237 281.475,446.066 288.848,443.894 296.222,441.722 303.596,439.551 310.97,437.379 318.343,435.207 325.717,433.035 333.091,430.864 340.465,428.692 347.838,426.52 355.212,424.348 362.586,422.177 369.96,420.005 377.333,417.833 384.707,415.662 392.081,413.49 399.455,411.318 406.828,409.146 414.202,406.975 421.576,404.803 428.949,402.631 436.323,400.46 443.697,398.288 451.071,396.116 458.444,393.944 465.818,391.773 473.192,389.601 480.566,387.429 487.939,385.258 495.313,383.086 502.687,380.914 510.061,378.742 517.434,376.571 524.808,374.399 532.182,372.227 539.556,370.056 546.929,367.884 554.303,365.712 561.677,363.54 569.051,361.369 576.424,359.197 583.798,357.025 591.172,354.854 598.545,352.682 605.919,350.51 613.293,348.338 620.667,346.167 628.04,343.995 635.414,341.823 642.788,339.652 650.162,337.48 657.535,335.308 664.909,333.136 672.283,330.965 679.657,328.793 687.03,326.621 694.404,324.449 701.778,322.278 709.152,320.106 716.525,317.934 723.899,315.763 731.273,313.591 738.646,311.419 746.02,310.333 753.394,310.333 760.768,310.333 768.141,310.333 775.515,310.333 782.889,310.333 790.263,310.333 797.636,310.333 805.01,310.333 812.384,310.333 819.758,310.333 827.131,310.333 834.505,310.333 841.879,310.333 849.253,310.333 856.626,310.333 864,310.333" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式6</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">-3</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">3</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">标准正态Z</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">品质Q</text>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">沿Z向右看：碰到0.5或1.5后曲线变平，表示更极端的随机数也得到同一品质。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">中段保持线性，但两端尾部都堆在边界；这会产生额外的最低档和最高档集中。</text>
+  </g>
+</svg>

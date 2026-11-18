@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>曲线参数调优实验室</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #14213d;
+    --muted: #5c6b84;
+    --blue: #2f7df4;
+    --blue-dark: #145cb8;
+    --teal: #009b98;
+    --gold: #e29a00;
+    --coral: #ef6657;
+    --line: #d7e1ee;
+    --panel: #ffffff;
+    --wash: #f4f7fb;
+    --focus: #8a4fff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-width: 0; background: var(--wash); color: var(--ink); font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  body { padding: 16px; }
+  button, input { font: inherit; }
+  button { min-height: 44px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 60%, transparent); outline-offset: 2px; }
+  .lab { max-width: 1120px; margin: 0 auto; }
+  .lab__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+  .eyebrow { margin: 0 0 4px; color: var(--blue-dark); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+  h1 { margin: 0; font-size: clamp(22px, 4vw, 32px); line-height: 1.15; }
+  .standalone { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .principle { flex: 0 0 auto; margin: 0; padding: 8px 12px; border: 1px solid #cfe0f8; border-radius: 999px; background: #eaf3ff; color: var(--blue-dark); font-size: 12px; font-weight: 800; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .tabs button { border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--muted); font-weight: 750; cursor: pointer; }
+  .tabs button[aria-selected="true"] { border-color: var(--blue); background: #eaf3ff; color: var(--blue-dark); box-shadow: inset 0 -3px 0 var(--blue); }
+  [role="tabpanel"][hidden] { display: none; }
+  #enhancement:target[hidden] { display: block; }
+  .lab:has(#enhancement:target) #experience { display: none; }
+  .workspace { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .controls, .visual { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 26px rgba(26, 58, 96, .06); }
+  .controls { padding: 14px; }
+  .visual { padding: 14px; min-width: 0; }
+  h2 { margin: 0 0 5px; font-size: 17px; }
+  .formula { margin: 0 0 12px; padding: 8px 10px; border-radius: 9px; background: #f0f5fb; color: #243956; font-size: 12px; font-weight: 750; line-height: 1.5; }
+  .control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin: 12px 0; }
+  .control label { font-size: 12px; font-weight: 750; }
+  .control output { min-width: 58px; text-align: right; color: var(--blue-dark); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 800; }
+  .control input[type="range"] { grid-column: 1 / -1; width: 100%; min-height: 44px; accent-color: var(--blue); cursor: pointer; }
+  .control small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; line-height: 1.4; }
+  .presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 14px; }
+  .presets button { border: 1px solid #cbd8e8; border-radius: 9px; background: #f8fbff; color: #27496d; font-size: 11px; font-weight: 750; cursor: pointer; }
+  .presets button:hover { border-color: var(--blue); background: #eef5ff; }
+  .chart-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
+  .chart-title-row h2 { margin: 0; }
+  .chart-title-row p { margin: 0; color: var(--muted); font-size: 11px; text-align: right; }
+  .legend { display: flex; flex-wrap: wrap; gap: 7px 14px; margin: 4px 0 8px; color: #41536b; font-size: 11px; font-weight: 700; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 22px; border-top: 3px solid currentColor; }
+  .legend .dashed i { border-top-style: dashed; }
+  .chart { display: block; width: 100%; height: auto; min-height: 250px; border: 1px solid #e1e8f1; border-radius: 10px; background: #fbfdff; }
+  .chart text { fill: #53637a; font-size: 11px; }
+  .chart .axis { stroke: #263a56; stroke-width: 1.2; }
+  .chart .grid { stroke: #dce5ef; stroke-width: 1; }
+  .chart .current { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .baseline { fill: none; stroke: #8795a9; stroke-width: 2.4; stroke-dasharray: 7 6; }
+  .chart .fail-line { fill: none; stroke: var(--gold); stroke-width: 3; stroke-dasharray: 4 5; }
+  .chart .original-line { fill: none; stroke: var(--coral); stroke-width: 2.4; stroke-dasharray: 10 6; }
+  .chart .cdf { fill: none; stroke: var(--teal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .key-point { fill: #fff; stroke: var(--blue); stroke-width: 3; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+  .stat { min-width: 0; padding: 8px; border: 1px solid #e0e8f2; border-radius: 9px; background: #f8fbff; }
+  .stat span { display: block; color: var(--muted); font-size: 10px; line-height: 1.25; }
+  .stat strong { display: block; margin-top: 3px; color: var(--ink); font-size: 15px; font-variant-numeric: tabular-nums; }
+  .targets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-top: 9px; }
+  .target { padding: 7px; border: 1px solid #efc0ba; border-radius: 8px; background: #fff7f6; font-size: 10px; line-height: 1.35; }
+  .target strong { display: block; margin-top: 2px; color: #b64236; font-size: 13px; }
+  .target.is-hit { border-color: #96d7c4; background: #f0fbf7; }
+  .target.is-hit strong { color: #087766; }
+  .diagnosis, .warning { margin: 9px 0 0; padding: 9px 10px; border-left: 4px solid var(--teal); border-radius: 4px 8px 8px 4px; background: #effaf8; color: #285255; font-size: 11px; line-height: 1.55; }
+  .warning { border-left-color: var(--coral); background: #fff4f2; color: #79352e; }
+  .warning[hidden] { display: none; }
+  .subchart { margin-top: 10px; }
+  .subchart h3 { margin: 0 0 5px; font-size: 13px; }
+  .no-script { padding: 10px; border: 2px solid var(--coral); border-radius: 8px; background: #fff5f3; color: #74372f; font-size: 12px; font-weight: 700; }
+  @media (max-width: 760px) {
+    body { padding: 10px; }
+    .lab__header { display: block; }
+    .principle { display: inline-block; margin-top: 8px; }
+    .workspace { grid-template-columns: 1fr; }
+    .controls { order: 2; }
+    .visual { order: 1; padding: 10px; }
+    .chart-title-row { display: block; }
+    .chart-title-row p { margin-top: 3px; text-align: left; }
+    .chart { min-height: 205px; }
+    .stats, .targets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 390px) {
+    body { padding: 7px; }
+    .tabs button { padding-inline: 5px; font-size: 12px; }
+    .controls, .visual { border-radius: 10px; }
+    .chart { min-height: 180px; }
+    .legend { gap: 5px 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  }
+  @media print {
+    body { padding: 0; background: #fff; }
+    .tabs, .presets, .control input, .control small, .standalone { display: none !important; }
+    [role="tabpanel"] { break-inside: avoid; margin-bottom: 14px; }
+    [role="tabpanel"][hidden] { display: none !important; }
+    #enhancement:target[hidden] { display: block !important; }
+    .lab:has(#enhancement:target) #experience { display: none !important; }
+    .workspace { grid-template-columns: 220px 1fr; }
+    .controls, .visual { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<main class="lab" role="group" aria-labelledby="lab-title">
+  <header class="lab__header">
+    <div>
+      <p class="eyebrow">CURVE TUNING LAB</p>
+      <h1 id="lab-title">把参数变成“玩家会等多久、会失败几次”</h1>
+      <p class="standalone">先选目标体验，再拖动参数；图、阶段结论和风险提示会一起更新。这一页离开教程也能独立读懂。</p>
+    </div>
+    <p class="principle">目标体验 → 调参数 → 看结果 → 判断达标</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="选择调优主题">
+    <button id="tab-experience" role="tab" aria-selected="true" aria-controls="experience" data-mode="experience">经验曲线</button>
+    <button id="tab-enhancement" role="tab" aria-selected="false" aria-controls="enhancement" data-mode="enhancement" tabindex="-1">强化与保底</button>
+  </div>
+
+  <section id="experience" role="tabpanel" aria-labelledby="tab-experience" data-mode="experience">
+    <div class="workspace">
+      <aside class="controls" aria-label="经验曲线参数">
+        <h2>1. 调三个旋钮</h2>
+        <p class="formula">公式：E(n) = B × n^β；单级时间 t(n) = E(n) ÷ R</p>
+        <div class="control">
+          <label for="exp-base">基础需求 B</label><output id="exp-base-value" for="exp-base">75</output>
+          <input id="exp-base" type="range" min="20" max="140" step="1" value="75" aria-describedby="exp-base-help">
+          <small id="exp-base-help">整条曲线一起抬高或压低。</small>
+        </div>
+        <div class="control">
+          <label for="exp-beta">增长指数 β</label><output id="exp-beta-value" for="exp-beta">1.25</output>
+          <input id="exp-beta" type="range" min="1" max="1.8" step="0.01" value="1.25" aria-describedby="exp-beta-help">
+          <small id="exp-beta-help">越大，后期比前期拉长得越快。</small>
+        </div>
+        <div class="control">
+          <label for="exp-rate">获取速度 R（经验/分）</label><output id="exp-rate-value" for="exp-rate">100</output>
+          <input id="exp-rate" type="range" min="50" max="180" step="1" value="100" aria-describedby="exp-rate-help">
+          <small id="exp-rate-help">产出变快时，每一级都会更短。</small>
+        </div>
+        <div class="presets" aria-label="经验曲线预设">
+          <button type="button" data-exp-preset="casual">轻量 RPG</button>
+          <button type="button" data-exp-preset="balanced">中度 RPG</button>
+          <button type="button" data-exp-preset="long">长线 MMO</button>
+          <button type="button" data-exp-preset="balanced">重置</button>
+        </div>
+      </aside>
+
+      <div class="visual">
+        <div class="chart-title-row">
+          <h2>2. 看每级要花几分钟</h2>
+          <p>横轴：等级 1–60　纵轴：本级分钟</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span style="color:#2f7df4"><i></i>当前参数</span>
+          <span class="dashed" style="color:#8795a9"><i></i>教程平衡预设</span>
+          <span style="color:#009b98"><i></i>前20级目标带</span>
+        </div>
+        <svg id="experience-chart" class="chart" viewBox="0 0 640 330" role="img" aria-labelledby="experience-chart-title experience-chart-desc">
+          <title id="experience-chart-title">经验曲线参数调优结果</title>
+          <desc id="experience-chart-desc">蓝线是当前每级耗时，灰虚线是教程平衡预设，绿色区域是前二十级建议耗时。</desc>
+          <rect x="58" y="290.57" width="47.6" height="3.77" fill="#61c8ad" opacity=".3"/>
+          <rect x="105.6" y="277.37" width="47.6" height="7.54" fill="#61c8ad" opacity=".3"/>
+          <rect x="153.2" y="262.29" width="47.6" height="9.43" fill="#61c8ad" opacity=".3"/>
+          <rect x="200.8" y="234.00" width="47.6" height="18.86" fill="#61c8ad" opacity=".3"/>
+          <g aria-hidden="true">
+            <line class="grid" x1="58" y1="300" x2="620" y2="300"/><line class="grid" x1="58" y1="234" x2="620" y2="234"/>
+            <line class="grid" x1="58" y1="168" x2="620" y2="168"/><line class="grid" x1="58" y1="102" x2="620" y2="102"/>
+            <line class="grid" x1="58" y1="36" x2="620" y2="36"/>
+            <line class="axis" x1="58" y1="36" x2="58" y2="300"/><line class="axis" x1="58" y1="300" x2="620" y2="300"/>
+            <text x="50" y="303" text-anchor="end">0</text><text x="50" y="237" text-anchor="end">35</text>
+            <text x="50" y="171" text-anchor="end">70</text><text x="50" y="105" text-anchor="end">105</text><text x="50" y="39" text-anchor="end">140</text>
+            <text x="58" y="318" text-anchor="middle">1</text><text x="239" y="318" text-anchor="middle">20</text><text x="430" y="318" text-anchor="middle">40</text><text x="620" y="318" text-anchor="middle">60</text>
+          </g>
+          <path id="experience-baseline" class="baseline" d="{{EXPERIENCE_PATH}}"/>
+          <path id="experience-current" class="current" d="{{EXPERIENCE_PATH}}"/>
+          <g id="experience-key-points" aria-hidden="true"></g>
+        </svg>
+        <div class="targets" id="experience-targets" aria-label="前期四阶段达标情况">
+          <div class="target is-hit" data-stage="0"><span>1–5级目标 3–5分</span><strong>3.1 分 ✓</strong></div>
+          <div class="target is-hit" data-stage="1"><span>6–10级目标 8–12分</span><strong>10.1 分 ✓</strong></div>
+          <div class="target is-hit" data-stage="2"><span>11–15级目标 15–20分</span><strong>18.5 分 ✓</strong></div>
+          <div class="target is-hit" data-stage="3"><span>16–20级目标 25–35分</span><strong>27.8 分 ✓</strong></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>到5级累计</span><strong id="exp-cum-5">15.3 分</strong></div>
+          <div class="stat"><span>到20级累计</span><strong id="exp-cum-20">5.0 小时</strong></div>
+          <div class="stat"><span>到40级累计</span><strong id="exp-cum-40">23.0 小时</strong></div>
+          <div class="stat"><span>到60级累计</span><strong id="exp-cum-60">56.7 小时</strong></div>
+        </div>
+        <p class="diagnosis" id="experience-diagnosis">四个前期阶段都命中教程目标；这组参数可作为继续细调的基线。</p>
+        <p class="sr-only" id="experience-live" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="enhancement" role="tabpanel" aria-labelledby="tab-enhancement" data-mode="enhancement" hidden>
+    <div class="workspace">
+      <aside class="controls" aria-label="强化与保底参数">
+        <h2>1. 调成功率与保底</h2>
+        <p class="formula">P(n) = Pmin + (Pmax − Pmin)e<sup>−λn</sup><br>P<sub>actual</sub>(k) = min(100%, p + δ·max(0,k−s))</p>
+        <div class="control">
+          <label for="enhance-decay">衰减速度 λ</label><output id="enhance-decay-value" for="enhance-decay">0.18</output>
+          <input id="enhance-decay" type="range" min="0" max="0.5" step="0.01" value="0.18">
+          <small>越大，强化等级上升时成功率掉得越快。</small>
+        </div>
+        <div class="control">
+          <label for="enhance-max">初始成功率 Pmax</label><output id="enhance-max-value" for="enhance-max">100%</output>
+          <input id="enhance-max" type="range" min="2" max="100" step="1" value="100">
+          <small>曲线在 +0 附近的起点；应不低于 Pmin。</small>
+        </div>
+        <div class="control">
+          <label for="enhance-min">最低成功率 Pmin</label><output id="enhance-min-value" for="enhance-min">5%</output>
+          <input id="enhance-min" type="range" min="1" max="30" step="1" value="5">
+          <small>给后期成功率留一个下限。</small>
+        </div>
+        <div class="control">
+          <label for="enhance-level">当前目标等级 n</label><output id="enhance-level-value" for="enhance-level">+12</output>
+          <input id="enhance-level" type="range" min="1" max="20" step="1" value="12">
+          <small>保底统计使用这一等级的基础成功率。</small>
+        </div>
+        <div class="control">
+          <label for="pity-start">第 s 次后递增</label><output id="pity-start-value" for="pity-start">1</output>
+          <input id="pity-start" type="range" min="0" max="50" step="1" value="1">
+          <small>例如 s=20，代表第21次才开始加概率。</small>
+        </div>
+        <div class="control">
+          <label for="pity-increment">每次增加 δ</label><output id="pity-increment-value" for="pity-increment">5%</output>
+          <input id="pity-increment" type="range" min="0" max="10" step="0.025" value="5">
+          <small>只影响连续失败后的下一次成功率。</small>
+        </div>
+        <div class="control">
+          <label for="hard-pity">硬保底次数</label><output id="hard-pity-value" for="hard-pity">10</output>
+          <input id="hard-pity" type="range" min="5" max="100" step="1" value="10">
+          <small>到这一抽/次时强制成功。</small>
+        </div>
+        <div class="control">
+          <label for="attempt-cost">单次成本</label><output id="attempt-cost-value" for="attempt-cost">100</output>
+          <input id="attempt-cost" type="range" min="100" max="5000" step="100" value="100">
+          <small>这里只算当前目标等级的一次尝试成本。</small>
+        </div>
+        <div class="presets" aria-label="强化曲线预设">
+          <button type="button" data-enhance-preset="smooth">平滑衰减</button>
+          <button type="button" data-enhance-preset="challenge">挑战型</button>
+          <button type="button" data-enhance-preset="exercise">练习3.5原案</button>
+          <button type="button" data-enhance-preset="smooth">重置</button>
+        </div>
+      </aside>
+
+      <div class="visual">
+        <div class="chart-title-row">
+          <h2>2. 看等级曲线与玩家分布</h2>
+          <p>上图按强化等级；下图按尝试次数</p>
+        </div>
+        <div class="legend" aria-hidden="true">
+          <span style="color:#2f7df4"><i></i>基础成功率</span>
+          <span class="dashed" style="color:#e29a00"><i></i>连续失败3次后</span>
+          <span class="dashed" style="color:#ef6657"><i></i>教程分段原式</span>
+        </div>
+        <svg id="enhancement-chart" class="chart" viewBox="0 0 640 330" role="img" aria-labelledby="enhancement-chart-title enhancement-chart-desc">
+          <title id="enhancement-chart-title">强化等级与成功率曲线</title>
+          <desc id="enhancement-chart-desc">蓝线是当前指数模型，黄虚线是失败三次后的成功率，红虚线严格复现教程分段公式。</desc>
+          <g aria-hidden="true">
+            <line class="grid" x1="58" y1="300" x2="620" y2="300"/><line class="grid" x1="58" y1="234" x2="620" y2="234"/>
+            <line class="grid" x1="58" y1="168" x2="620" y2="168"/><line class="grid" x1="58" y1="102" x2="620" y2="102"/><line class="grid" x1="58" y1="36" x2="620" y2="36"/>
+            <line class="axis" x1="58" y1="36" x2="58" y2="300"/><line class="axis" x1="58" y1="300" x2="620" y2="300"/>
+            <text x="50" y="303" text-anchor="end">0%</text><text x="50" y="237" text-anchor="end">25%</text><text x="50" y="171" text-anchor="end">50%</text><text x="50" y="105" text-anchor="end">75%</text><text x="50" y="39" text-anchor="end">100%</text>
+            <text x="58" y="318" text-anchor="middle">+0</text><text x="198.5" y="318" text-anchor="middle">+5</text><text x="339" y="318" text-anchor="middle">+10</text><text x="479.5" y="318" text-anchor="middle">+15</text><text x="620" y="318" text-anchor="middle">+20</text>
+          </g>
+          <path id="enhancement-base" class="current" d="{{ENHANCEMENT_BASE_PATH}}"/>
+          <path id="enhancement-fail" class="fail-line" d="{{ENHANCEMENT_FAIL_PATH}}"/>
+          <path id="enhancement-original" class="original-line" d="{{ENHANCEMENT_ORIGINAL_PATH}}"/>
+          <circle id="enhancement-target-point" class="key-point" cx="395.2" cy="257.88" r="5"/>
+        </svg>
+        <p class="warning">原文分段式在 +12=35%、+13=38% 出现反向跳升；红虚线故意保留这个问题，便于发现断层。</p>
+
+        <div class="subchart">
+          <h3>累计成功率：第几次时有多少玩家已经成功</h3>
+          <svg id="pity-chart" class="chart" viewBox="0 0 640 330" role="img" aria-labelledby="pity-chart-title pity-chart-desc">
+            <title id="pity-chart-title">保底机制的累计成功率</title>
+            <desc id="pity-chart-desc">曲线越早接近百分之百，多数玩家完成得越快；硬保底处一定到百分之百。</desc>
+            <g aria-hidden="true">
+              <line class="grid" x1="58" y1="300" x2="620" y2="300"/><line class="grid" x1="58" y1="234" x2="620" y2="234"/>
+              <line class="grid" x1="58" y1="168" x2="620" y2="168"/><line class="grid" x1="58" y1="102" x2="620" y2="102"/><line class="grid" x1="58" y1="36" x2="620" y2="36"/>
+              <line class="axis" x1="58" y1="36" x2="58" y2="300"/><line class="axis" x1="58" y1="300" x2="620" y2="300"/>
+              <text x="50" y="303" text-anchor="end">0%</text><text x="50" y="237" text-anchor="end">25%</text><text x="50" y="171" text-anchor="end">50%</text><text x="50" y="105" text-anchor="end">75%</text><text x="50" y="39" text-anchor="end">100%</text>
+              <text id="pity-x-start" x="58" y="318" text-anchor="middle">1</text><text id="pity-x-mid" x="339" y="318" text-anchor="middle">5</text><text id="pity-x-end" x="620" y="318" text-anchor="middle">10</text>
+            </g>
+            <path id="pity-cdf" class="cdf" d="{{PITY_CDF_PATH}}"/>
+          </svg>
+        </div>
+        <div class="stats">
+          <div class="stat"><span>当前基础率</span><strong id="enhance-base-stat">16.0%</strong></div>
+          <div class="stat"><span>期望尝试</span><strong id="enhance-expected">{{DEFAULT_EXPECTED}} 次</strong></div>
+          <div class="stat"><span>50% / 90%完成</span><strong id="enhance-quantiles">{{DEFAULT_P50}} / {{DEFAULT_P90}} 次</strong></div>
+          <div class="stat"><span>99% / 期望成本</span><strong id="enhance-cost">{{DEFAULT_P99}} 次 / {{DEFAULT_COST}}</strong></div>
+        </div>
+        <p class="warning" id="constraint-warning" hidden><strong>目标不可达：</strong>在前99次概率都不低于2%、第100次硬保底时，期望次数最多43.37；教程原案精确值约23.05，并非约48。</p>
+        <p class="diagnosis" id="enhancement-diagnosis">当前 +12 基础成功率约16.0%；50%玩家在3次内、90%在7次内完成。</p>
+        <p class="sr-only" id="enhancement-live" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+  </section>
+
+  <noscript><p class="no-script">JavaScript 已关闭：页面仍展示教程平衡预设的完整曲线和默认结论；启用 JavaScript 后才可拖动参数。</p></noscript>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const number = (id) => Number(byId(id).value);
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+  const reportHeight = () => requestAnimationFrame(() => {
+    if (parent !== window) {
+      parent.postMessage({ type: 'curve-tuning-lab-height', height: document.documentElement.scrollHeight }, '*');
+    }
+  });
+  const chartPath = (values, xMin, xMax, yMin, yMax) => {
+    const left = 58, right = 620, top = 36, bottom = 300;
+    return 'M' + values.map((value, index) => {
+      const xValue = values.length === 1 ? xMin : xMin + index * (xMax - xMin) / (values.length - 1);
+      const x = left + (xValue - xMin) / (xMax - xMin) * (right - left);
+      const y = bottom - (value - yMin) / (yMax - yMin) * (bottom - top);
+      return `${x.toFixed(2)},${y.toFixed(2)}`;
+    }).join(' L');
+  };
+  const formatDuration = (minutes) => minutes < 90 ? `${minutes.toFixed(1)} 分` : `${(minutes / 60).toFixed(1)} 小时`;
+
+  const setMode = (mode, updateUrl = false) => {
+    document.querySelectorAll('[role="tab"]').forEach((tab) => {
+      const active = tab.dataset.mode === mode;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+    document.querySelectorAll('[role="tabpanel"]').forEach((panel) => { panel.hidden = panel.dataset.mode !== mode; });
+    if (updateUrl) {
+      try {
+        const url = new URL(location.href);
+        url.hash = mode;
+        history.replaceState(null, '', url);
+      } catch (_) { /* file previews may reject history changes */ }
+    }
+    reportHeight();
+  };
+  document.querySelectorAll('[role="tab"]').forEach((tab) => {
+    tab.addEventListener('click', () => setMode(tab.dataset.mode, true));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+      event.preventDefault();
+      const next = tab.dataset.mode === 'experience' ? 'enhancement' : 'experience';
+      setMode(next, true);
+      byId(`tab-${next}`).focus();
+    });
+  });
+
+  const expPresets = {
+    casual: { base: 55, beta: 1.18, rate: 125 },
+    balanced: { base: 75, beta: 1.25, rate: 100 },
+    long: { base: 105, beta: 1.38, rate: 80 }
+  };
+  const updateExperience = () => {
+    const base = number('exp-base'), beta = number('exp-beta'), rate = number('exp-rate');
+    byId('exp-base-value').value = base.toFixed(0);
+    byId('exp-beta-value').value = beta.toFixed(2);
+    byId('exp-rate-value').value = rate.toFixed(0);
+    const values = Array.from({ length: 60 }, (_, index) => base * Math.pow(index + 1, beta) / rate);
+    byId('experience-current').setAttribute('d', chartPath(values, 1, 60, 0, 140));
+    const stages = [[1, 5], [6, 10], [11, 15], [16, 20]];
+    const bands = [[3, 5], [8, 12], [15, 20], [25, 35]];
+    let hitCount = 0;
+    document.querySelectorAll('#experience-targets .target').forEach((card, index) => {
+      const [start, end] = stages[index];
+      const average = values.slice(start - 1, end).reduce((sum, value) => sum + value, 0) / (end - start + 1);
+      const hit = average >= bands[index][0] && average <= bands[index][1];
+      if (hit) hitCount += 1;
+      card.classList.toggle('is-hit', hit);
+      card.querySelector('strong').textContent = `${average.toFixed(1)} 分 ${hit ? '✓' : '需调整'}`;
+    });
+    const cumulative = (level) => values.slice(0, level).reduce((sum, value) => sum + value, 0);
+    [5, 20, 40, 60].forEach((level) => { byId(`exp-cum-${level}`).textContent = formatDuration(cumulative(level)); });
+    const pointGroup = byId('experience-key-points');
+    pointGroup.replaceChildren();
+    [5, 20, 40, 60].forEach((level) => {
+      const x = 58 + (level - 1) / 59 * 562;
+      const y = 300 - clamp(values[level - 1], 0, 140) / 140 * 264;
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('class', 'key-point'); circle.setAttribute('cx', x); circle.setAttribute('cy', y); circle.setAttribute('r', '4');
+      pointGroup.append(circle);
+    });
+    const messages = [
+      '四段都偏离目标：先调基础需求与获取速度，再动增长指数。',
+      '只命中一段：整体高低和弯曲程度都需要调整。',
+      '命中两段：方向已接近，继续用增长指数修正前后期差距。',
+      '命中三段：只剩一段需要微调，优先小步修改。',
+      '四个前期阶段都命中教程目标；这组参数可作为继续细调的基线。'
+    ];
+    byId('experience-diagnosis').textContent = messages[hitCount];
+  };
+  const announceExperience = () => {
+    byId('experience-live').textContent = `经验曲线已更新。${byId('experience-diagnosis').textContent} 到20级累计${byId('exp-cum-20').textContent}。`;
+  };
+  ['exp-base', 'exp-beta', 'exp-rate'].forEach((id) => {
+    byId(id).addEventListener('input', updateExperience);
+    byId(id).addEventListener('change', announceExperience);
+  });
+  document.querySelectorAll('[data-exp-preset]').forEach((button) => button.addEventListener('click', () => {
+    const preset = expPresets[button.dataset.expPreset];
+    byId('exp-base').value = preset.base; byId('exp-beta').value = preset.beta; byId('exp-rate').value = preset.rate;
+    updateExperience(); announceExperience();
+  }));
+
+  const originalSegmented = (level) => {
+    if (level <= 3) return 1;
+    if (level <= 7) return 1 - 0.1 * (level - 3);
+    if (level <= 12) return 0.6 - 0.05 * (level - 7);
+    if (level <= 15) return 0.4 - 0.02 * (level - 12);
+    return Math.max(0.1, 0.34 - 0.03 * (level - 15));
+  };
+  const pityDistribution = (base, increment, start, hard) => {
+    let survival = 1;
+    const probabilities = [];
+    for (let attempt = 1; attempt <= hard; attempt += 1) {
+      let chance = Math.min(1, base + increment * Math.max(0, attempt - start));
+      if (attempt === hard) chance = 1;
+      const success = survival * chance;
+      probabilities.push(success);
+      survival *= 1 - chance;
+    }
+    return probabilities;
+  };
+  const quantile = (distribution, threshold) => {
+    let cumulative = 0;
+    for (let index = 0; index < distribution.length; index += 1) {
+      cumulative += distribution[index];
+      if (cumulative + 1e-12 >= threshold) return index + 1;
+    }
+    return distribution.length;
+  };
+  const enhancePresets = {
+    smooth: { decay: 0.18, maximum: 100, minimum: 5, level: 12, start: 1, increment: 5, hard: 10, cost: 100, exercise: false },
+    challenge: { decay: 0.2, maximum: 100, minimum: 3, level: 18, start: 8, increment: 1.5, hard: 50, cost: 800, exercise: false },
+    exercise: { decay: 0, maximum: 2, minimum: 2, level: 20, start: 20, increment: 1.225, hard: 100, cost: 100, exercise: true }
+  };
+  let exerciseMode = false;
+  const updateEnhancement = () => {
+    const decay = number('enhance-decay'), maximum = number('enhance-max') / 100, minimum = number('enhance-min') / 100, target = number('enhance-level');
+    const start = number('pity-start'), increment = number('pity-increment') / 100, hard = number('hard-pity'), cost = number('attempt-cost');
+    byId('enhance-decay-value').value = decay.toFixed(2);
+    byId('enhance-max-value').value = `${(maximum * 100).toFixed(0)}%`;
+    byId('enhance-min-value').value = `${(minimum * 100).toFixed(0)}%`;
+    byId('enhance-level-value').value = `+${target}`;
+    byId('pity-start-value').value = start.toFixed(0);
+    byId('pity-increment-value').value = `${(increment * 100).toFixed(increment * 100 % 1 ? 3 : 0)}%`;
+    byId('hard-pity-value').value = hard.toFixed(0);
+    byId('attempt-cost-value').value = cost.toFixed(0);
+    const baseCurve = Array.from({ length: 21 }, (_, level) => (minimum + (maximum - minimum) * Math.exp(-decay * level)) * 100);
+    const failCurve = baseCurve.map((value) => Math.min(100, value + increment * 3 * 100));
+    byId('enhancement-base').setAttribute('d', chartPath(baseCurve, 0, 20, 0, 100));
+    byId('enhancement-fail').setAttribute('d', chartPath(failCurve, 0, 20, 0, 100));
+    byId('enhancement-original').setAttribute('d', chartPath(Array.from({ length: 21 }, (_, level) => originalSegmented(level) * 100), 0, 20, 0, 100));
+    const base = baseCurve[target] / 100;
+    const point = byId('enhancement-target-point');
+    point.setAttribute('cx', 58 + target / 20 * 562);
+    point.setAttribute('cy', 300 - base * 264);
+    const distribution = pityDistribution(base, increment, start, hard);
+    const expected = distribution.reduce((sum, value, index) => sum + (index + 1) * value, 0);
+    let cumulative = 0;
+    const cdf = distribution.map((value) => (cumulative += value) * 100);
+    byId('pity-cdf').setAttribute('d', chartPath(cdf, 1, hard, 0, 100));
+    byId('pity-x-mid').textContent = String(Math.ceil(hard / 2));
+    byId('pity-x-end').textContent = String(hard);
+    const p50 = quantile(distribution, 0.5), p90 = quantile(distribution, 0.9), p99 = quantile(distribution, 0.99);
+    byId('enhance-base-stat').textContent = `${(base * 100).toFixed(1)}%`;
+    byId('enhance-expected').textContent = `${expected.toFixed(2)} 次`;
+    byId('enhance-quantiles').textContent = `${p50} / ${p90} 次`;
+    byId('enhance-cost').textContent = `${p99} 次 / ${Math.round(expected * cost).toLocaleString('zh-CN')}`;
+    byId('constraint-warning').hidden = !exerciseMode;
+    byId('enhancement-diagnosis').textContent = start >= hard
+      ? `软保底在第${start}次后才启动，但硬保底第${hard}次已结束；当前实际只有基础概率与硬保底。`
+      : `当前 +${target} 基础率${(base * 100).toFixed(1)}%；约50%的玩家在${p50}次内、90%在${p90}次内完成。`;
+  };
+  const announceEnhancement = () => {
+    byId('enhancement-live').textContent = `强化参数已更新。基础率${byId('enhance-base-stat').textContent}，期望${byId('enhance-expected').textContent}，50%和90%分位${byId('enhance-quantiles').textContent}。`;
+  };
+  ['enhance-decay', 'enhance-max', 'enhance-min', 'enhance-level', 'pity-start', 'pity-increment', 'hard-pity', 'attempt-cost'].forEach((id) => {
+    byId(id).addEventListener('input', () => {
+      if (id === 'enhance-max' && number('enhance-max') < number('enhance-min')) byId('enhance-min').value = byId('enhance-max').value;
+      if (id === 'enhance-min' && number('enhance-min') > number('enhance-max')) byId('enhance-max').value = byId('enhance-min').value;
+      exerciseMode = false; updateEnhancement();
+    });
+    byId(id).addEventListener('change', announceEnhancement);
+  });
+  document.querySelectorAll('[data-enhance-preset]').forEach((button) => button.addEventListener('click', () => {
+    const preset = enhancePresets[button.dataset.enhancePreset];
+    byId('enhance-decay').value = preset.decay; byId('enhance-max').value = preset.maximum; byId('enhance-min').value = preset.minimum; byId('enhance-level').value = preset.level;
+    byId('pity-start').value = preset.start; byId('pity-increment').value = preset.increment; byId('hard-pity').value = preset.hard; byId('attempt-cost').value = preset.cost;
+    exerciseMode = preset.exercise; updateEnhancement(); announceEnhancement();
+  }));
+
+  const requestedMode = location.hash.replace(/^#/, '');
+  setMode(requestedMode === 'enhancement' ? 'enhancement' : 'experience');
+  updateExperience();
+  updateEnhancement();
+  if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(document.body);
+  window.addEventListener('load', reportHeight, { once: true });
+  reportHeight();
+})();
+</script>
+</body>
+</html>

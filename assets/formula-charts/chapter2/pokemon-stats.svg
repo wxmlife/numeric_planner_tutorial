@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="26,27,28">
+  <title id="title">宝可梦属性由哪些数值共同组成</title>
+  <desc id="desc">非HP、HP属性随等级变化及差异来源分解。参数：示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。。公式26·非HP属性：属性=⌊(核心项×等级/100+5)×性格⌋，核心项=2×种族值+IV+⌊EV/4⌋；再由等级与性格共同决定属性；公式27·HP属性：HP=⌊核心项×等级/100+等级+10⌋，HP额外加入等级和10点常数，不乘性格；公式28·属性差来源：差异≈2种族差+EV差/4+IV差，这是忽略等级、性格和取整的近似分解。怎么看：先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。。一句话结论：HP比非HP多等级与10点常数；种族、个体和努力值的影响还会被等级、性格与取整改变。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">宝可梦属性由哪些数值共同组成</text>
+  <rect x="725" y="28" width="193" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="821.5" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 26 · 27 · 28</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="26" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 26 · 非HP属性 ：属性=⌊(核心项×等级/100+5)×性格⌋</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">核心项=2×种族值+IV+⌊EV/4⌋；再由等级与性格共同决定属性</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="27" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 27 · HP属性 ：HP=⌊核心项×等级/100+等级+10⌋</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">HP额外加入等级和10点常数，不乘性格</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="28" data-series="component">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="184" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 28 · 属性差来源 ：差异≈2种族差+EV差/4+IV差</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">这是忽略等级、性格和取整的近似分解</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">非HP属性</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="338.667" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">155</text>
+  <line x1="134" y1="296" x2="338.667" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">310</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式26">
+  <polyline points="134,464.116 136.067,462.452 138.135,460.787 140.202,459.123 142.269,457.458 144.337,455.794 146.404,454.129 148.471,452.465 150.539,450.8 152.606,449.135 154.673,447.471 156.741,445.806 158.808,444.142 160.875,442.477 162.943,440.813 165.01,439.148 167.077,438.039 169.145,436.374 171.212,434.71 173.279,433.045 175.347,431.381 177.414,429.716 179.481,428.052 181.549,426.387 183.616,424.723 185.684,423.058 187.751,421.394 189.818,419.729 191.886,418.065 193.953,416.4 196.02,414.735 198.088,413.071 200.155,411.406 202.222,410.297 204.29,408.632 206.357,406.968 208.424,405.303 210.492,403.639 212.559,401.974 214.626,400.31 216.694,398.645 218.761,396.981 220.828,395.316 222.896,393.652 224.963,391.987 227.03,390.323 229.098,388.658 231.165,386.994 233.232,385.329 235.3,383.665 237.367,382.555 239.434,380.89 241.502,379.226 243.569,377.561 245.636,375.897 247.704,374.232 249.771,372.568 251.838,370.903 253.906,369.239 255.973,367.574 258.04,365.91 260.108,364.245 262.175,362.581 264.242,360.916 266.31,359.252 268.377,357.587 270.444,356.477 272.512,354.813 274.579,353.148 276.646,351.484 278.714,349.819 280.781,348.155 282.848,346.49 284.916,344.826 286.983,343.161 289.051,341.497 291.118,339.832 293.185,338.168 295.253,336.503 297.32,334.839 299.387,333.174 301.455,331.51 303.522,329.845 305.589,328.735 307.657,327.071 309.724,325.406 311.791,323.742 313.859,322.077 315.926,320.413 317.993,318.748 320.061,317.084 322.128,315.419 324.195,313.755 326.263,312.09 328.33,310.426 330.397,308.761 332.465,307.097 334.532,305.432 336.599,303.768 338.667,302.103" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式26</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="338.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="338.667" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <rect x="362.667" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="372.667" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">HP属性</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="396.667" y1="382" x2="601.333" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">205</text>
+  <line x1="396.667" y1="296" x2="601.333" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">410</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="396.667" y1="296" x2="396.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式27">
+  <polyline points="396.667,462.546 398.734,460.868 400.801,459.19 402.869,457.512 404.936,455.834 407.003,454.156 409.071,452.478 411.138,450.8 413.205,449.122 415.273,447.444 417.34,445.766 419.407,444.088 421.475,442.41 423.542,440.732 425.609,439.054 427.677,437.376 429.744,436.117 431.811,434.439 433.879,432.761 435.946,431.083 438.013,429.405 440.081,427.727 442.148,426.049 444.215,424.371 446.283,422.693 448.35,421.015 450.418,419.337 452.485,417.659 454.552,415.98 456.62,414.302 458.687,412.624 460.754,410.946 462.822,409.268 464.889,408.01 466.956,406.332 469.024,404.654 471.091,402.976 473.158,401.298 475.226,399.62 477.293,397.941 479.36,396.263 481.428,394.585 483.495,392.907 485.562,391.229 487.63,389.551 489.697,387.873 491.764,386.195 493.832,384.517 495.899,382.839 497.966,381.161 500.034,379.902 502.101,378.224 504.168,376.546 506.236,374.868 508.303,373.19 510.37,371.512 512.438,369.834 514.505,368.156 516.572,366.478 518.64,364.8 520.707,363.122 522.774,361.444 524.842,359.766 526.909,358.088 528.976,356.41 531.044,354.732 533.111,353.473 535.178,351.795 537.246,350.117 539.313,348.439 541.38,346.761 543.448,345.083 545.515,343.405 547.582,341.727 549.65,340.049 551.717,338.371 553.785,336.693 555.852,335.015 557.919,333.337 559.987,331.659 562.054,329.98 564.121,328.302 566.189,326.624 568.256,325.366 570.323,323.688 572.391,322.01 574.458,320.332 576.525,318.654 578.593,316.976 580.66,315.298 582.727,313.62 584.795,311.941 586.862,310.263 588.929,308.585 590.997,306.907 593.064,305.229 595.131,303.551 597.199,301.873 599.266,300.195 601.333,298.517" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="372.667" y1="280" x2="392.667" y2="280" stroke="#00A6A6" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="398.667" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">公式27</text>
+  <text x="396.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="601.333" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="601.333" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <rect x="625.333" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="635.333" y="266" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">100级近似差异来源</text>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="种族×2">
+  <rect x="639.333" y="280" width="11" height="11" rx="3" fill="#F16B5B"/>
+  <text x="655.333" y="290" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="stacked-component-label">种族×2</text>
+  <text x="742.667" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">200</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="IV">
+  <rect x="750.667" y="280" width="11" height="11" rx="3" fill="#E6A817"/>
+  <text x="766.667" y="290" font-size="10" font-weight="700" fill="#795100" text-anchor="start" data-role="stacked-component-label">IV</text>
+  <text x="854" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">31</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="EV÷4">
+  <rect x="639.333" y="299" width="11" height="11" rx="3" fill="#7A5AF8"/>
+  <text x="655.333" y="309" font-size="10" font-weight="700" fill="#5137B8" text-anchor="start" data-role="stacked-component-label">EV÷4</text>
+  <text x="742.667" y="309" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">63</text>
+  </g>
+  <rect x="653.333" y="344" width="132.426" height="36" rx="3" fill="#F16B5B"/>
+  <rect x="785.76" y="344" width="20.526" height="36" rx="3" fill="#E6A817"/>
+  <rect x="806.286" y="344" width="41.714" height="36" rx="3" fill="#7A5AF8"/>
+  <text x="848" y="399" font-size="10" font-weight="750" fill="#14213D" text-anchor="end">总计 294</text>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">HP比非HP多等级与10点常数；种族、个体和努力值的影响还会被等级、性格与取整改变。</text>
+  </g>
+</svg>

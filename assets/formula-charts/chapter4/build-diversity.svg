@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="23,24" data-interactive-tooltips="true">
+  <title id="title">Build可行性与分布熵</title>
+  <desc id="desc">Build可行性与分布熵；数量和分布是两项指标，熵需要指定对数底。参数：数量和分布是两项指标，熵需要指定对数底。公式23·有效Build数：理论总数×可行性比率，理论100种、可行8%，期望8种；公式24·Build分布熵：−Σp log₂p，log2示例2.609 bit；使用不等于可行。怎么看：数量和分布是两项指标，熵需要指定对数底。关键点：可行性8% → 有效8种；log2熵2.609；使用不等于可行。一句话结论：理论100种、可行8%，期望8种；log2示例2.609 bit；使用不等于可行</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 04</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">Build可行性与分布熵</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 23 · 24</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">数量和分布是两项指标，熵需要指定对数底</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="23" data-series="bar">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 23 · 有效Build数 ：理论总数×可行性比率</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">理论100种、可行8%，期望8种</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="24" data-series="bar">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="150" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 24 · Build分布熵 ：−Σp log₂p</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">log2示例2.609 bit；使用不等于可行</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式23 · 理论100种Build</text>
+  <line x1="130" y1="474" x2="472" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="不可行" data-value="92">
+  <rect x="162.49" y="299" width="106.02" height="175" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="92">
+  <rect x="204.5" y="284" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="215.5" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">92</text>
+  </g>
+  <text x="215.5" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">不可行</text>
+  </g>
+  <g data-role="bar-mark" data-label="可行" data-value="8">
+  <rect x="333.49" y="458.783" width="106.02" height="15.217" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="8">
+  <rect x="377.5" y="443.783" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="386.5" y="454.783" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">8</text>
+  </g>
+  <text x="386.5" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">可行</text>
+  </g>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式24 · H₂=2.609 bit；Hₑ=1.808</text>
+  <line x1="524" y1="474" x2="866" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="A" data-value="30">
+  <rect x="532.122" y="299" width="26.505" height="175" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="30">
+  <rect x="534.375" y="284" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="545.375" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">30</text>
+  </g>
+  <text x="545.375" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">A</text>
+  </g>
+  <g data-role="bar-mark" data-label="B" data-value="25">
+  <rect x="574.872" y="328.167" width="26.505" height="145.833" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="25">
+  <rect x="577.125" y="313.167" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="588.125" y="324.167" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">25</text>
+  </g>
+  <text x="588.125" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">B</text>
+  </g>
+  <g data-role="bar-mark" data-label="C" data-value="15">
+  <rect x="617.622" y="386.5" width="26.505" height="87.5" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="15">
+  <rect x="619.875" y="371.5" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="630.875" y="382.5" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">15</text>
+  </g>
+  <text x="630.875" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">C</text>
+  </g>
+  <g data-role="bar-mark" data-label="D" data-value="10">
+  <rect x="660.372" y="415.667" width="26.505" height="58.333" rx="3" fill="#E6A817"/>
+  <g data-role="bar-value-label" data-value="10">
+  <rect x="662.625" y="400.667" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="673.625" y="411.667" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">10</text>
+  </g>
+  <text x="673.625" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">D</text>
+  </g>
+  <g data-role="bar-mark" data-label="E" data-value="8">
+  <rect x="703.122" y="427.333" width="26.505" height="46.667" rx="3" fill="#7A5AF8"/>
+  <g data-role="bar-value-label" data-value="8">
+  <rect x="707.375" y="412.333" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="716.375" y="423.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">8</text>
+  </g>
+  <text x="716.375" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">E</text>
+  </g>
+  <g data-role="bar-mark" data-label="F" data-value="5">
+  <rect x="745.872" y="444.833" width="26.505" height="29.167" rx="3" fill="#2E9D67"/>
+  <g data-role="bar-value-label" data-value="5">
+  <rect x="750.125" y="429.833" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="759.125" y="440.833" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">5</text>
+  </g>
+  <text x="759.125" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">F</text>
+  </g>
+  <g data-role="bar-mark" data-label="G" data-value="4">
+  <rect x="788.622" y="450.667" width="26.505" height="23.333" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="4">
+  <rect x="792.875" y="435.667" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="801.875" y="446.667" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">4</text>
+  </g>
+  <text x="801.875" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">G</text>
+  </g>
+  <g data-role="bar-mark" data-label="H" data-value="3">
+  <rect x="831.372" y="456.5" width="26.505" height="17.5" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="3">
+  <rect x="835.625" y="441.5" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="844.625" y="452.5" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">3</text>
+  </g>
+  <text x="844.625" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">H</text>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="可行性8% → 有效8种">
+  <circle cx="386.5" cy="466.391" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="386.5" cy="466.391" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="386.5" cy="466.391" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="112" y="319" width="166" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="122" y="339" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">可行性8% → 有效8种</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="log2熵2.609；使用不等于可行">
+  <circle cx="545.375" cy="317" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="545.375" cy="317" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="545.375" cy="317" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="650" y="290" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="660" y="310" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">log2熵2.609；使用不等于</text>
+  <text x="660" y="326" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">可行</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">数量和分布是两项指标，熵需要指定对数底</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">理论100种、可行8%，期望8种；log2示例2.609 bit；使用不等于可行</text>
+  </g>
+</svg>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="22,23,24" data-interactive-tooltips="true">
+  <title id="title">冷却缩减的叠加方式决定极限</title>
+  <desc id="desc">加法、乘法和带40%下限的混合冷却缩减曲线。参数：基础冷却=10秒；T是总CDR，公式23假设两项来源相等、各为T÷2。。公式22·加法冷却缩减：FinalCD = BaseCD×max(0, 1−ΣCDRᵢ)，红实线：本图BaseCD=10秒，T=ΣCDRᵢ；公式23·乘法冷却缩减：FinalCD = BaseCD×(1−CDR₁)×(1−CDR₂)，蓝虚线：本图两项来源相等，各为T÷2；公式24·最低冷却保护：FinalCD = BaseCD×max(0.4, 1−T)，黄点线：本图BaseCD=10秒，最低停在4秒。怎么看：从横轴的总 CDR 向上看，再从纵轴读最终冷却；线越低，技能等得越短。。关键点：地板从这里生效。一句话结论：红线会降到0秒，蓝线慢慢下降，黄线最低停在4秒；三种叠加规则的极限完全不同。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">冷却缩减的叠加方式决定极限</text>
+  <rect x="725" y="28" width="193" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="821.5" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 22 · 23 · 24</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础冷却=10秒；T是总CDR，公式23假设两项来源相等、各为T÷2。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="22" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#F16B5B" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 22 · 加法冷却缩减 ：FinalCD = BaseCD×max(0, 1−ΣCDRᵢ)</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：本图BaseCD=10秒，T=ΣCDRᵢ</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="23" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 23 · 乘法冷却缩减 ：FinalCD = BaseCD×(1−CDR₁)×(1−CDR₂)</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝虚线：本图两项来源相等，各为T÷2</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="24" data-series="line">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="192" x2="102" y2="192" stroke="#E6A817" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 24 · 最低冷却保护 ：FinalCD = BaseCD×max(0.4, 1−T)</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">黄点线：本图BaseCD=10秒，最低停在4秒</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="110" y1="441.81" x2="872" y2="441.81" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="445.81" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">2</text>
+  <line x1="110" y1="397.619" x2="872" y2="397.619" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="401.619" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">4</text>
+  <line x1="110" y1="353.429" x2="872" y2="353.429" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="357.429" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">6</text>
+  <line x1="110" y1="309.238" x2="872" y2="309.238" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="313.238" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">8</text>
+  <line x1="110" y1="265.048" x2="872" y2="265.048" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="269.048" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">10</text>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0%</text>
+  <line x1="262.4" y1="254" x2="262.4" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="262.4" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">20%</text>
+  <line x1="414.8" y1="254" x2="414.8" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="414.8" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">40%</text>
+  <line x1="567.2" y1="254" x2="567.2" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="567.2" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">60%</text>
+  <line x1="719.6" y1="254" x2="719.6" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="719.6" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">80%</text>
+  <line x1="872" y1="254" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="872" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100%</text>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">总冷却缩减 T（%）</text>
+  <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">最终冷却（秒）</text>
+  <line x1="126" y1="271" x2="150" y2="271" stroke="#F16B5B" stroke-width="4"/>
+  <text x="158" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式22 · 加法</text>
+  <line x1="295" y1="271" x2="319" y2="271" stroke="#2F80ED" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="327" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式23 · 两来源乘法</text>
+  <line x1="503" y1="271" x2="527" y2="271" stroke="#E6A817" stroke-width="4" stroke-dasharray="3 5"/>
+  <text x="535" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">公式24 · 最低40%</text>
+  <g data-role="line-series" data-series-name="公式22 · 加法">
+  <polyline points="110,265.048 119.525,267.81 129.05,270.571 138.575,273.333 148.1,276.095 157.625,278.857 167.15,281.619 176.675,284.381 186.2,287.143 195.725,289.905 205.25,292.667 214.775,295.429 224.3,298.19 233.825,300.952 243.35,303.714 252.875,306.476 262.4,309.238 271.925,312 281.45,314.762 290.975,317.524 300.5,320.286 310.025,323.048 319.55,325.81 329.075,328.571 338.6,331.333 348.125,334.095 357.65,336.857 367.175,339.619 376.7,342.381 386.225,345.143 395.75,347.905 405.275,350.667 414.8,353.429 424.325,356.19 433.85,358.952 443.375,361.714 452.9,364.476 462.425,367.238 471.95,370 481.475,372.762 491,375.524 500.525,378.286 510.05,381.048 519.575,383.81 529.1,386.571 538.625,389.333 548.15,392.095 557.675,394.857 567.2,397.619 576.725,400.381 586.25,403.143 595.775,405.905 605.3,408.667 614.825,411.429 624.35,414.19 633.875,416.952 643.4,419.714 652.925,422.476 662.45,425.238 671.975,428 681.5,430.762 691.025,433.524 700.55,436.286 710.075,439.048 719.6,441.81 729.125,444.571 738.65,447.333 748.175,450.095 757.7,452.857 767.225,455.619 776.75,458.381 786.275,461.143 795.8,463.905 805.325,466.667 814.85,469.429 824.375,472.19 833.9,474.952 843.425,477.714 852.95,480.476 862.475,483.238 872,486" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式23 · 两来源乘法">
+  <polyline points="110,265.048 119.525,267.801 129.05,270.537 138.575,273.256 148.1,275.957 157.625,278.641 167.15,281.308 176.675,283.958 186.2,286.59 195.725,289.206 205.25,291.804 214.775,294.384 224.3,296.948 233.825,299.494 243.35,302.023 252.875,304.534 262.4,307.029 271.925,309.506 281.45,311.965 290.975,314.408 300.5,316.833 310.025,319.241 319.55,321.632 329.075,324.006 338.6,326.362 348.125,328.701 357.65,331.023 367.175,333.327 376.7,335.614 386.225,337.884 395.75,340.137 405.275,342.372 414.8,344.59 424.325,346.791 433.85,348.975 443.375,351.141 452.9,353.29 462.425,355.422 471.95,357.537 481.475,359.634 491,361.714 500.525,363.777 510.05,365.823 519.575,367.851 529.1,369.862 538.625,371.856 548.15,373.832 557.675,375.791 567.2,377.733 576.725,379.658 586.25,381.565 595.775,383.456 605.3,385.329 614.825,387.184 624.35,389.023 633.875,390.844 643.4,392.648 652.925,394.434 662.45,396.204 671.975,397.956 681.5,399.69 691.025,401.408 700.55,403.108 710.075,404.791 719.6,406.457 729.125,408.106 738.65,409.737 748.175,411.351 757.7,412.948 767.225,414.527 776.75,416.089 786.275,417.634 795.8,419.162 805.325,420.672 814.85,422.165 824.375,423.641 833.9,425.1 843.425,426.541 852.95,427.965 862.475,429.372 872,430.762" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式24 · 最低40%">
+  <polyline points="110,265.048 119.525,267.81 129.05,270.571 138.575,273.333 148.1,276.095 157.625,278.857 167.15,281.619 176.675,284.381 186.2,287.143 195.725,289.905 205.25,292.667 214.775,295.429 224.3,298.19 233.825,300.952 243.35,303.714 252.875,306.476 262.4,309.238 271.925,312 281.45,314.762 290.975,317.524 300.5,320.286 310.025,323.048 319.55,325.81 329.075,328.571 338.6,331.333 348.125,334.095 357.65,336.857 367.175,339.619 376.7,342.381 386.225,345.143 395.75,347.905 405.275,350.667 414.8,353.429 424.325,356.19 433.85,358.952 443.375,361.714 452.9,364.476 462.425,367.238 471.95,370 481.475,372.762 491,375.524 500.525,378.286 510.05,381.048 519.575,383.81 529.1,386.571 538.625,389.333 548.15,392.095 557.675,394.857 567.2,397.619 576.725,397.619 586.25,397.619 595.775,397.619 605.3,397.619 614.825,397.619 624.35,397.619 633.875,397.619 643.4,397.619 652.925,397.619 662.45,397.619 671.975,397.619 681.5,397.619 691.025,397.619 700.55,397.619 710.075,397.619 719.6,397.619 729.125,397.619 738.65,397.619 748.175,397.619 757.7,397.619 767.225,397.619 776.75,397.619 786.275,397.619 795.8,397.619 805.325,397.619 814.85,397.619 824.375,397.619 833.9,397.619 843.425,397.619 852.95,397.619 862.475,397.619 872,397.619" fill="none" stroke="#E6A817" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="地板从这里生效">
+  <circle cx="567.2" cy="397.619" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="567.2" cy="397.619" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="567.2" cy="397.619" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="577.2" y="367.619" width="106" height="30" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="587.2" y="387.619" font-size="12" font-weight="700" fill="#795100" text-anchor="start">地板从这里生效</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">从横轴的总 CDR 向上看，再从纵轴读最终冷却；线越低，技能等得越短。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">红线会降到0秒，蓝线慢慢下降，黄线最低停在4秒；三种叠加规则的极限完全不同。</text>
+  </g>
+</svg>

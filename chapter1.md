@@ -38,35 +38,19 @@ $$\text{Damage} = \max(\text{ATK} - \text{DEF}, \text{MinDamage})$$
 **乘法模型（除法模型）：**
 $$\text{Damage} = \text{ATK} \times \frac{100}{100 + \text{DEF}}$$
 
+<!-- formula-chart:damage-models -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="1,2,3,4">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/damage-models.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-damage-models" title="交互图表：三种防御模型如何改变伤害；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-damage-models"><span>公式图解</span>ATK=100，最低伤害=10；红实线、黄虚线、蓝点线分别对应公式2、3、4。<a class="formula-chart__open" href="assets/formula-charts/chapter1/damage-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 这种模型中，防御力提供百分比减伤。特点包括：
 - 防御力的收益递减，符合边际效应递减规律
 - 不会出现零伤害的情况（除非ATK=0）
 - 更容易控制伤害的上下限
 - 适合数值跨度大的游戏
-
-我们可以用ASCII图来展示两种模型的差异：
-
-```
-加法模型的伤害曲线（ATK=100）：
-Damage
-100 |*
- 80 | *
- 60 |  *
- 40 |   *
- 20 |    *
-  0 |_____*************___
-    0  20  40  60  80  100  120  DEF
-
-乘法模型的伤害曲线（ATK=100）：
-Damage
-100 |*
- 80 | **
- 60 |   ***
- 40 |      ****
- 20 |          *******
-  0 |________________*****___
-    0   50   100   150   200  DEF
-```
 
 ### 1.1.2 混合模型与高级公式
 
@@ -78,10 +62,26 @@ $$\text{DamageMultiplier} = \begin{cases}
 2 - \frac{100}{100 - \text{Armor}} & \text{if Armor} < 0
 \end{cases}$$
 
+<!-- formula-chart:negative-armor -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="5">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/negative-armor.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-negative-armor" title="交互图表：正负护甲是一条连续曲线；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-negative-armor"><span>公式图解</span>A=护甲，M=伤害倍率；A=0 时 M=1，最终伤害=基础伤害×M。<a class="formula-chart__open" href="assets/formula-charts/chapter1/negative-armor.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 这个公式巧妙地处理了负护甲（护甲穿透）的情况，使其产生递增伤害而非无限伤害。
 
 **《魔兽世界》的护甲公式：**
 $$\text{DamageReduction} = \frac{\text{Armor}}{\text{Armor} + K \times \text{AttackerLevel}}$$
+
+<!-- formula-chart:level-scaled-armor -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="6">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/level-scaled-armor.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-level-scaled-armor" title="交互图表：等级抬高了有效护甲门槛；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-level-scaled-armor"><span>公式图解</span>K=450护甲/级；对比攻击者20、40、60级，纵轴是挡掉伤害的比例。<a class="formula-chart__open" href="assets/formula-charts/chapter1/level-scaled-armor.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 其中$K$是一个常数（通常在400-500之间），这个公式考虑了攻击者等级，使得护甲的效果会随着敌人等级提升而降低。
 
@@ -90,6 +90,14 @@ $$\text{DamageReduction} = \frac{\text{Armor}}{\text{Armor} + K \times \text{Att
 为了避免战斗过于机械，通常会给伤害加入一定的浮动范围：
 
 $$\text{FinalDamage} = \text{BaseDamage} \times \text{Random}(0.9, 1.1)$$
+
+<!-- formula-chart:damage-randomness -->
+<figure class="formula-chart" data-formulas="7">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/damage-randomness.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-damage-randomness" aria-label="打开大图：±10% 浮动意味着什么">
+    <img src="assets/formula-charts/chapter1/damage-randomness.svg" alt="基础伤害1000在正负10%均匀随机下的伤害区间和分布" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-damage-randomness"><span>公式图解</span>基础伤害=1000；把连续区间900–1100分成11个等宽示意小段，均匀分布只是本图假设。</figcaption>
+</figure>
 
 这个±10%的浮动是许多游戏的默认选择，既保证了一定的随机性，又不会让玩家感觉失控。
 
@@ -105,6 +113,14 @@ $$\text{Effect} = \frac{a \times \text{Stat}}{b + \text{Stat}}$$
 
 **平方根函数：**
 $$\text{Effect} = a \times \sqrt{\text{Stat}}$$
+
+<!-- formula-chart:diminishing-returns -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="8,9,10">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/diminishing-returns.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-diminishing-returns" title="交互图表：三种收益递减函数；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-diminishing-returns"><span>公式图解</span>三条曲线都除以各自在 x=1000 时的值，因此终点被人为对齐为1，只比较形状。<a class="formula-chart__open" href="assets/formula-charts/chapter1/diminishing-returns.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 这些函数都具有导数递减的特性，即每增加相同的属性点数，获得的收益会越来越少。
 
@@ -179,18 +195,26 @@ $$\text{Stat}_{\text{level}} = \text{Base} + a \times \text{Level} + b \times \t
 **指数成长：**
 $$\text{Stat}_{\text{level}} = \text{Base} \times (1 + \text{GrowthRate})^{\text{Level}}$$
 
+<!-- formula-chart:growth-curves -->
+<figure class="formula-chart" data-formulas="11,12,13">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/growth-curves.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-growth-curves" aria-label="打开大图：成长模型决定后期膨胀速度">
+    <img src="assets/formula-charts/chapter1/growth-curves.svg" alt="线性、多项式和指数属性成长在1到100级的对比曲线" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-growth-curves"><span>公式图解</span>L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。</figcaption>
+</figure>
+
 不同的成长模式会导致不同的游戏体验：
 
 ```
-属性成长对比（Level 1-100）：
+属性成长对比（严格按图中公式参数，Level 直接从1代入）：
       Linear  Polynomial  Exponential
-L1    100     100         100
-L25   600     750         943  
-L50   1100    2000        3759
-L75   1600    3750        8447
-L100  2100    6000        13780
+L1    120     110.5       105
+L25   600     662.5       338.6
+L50   1100    1850        1146.7
+L75   1600    3662.5      3883.3
+L100  2100    6100        13150.1
 
-成长差异 = 21x    60x       137x
+L100÷L1 ≈ 17.5x  55.2x       125.2x
 ```
 
 ### 1.2.4 属性权重与战力评分
@@ -198,6 +222,14 @@ L100  2100    6000        13780
 战力（Combat Power）是对角色综合实力的量化评估。一个简单的战力公式：
 
 $$\text{CP} = w_1 \times \text{ATK} + w_2 \times \text{DEF} + w_3 \times \text{HP} + w_4 \times \text{SPD}$$
+
+<!-- formula-chart:weighted-combat-power -->
+<figure class="formula-chart" data-formulas="14">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/weighted-combat-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-weighted-combat-power" aria-label="打开大图：线性战力是一张贡献账单">
+    <img src="assets/formula-charts/chapter1/weighted-combat-power.svg" alt="攻击、防御、生命和速度在加权战力中的堆叠贡献" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-weighted-combat-power"><span>公式图解</span>ATK=1000、DEF=500、HP=5000、SPD=100；权重依次为1、0.8、0.1、4。</figcaption>
+</figure>
 
 其中权重$w_i$的确定需要考虑：
 1. 属性在实际战斗中的重要性
@@ -209,7 +241,15 @@ $$\text{CP} = w_1 \times \text{ATK} + w_2 \times \text{DEF} + w_3 \times \text{H
 $$\text{CP} = \sqrt{\text{ATK} \times \text{HP}} + \text{DEF} \times 0.8 + \text{CritScore}$$
 
 其中：
-$$\text{CritScore} = \text{CritRate} \times (1 + \text{CritDMG})$$
+$$\text{CritScore} = \text{CritRate} \times \text{CritMultiplier}$$
+
+<!-- formula-chart:nonlinear-combat-power -->
+<figure class="formula-chart" data-formulas="15,16">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/nonlinear-combat-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-nonlinear-combat-power" aria-label="打开大图：非线性战力体现属性协同">
+    <img src="assets/formula-charts/chapter1/nonlinear-combat-power.svg" alt="攻击生命协同、防御和暴击分数对非线性战力的贡献分解" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-nonlinear-combat-power"><span>公式图解</span>ATK=1000、HP=5000、DEF=500、暴击率=30%、暴击总倍率=2倍。</figcaption>
+</figure>
 
 ## 1.3 概率机制设计
 
@@ -221,6 +261,14 @@ $$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + \text{CritRate} \times (
 
 例如，50%暴击率和200%暴击伤害的期望伤害为：
 $$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + 0.5 \times (2 - 1)] = 1.5 \times \text{BaseDamage}$$
+
+<!-- formula-chart:critical-expectation -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="17,18">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/critical-expectation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-critical-expectation" title="交互图表：暴击率线性抬高期望伤害；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-critical-expectation"><span>公式图解</span>基础伤害归一化为1；M明确表示暴击时的总倍率：1.5倍、2倍、2.5倍。<a class="formula-chart__open" href="assets/formula-charts/chapter1/critical-expectation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 暴击系统的设计要点：
 1. **上限设置**：通常暴击率上限为100%，暴击伤害上限为300-500%
@@ -266,6 +314,14 @@ $$\text{HitChance} = \text{Accuracy} - \text{Evasion}$$
 **乘法判定：**
 $$\text{HitChance} = \text{Accuracy} \times (1 - \text{Evasion})$$
 
+<!-- formula-chart:hit-evasion -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="19,20">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/hit-evasion.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-hit-evasion" title="交互图表：两种命中判定的差距会随闪避扩大；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-hit-evasion"><span>公式图解</span>准确率A=90%，闪避率E从0%增加到90%；公式19结果最低截到0。<a class="formula-chart__open" href="assets/formula-charts/chapter1/hit-evasion.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 两种方式的区别：
 ```
 例：90%命中 vs 20%闪避
@@ -294,6 +350,14 @@ $$\text{HitChance} = \text{Accuracy} \times (1 - \text{Evasion})$$
 
 $$\text{CD} = \frac{\text{SkillPower}}{\text{DesiredFrequency}} \times \text{BalanceFactor}$$
 
+<!-- formula-chart:cooldown-budget -->
+<figure class="formula-chart" data-formulas="21">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/cooldown-budget.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-cooldown-budget" aria-label="打开大图：技能强度、频率与冷却预算">
+    <img src="assets/formula-charts/chapter1/cooldown-budget.svg" alt="技能强度和期望频率共同决定冷却时间的热力图" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-cooldown-budget"><span>公式图解</span>SkillPower=1–12（无量纲），预算频率=0.1–1次/秒，无量纲BalanceFactor=1；每格写冷却秒数。</figcaption>
+</figure>
+
 技能分类与典型CD：
 - **普攻**：0-1秒，核心输出手段
 - **小技能**：3-6秒，战术性技能
@@ -303,13 +367,21 @@ $$\text{CD} = \frac{\text{SkillPower}}{\text{DesiredFrequency}} \times \text{Bal
 CD缩减的计算方式：
 
 **加法叠加（容易失衡）：**
-$$\text{FinalCD} = \text{BaseCD} - \text{CDR}_1 - \text{CDR}_2 - ...$$
+$$\text{FinalCD} = \text{BaseCD} \times \max(0, 1 - \sum_i \text{CDR}_i)$$
 
 **乘法叠加（推荐）：**
 $$\text{FinalCD} = \text{BaseCD} \times (1 - \text{CDR}_1) \times (1 - \text{CDR}_2) \times ...$$
 
 **混合模式（更精细的控制）：**
 $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
+
+<!-- formula-chart:cooldown-reduction -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="22,23,24">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/cooldown-reduction.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-cooldown-reduction" title="交互图表：冷却缩减的叠加方式决定极限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-cooldown-reduction"><span>公式图解</span>基础冷却=10秒；T是总CDR，公式23假设两项来源相等、各为T÷2。<a class="formula-chart__open" href="assets/formula-charts/chapter1/cooldown-reduction.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 这确保了CD不会低于原始值的40%。
 
@@ -324,6 +396,14 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
 
 $$\text{ManaRegen} = \text{Base} + \text{Level} \times 2 + \text{Spirit} \times 0.5$$
 
+<!-- formula-chart:mana-regeneration -->
+<figure class="formula-chart" data-formulas="25">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/mana-regeneration.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-mana-regeneration" aria-label="打开大图：等级与精神共同贡献法力回复">
+    <img src="assets/formula-charts/chapter1/mana-regeneration.svg" alt="不同精神属性下等级与每秒法力回复的关系曲线" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-mana-regeneration"><span>公式图解</span>基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。</figcaption>
+</figure>
+
 **能量（Energy）系统：**
 - 特点：快速回复、上限较低、鼓励连续作战
 - 回复方式：每秒固定回复
@@ -331,12 +411,28 @@ $$\text{ManaRegen} = \text{Base} + \text{Level} \times 2 + \text{Spirit} \times 
 
 $$\text{EnergyRegen} = 10 + \text{AttackSpeed} \times 2 \text{ per second}$$
 
+<!-- formula-chart:energy-regeneration -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="26">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/energy-regeneration.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-energy-regeneration" title="交互图表：攻速把能量回复绑定到战斗节奏；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-energy-regeneration"><span>公式图解</span>这里的AttackSpeed明确解释为每秒攻击次数0–5；基础回复为10点/秒。<a class="formula-chart__open" href="assets/formula-charts/chapter1/energy-regeneration.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 **怒气（Rage）系统：**
 - 特点：战斗中积累、非战斗衰减
 - 积累方式：造成伤害、受到伤害
 - 适用：强调进攻的职业
 
 $$\text{RageGain} = \frac{\text{Damage} \times 10}{\text{MaxHP}} + \text{BonusRage}$$
+
+<!-- formula-chart:rage-generation -->
+<figure class="formula-chart" data-formulas="27">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/rage-generation.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rage-generation" aria-label="打开大图：怒气取决于单次伤害占最大生命的比例">
+    <img src="assets/formula-charts/chapter1/rage-generation.svg" alt="不同额外怒气下伤害生命比与怒气获取量的关系" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-rage-generation"><span>公式图解</span>横轴是本次伤害÷获得怒气角色的最大生命；对比额外怒气0、2.5、5。</figcaption>
+</figure>
 
 **连击点（Combo Points）系统：**
 - 特点：先积累后消耗、强调连招
@@ -355,6 +451,14 @@ $$\text{RageGain} = \frac{\text{Damage} \times 10}{\text{MaxHP}} + \text{BonusRa
 技能伤害通常基于角色属性和技能系数：
 
 $$\text{SkillDamage} = \text{ATK} \times \text{SkillRatio} + \text{FlatBonus}$$
+
+<!-- formula-chart:skill-scaling -->
+<figure class="formula-chart" data-formulas="28">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/skill-scaling.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-skill-scaling" aria-label="打开大图：技能倍率改变攻击力的边际价值">
+    <img src="assets/formula-charts/chapter1/skill-scaling.svg" alt="不同技能倍率下攻击力与技能伤害的关系曲线" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-skill-scaling"><span>公式图解</span>固定伤害=200；技能倍率1倍、2.5倍、4倍；1k表示1000点。</figcaption>
+</figure>
 
 系数设计原则：
 1. **风险收益平衡**：高风险技能应有更高系数
@@ -378,6 +482,14 @@ Combo系统增加战斗的技巧性和观赏性：
 在规定时间内连续使用技能获得加成：
 $$\text{ComboDamage} = \text{BaseDamage} \times (1 + 0.1 \times \text{ComboCount})$$
 
+<!-- formula-chart:combo-damage -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="29">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/combo-damage.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-combo-damage" title="交互图表：连击数提供可预测的线性奖励；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-combo-damage"><span>公式图解</span>基础伤害归一化为1；横轴0表示还没有完成连击，每完成1击再加10%。<a class="formula-chart__open" href="assets/formula-charts/chapter1/combo-damage.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 **条件触发型：**
 特定技能序列触发额外效果：
 ```
@@ -389,6 +501,14 @@ A技能 → C技能 → B技能 = 额外50%伤害
 **积分累积型：**
 根据Combo数获得积分，积分可兑换强化效果：
 $$\text{ComboScore} = \sum_{i=1}^{n} i \times \text{HitDamage}_i$$
+
+<!-- formula-chart:combo-score -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="30">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/combo-score.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-combo-score" title="交互图表：后段命中对连击积分贡献更大；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-combo-score"><span>公式图解</span>每击伤害都设为100；只画第1–10击的整数圆点，绿点是本击，蓝点是累计。<a class="formula-chart__open" href="assets/formula-charts/chapter1/combo-score.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ## 1.5 案例分析
 
@@ -403,6 +523,14 @@ $$\text{ComboScore} = \sum_{i=1}^{n} i \times \text{HitDamage}_i$$
 
 **帧优势（Frame Advantage）：**
 $$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$
+
+<!-- formula-chart:frame-advantage -->
+<figure class="formula-chart" data-formulas="31">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/frame-advantage.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-frame-advantage" aria-label="打开大图：帧优势划分进攻权">
+    <img src="assets/formula-charts/chapter1/frame-advantage.svg" alt="受击硬直与恢复帧组合形成正负帧优势的矩阵" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-frame-advantage"><span>公式图解</span>帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。</figcaption>
+</figure>
 
 当优势为正时，攻击方可以先行动；为负时，防守方反击。
 
@@ -431,6 +559,14 @@ $$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$
 
 **基础DPS公式：**
 $$\text{DPS} = \frac{\text{WeaponDamage} + \text{AP} \times \text{APRatio}}{\text{AttackSpeed}}$$
+
+<!-- formula-chart:attack-speed-dps -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="32">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/attack-speed-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-attack-speed-dps" title="交互图表：分母必须解释为攻击间隔；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-attack-speed-dps"><span>公式图解</span>武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。<a class="formula-chart__open" href="assets/formula-charts/chapter1/attack-speed-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 其中：
 - WeaponDamage：武器基础伤害
@@ -462,6 +598,14 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 不同属性对DPS的贡献：
 
 $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}_i \times \text{Weight}_i$$
+
+<!-- formula-chart:rotation-and-stat-dps -->
+<figure class="formula-chart" data-formulas="33,34">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rotation-and-stat-dps" aria-label="打开大图：循环 DPS 与属性增量的贡献分解">
+    <img src="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" alt="技能循环伤害构成和属性权重带来的DPS增量组合图" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-rotation-and-stat-dps"><span>公式图解</span>左：10秒循环的三项伤害；右：+100攻击、+5暴击点、+5急速点各自带来的DPS增量。</figcaption>
+</figure>
 
 典型的权重表：
 ```
@@ -601,14 +745,22 @@ $$\text{DamageReduction} = \begin{cases}
 \frac{\text{Armor}}{200 - \text{Armor}} & \text{if Armor} < 0
 \end{cases}$$
 
+<!-- formula-chart:exercise-armor-curve -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="35">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-armor-curve.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-armor-curve" title="交互图表：练习答案的正负护甲减伤曲线；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-armor-curve"><span>公式图解</span>按答案原式作图；正值是减伤，负值是易伤，护甲0一定作为采样点画出。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-armor-curve.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 关键点：
-- Armor = -100: -100% (2倍伤害)
+- Armor = -100: -33.3%（承受伤害约为1.333倍）
 - Armor = 0: 0%
 - Armor = 100: 50%
 - Armor = 300: 75%
 - Armor = 500: 83.3%
 
-该公式满足所有要求，在0点连续且可导。
+这只是对建议公式的诊断结果，它并未满足所有要求：0≤Armor<25时减伤低于20%，Armor>400时高于80%；0点连续但不可导，−100点也不是2倍伤害。若要满足题设，需要重新设计并验证公式，而不能沿用该答案。
 </details>
 
 **题目6：概率系统优化**

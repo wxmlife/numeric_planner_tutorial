@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="25">
+  <title id="title">每次翻倍很快变成材料墙</title>
+  <desc id="desc">第1到第8次突破的指数材料需求柱状图。参数：基础需求=20；每次需求是上一次的2倍。。公式25·材料翻倍：需求ₙ=基础需求×2ⁿ⁻¹，每次需求翻倍，第5次是第1次的16倍。怎么看：柱子每向右一格应翻倍；顶部数字就是本次材料需求。。一句话结论：第5次需要320，是第1次的16倍；若产出不跟着增长，周期会迅速拉长。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">每次翻倍很快变成材料墙</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 25</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础需求=20；每次需求是上一次的2倍。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="25" data-series="bar">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 25 · 材料翻倍 ：需求ₙ=基础需求×2ⁿ⁻¹</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">每次需求翻倍，第5次是第1次的16倍</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">基础需求20</text>
+  <line x1="130" y1="474" x2="866" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="第1次" data-value="20">
+  <rect x="147.48" y="472.633" width="57.04" height="1.367" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="20">
+  <rect x="165" y="457.633" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="176" y="468.633" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">20</text>
+  </g>
+  <text x="176" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第1次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第2次" data-value="40">
+  <rect x="239.48" y="471.266" width="57.04" height="2.734" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="40">
+  <rect x="257" y="456.266" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="268" y="467.266" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">40</text>
+  </g>
+  <text x="268" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第2次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第3次" data-value="80">
+  <rect x="331.48" y="468.531" width="57.04" height="5.469" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="80">
+  <rect x="349" y="453.531" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="360" y="464.531" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">80</text>
+  </g>
+  <text x="360" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第3次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第4次" data-value="160">
+  <rect x="423.48" y="463.062" width="57.04" height="10.938" rx="3" fill="#E6A817"/>
+  <g data-role="bar-value-label" data-value="160">
+  <rect x="437.5" y="448.062" width="29" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="452" y="459.062" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">160</text>
+  </g>
+  <text x="452" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第4次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第5次" data-value="320">
+  <rect x="515.48" y="452.125" width="57.04" height="21.875" rx="3" fill="#7A5AF8"/>
+  <g data-role="bar-value-label" data-value="320">
+  <rect x="529.5" y="437.125" width="29" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="544" y="448.125" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">320</text>
+  </g>
+  <text x="544" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第5次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第6次" data-value="640">
+  <rect x="607.48" y="430.25" width="57.04" height="43.75" rx="3" fill="#2E9D67"/>
+  <g data-role="bar-value-label" data-value="640">
+  <rect x="621.5" y="415.25" width="29" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="636" y="426.25" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">640</text>
+  </g>
+  <text x="636" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第6次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第7次" data-value="1280">
+  <rect x="699.48" y="386.5" width="57.04" height="87.5" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="1280">
+  <rect x="710" y="371.5" width="36" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="728" y="382.5" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">1280</text>
+  </g>
+  <text x="728" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第7次</text>
+  </g>
+  <g data-role="bar-mark" data-label="第8次" data-value="2560">
+  <rect x="791.48" y="299" width="57.04" height="175" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="2560">
+  <rect x="802" y="284" width="36" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="820" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">2560</text>
+  </g>
+  <text x="820" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">第8次</text>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">柱子每向右一格应翻倍；顶部数字就是本次材料需求。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">第5次需要320，是第1次的16倍；若产出不跟着增长，周期会迅速拉长。</text>
+  </g>
+</svg>

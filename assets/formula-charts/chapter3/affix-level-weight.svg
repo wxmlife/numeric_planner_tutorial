@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="29,30" data-interactive-tooltips="true">
+  <title id="title">先决定能进池，再决定抽中权重</title>
+  <desc id="desc">词缀等级门槛与乘法权重调整。参数：左图固定ItemLevel=60；右图Wbase=10，分别展示职业乘区0.1、1、10。。公式29·词缀等级：AffixLevel=max(Drop−5,Item·0.75)，掉落等级和物品等级两条门槛取较高者；公式30·实际词缀权重：Wactual=Wbase·fclass·fsmart·fdifficulty，多个乘区会把职业偏好迅速放大。怎么看：先读左图的资格门槛，再看右图同一基础权重被职业、智能和难度乘区放大多少。。关键点：DropLevel=50时两条门槛交会。一句话结论：AffixLevel决定词缀是否有资格出现，Wactual决定入池后多容易被抽到；两步不能混为一谈。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">先决定能进池，再决定抽中权重</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 29 · 30</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">左图固定ItemLevel=60；右图Wbase=10，分别展示职业乘区0.1、1、10。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="29" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 29 · 词缀等级 ：AffixLevel=max(Drop−5,Item·0.75)</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">掉落等级和物品等级两条门槛取较高者</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="30" data-series="bar">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="150" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 30 · 实际词缀权重 ：Wactual=Wbase·fclass·fsmart·fdifficulty</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">多个乘区会把职业偏好迅速放大</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">ItemLevel=60，所以0.75×60=45</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-5</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">47.5</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">100</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="DropLevel−5">
+  <polyline points="134,466.362 137.394,464.724 140.788,463.086 144.182,461.448 147.576,459.81 150.97,458.171 154.364,456.533 157.758,454.895 161.152,453.257 164.545,451.619 167.939,449.981 171.333,448.343 174.727,446.705 178.121,445.067 181.515,443.429 184.909,441.79 188.303,440.152 191.697,438.514 195.091,436.876 198.485,435.238 201.879,433.6 205.273,431.962 208.667,430.324 212.061,428.686 215.455,427.048 218.848,425.41 222.242,423.771 225.636,422.133 229.03,420.495 232.424,418.857 235.818,417.219 239.212,415.581 242.606,413.943 246,412.305 249.394,410.667 252.788,409.029 256.182,407.39 259.576,405.752 262.97,404.114 266.364,402.476 269.758,400.838 273.152,399.2 276.545,397.562 279.939,395.924 283.333,394.286 286.727,392.648 290.121,391.01 293.515,389.371 296.909,387.733 300.303,386.095 303.697,384.457 307.091,382.819 310.485,381.181 313.879,379.543 317.273,377.905 320.667,376.267 324.061,374.629 327.455,372.99 330.848,371.352 334.242,369.714 337.636,368.076 341.03,366.438 344.424,364.8 347.818,363.162 351.212,361.524 354.606,359.886 358,358.248 361.394,356.61 364.788,354.971 368.182,353.333 371.576,351.695 374.97,350.057 378.364,348.419 381.758,346.781 385.152,345.143 388.545,343.505 391.939,341.867 395.333,340.229 398.727,338.59 402.121,336.952 405.515,335.314 408.909,333.676 412.303,332.038 415.697,330.4 419.091,328.762 422.485,327.124 425.879,325.486 429.273,323.848 432.667,322.21 436.061,320.571 439.455,318.933 442.848,317.295 446.242,315.657 449.636,314.019 453.03,312.381 456.424,310.743 459.818,309.105 463.212,307.467 466.606,305.829 470,304.19" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">DropLevel−5</text>
+  <g data-role="line-series" data-series-name="最终AffixLevel">
+  <polyline points="134,386.095 137.394,386.095 140.788,386.095 144.182,386.095 147.576,386.095 150.97,386.095 154.364,386.095 157.758,386.095 161.152,386.095 164.545,386.095 167.939,386.095 171.333,386.095 174.727,386.095 178.121,386.095 181.515,386.095 184.909,386.095 188.303,386.095 191.697,386.095 195.091,386.095 198.485,386.095 201.879,386.095 205.273,386.095 208.667,386.095 212.061,386.095 215.455,386.095 218.848,386.095 222.242,386.095 225.636,386.095 229.03,386.095 232.424,386.095 235.818,386.095 239.212,386.095 242.606,386.095 246,386.095 249.394,386.095 252.788,386.095 256.182,386.095 259.576,386.095 262.97,386.095 266.364,386.095 269.758,386.095 273.152,386.095 276.545,386.095 279.939,386.095 283.333,386.095 286.727,386.095 290.121,386.095 293.515,386.095 296.909,386.095 300.303,386.095 303.697,384.457 307.091,382.819 310.485,381.181 313.879,379.543 317.273,377.905 320.667,376.267 324.061,374.629 327.455,372.99 330.848,371.352 334.242,369.714 337.636,368.076 341.03,366.438 344.424,364.8 347.818,363.162 351.212,361.524 354.606,359.886 358,358.248 361.394,356.61 364.788,354.971 368.182,353.333 371.576,351.695 374.97,350.057 378.364,348.419 381.758,346.781 385.152,345.143 388.545,343.505 391.939,341.867 395.333,340.229 398.727,338.59 402.121,336.952 405.515,335.314 408.909,333.676 412.303,332.038 415.697,330.4 419.091,328.762 422.485,327.124 425.879,325.486 429.273,323.848 432.667,322.21 436.061,320.571 439.455,318.933 442.848,317.295 446.242,315.657 449.636,314.019 453.03,312.381 456.424,310.743 459.818,309.105 463.212,307.467 466.606,305.829 470,304.19" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="249" y1="280" x2="269" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="275" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">最终AffixLevel</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">DropLevel</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">词缀等级</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">Wbase=10，其他乘区=1</text>
+  <line x1="524" y1="474" x2="866" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="不相关0.1" data-value="1">
+  <rect x="545.66" y="472.25" width="70.68" height="1.75" rx="3" fill="#E6A817"/>
+  <g data-role="bar-value-label" data-value="1">
+  <rect x="572" y="457.25" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="581" y="468.25" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">1</text>
+  </g>
+  <text x="581" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">不相关0.1</text>
+  </g>
+  <g data-role="bar-mark" data-label="普通1" data-value="10">
+  <rect x="659.66" y="456.5" width="70.68" height="17.5" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="10">
+  <rect x="684" y="441.5" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="695" y="452.5" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">10</text>
+  </g>
+  <text x="695" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">普通1</text>
+  </g>
+  <g data-role="bar-mark" data-label="本职10" data-value="100">
+  <rect x="773.66" y="299" width="70.68" height="175" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="100">
+  <rect x="794.5" y="284" width="29" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="809" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
+  </g>
+  <text x="809" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">本职10</text>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="DropLevel=50时两条门槛交会">
+  <circle cx="300.303" cy="386.095" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="300.303" cy="386.095" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="300.303" cy="386.095" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="108" y="323" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="118" y="343" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">DropLevel=50时两条门</text>
+  <text x="118" y="359" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">槛交会</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先读左图的资格门槛，再看右图同一基础权重被职业、智能和难度乘区放大多少。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">AffixLevel决定词缀是否有资格出现，Wactual决定入池后多容易被抽到；两步不能混为一谈。</text>
+  </g>
+</svg>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="9,10" data-interactive-tooltips="true">
+  <title id="title">两种交易税如何改变实收</title>
+  <desc id="desc">两种交易税如何改变实收；比较税率跳档与连续累进，重点观察玩家到手金额。参数：比较税率跳档与连续累进，重点观察玩家到手金额。公式9·分级交易税：V&lt;V1:2%；V1≤V&lt;V2:5%；否则10%，整笔跳档会出现净收入断崖并诱发拆单；公式10·累进交易税：T=V[T基+T进log(1+V/V阈)]，对数底未给；有效税率不封顶，参数不当可超过100%。怎么看：比较税率跳档与连续累进，重点观察玩家到手金额。关键点：999到1000出现税后收入断崖。一句话结论：整笔跳档会出现净收入断崖并诱发拆单；对数底未给；有效税率不封顶，参数不当可超过100%</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 05</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">两种交易税如何改变实收</text>
+  <rect x="791" y="28" width="127" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="854.5" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 9 · 10</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">比较税率跳档与连续累进，重点观察玩家到手金额</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="9" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 9 · 分级交易税 ：V&lt;V1:2%；V1≤V&lt;V2:5%；否则10%</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">整笔跳档会出现净收入断崖并诱发拆单</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="10" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="7 4"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 10 · 累进交易税 ：T=V[T基+T进log(1+V/V阈)]</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">对数底未给；有效税率不封顶，参数不当可超过100%</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式9 · V1=1000，V2=5000</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">2916</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">5832</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="卖家实收">
+  <polyline points="134,468 136.8,466.555 139.6,465.11 142.4,463.665 145.2,462.219 148,460.774 150.8,459.329 153.6,457.884 156.4,456.439 159.2,454.994 162,453.549 164.8,452.104 167.6,450.658 170.4,449.213 173.2,447.768 176,446.323 178.8,444.878 181.6,443.433 184.4,441.988 187.2,440.543 190,439.982 192.8,438.581 195.6,437.18 198.4,435.779 201.2,434.379 204,432.978 206.8,431.577 209.6,430.176 212.4,428.775 215.2,427.374 218,425.973 220.8,424.572 223.6,423.171 226.4,421.771 229.2,420.37 232,418.969 234.8,417.568 237.6,416.167 240.4,414.766 243.2,413.365 246,411.964 248.8,410.563 251.6,409.163 254.4,407.762 257.2,406.361 260,404.96 262.8,403.559 265.6,402.158 268.4,400.757 271.2,399.356 274,397.955 276.8,396.555 279.6,395.154 282.4,393.753 285.2,392.352 288,390.951 290.8,389.55 293.6,388.149 296.4,386.748 299.2,385.347 302,383.947 304.8,382.546 307.6,381.145 310.4,379.744 313.2,378.343 316,376.942 318.8,375.541 321.6,374.14 324.4,372.739 327.2,371.338 330,369.938 332.8,368.537 335.6,367.136 338.4,365.735 341.2,364.334 344,362.933 346.8,361.532 349.6,360.131 352.4,358.73 355.2,357.33 358,355.929 360.8,354.528 363.6,353.127 366.4,351.726 369.2,350.325 372,348.924 374.8,347.523 377.6,346.122 380.4,344.722 383.2,343.321 386,341.92 388.8,340.519 391.6,339.118 394.4,337.717 397.2,336.316 400,334.915 402.8,333.514 405.6,332.114 408.4,330.713 411.2,329.312 414,335.284 416.8,333.957 419.6,332.63 422.4,331.302 425.2,329.975 428,328.648 430.8,327.321 433.6,325.994 436.4,324.667 439.2,323.34 442,322.012 444.8,320.685 447.6,319.358 450.4,318.031 453.2,316.704 456,315.377 458.8,314.049 461.6,312.722 464.4,311.395 467.2,310.068 470,308.741" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">卖家实收</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">6000</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">成交额V</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">税后实收</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式10 · T基2%，T进2%，自然对数</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">3.59</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">7.18</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="有效税率%">
+  <polyline points="528,420.037 536.4,409.355 544.8,400.626 553.2,393.245 561.6,386.85 570,381.21 578.4,376.164 586.8,371.599 595.2,367.431 603.6,363.597 612,360.047 620.4,356.742 628.8,353.651 637.2,350.747 645.6,348.009 654,345.419 662.4,342.962 670.8,340.624 679.2,338.396 687.6,336.266 696,334.227 704.4,332.272 712.8,330.393 721.2,328.585 729.6,326.842 738,325.161 746.4,323.537 754.8,321.966 763.2,320.445 771.6,318.971 780,317.541 788.4,316.152 796.8,314.802 805.2,313.489 813.6,312.212 822,310.967 830.4,309.754 838.8,308.571 847.2,307.417 855.6,306.289 864,305.188" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">有效税率%</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1万</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">成交额V</text>
+  <text x="532" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">有效税率%</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="999到1000出现税后收入断崖">
+  <circle cx="190" cy="439.982" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="190" cy="439.982" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="190" cy="439.982" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="170" y="310" width="214" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="180" y="330" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">999到1000出现税后收入断崖</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">比较税率跳档与连续累进，重点观察玩家到手金额</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">整笔跳档会出现净收入断崖并诱发拆单；对数底未给；有效税率不封顶，参数不当可超过100%</text>
+  </g>
+</svg>

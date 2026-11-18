@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="1,2" data-interactive-tooltips="true">
+  <title id="title">货币与道具的价值锚定</title>
+  <desc id="desc">货币与道具的价值锚定；先统一单位，再看产出、稀有度和需求怎样改变等价值。参数：先统一单位，再看产出、稀有度和需求怎样改变等价值。公式1·时间价值锚定：V=T×E÷Q，Q必须采用单位时间产出；原式若T也是时长会有量纲歧义，需先统一口径；公式2·道具价值锚定：P=C(1+R)^αD，示例参数只解释稀有度与需求乘区，不代表真实成交价。怎么看：先统一单位，再看产出、稀有度和需求怎样改变等价值。关键点：Q翻倍，等价值减半。一句话结论：Q必须采用单位时间产出；原式若T也是时长会有量纲歧义，需先统一口径；示例参数只解释稀有度与需求乘区，不代表真实成交价</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 05</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">货币与道具的价值锚定</text>
+  <rect x="802" y="28" width="116" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="860" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 1 · 2</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">先统一单位，再看产出、稀有度和需求怎样改变等价值</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="1" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 1 · 时间价值锚定 ：V=T×E÷Q</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">Q必须采用单位时间产出；原式若T也是时长会有量纲歧义，需先统一口径</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="2" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="7 4"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 2 · 道具价值锚定 ：P=C(1+R)^αD</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">示例参数只解释稀有度与需求乘区，不代表真实成交价</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式1 · T×E固定为100</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">5.36</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">10.72</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="货币等价值">
+  <polyline points="134,307.552 142.4,337.022 150.8,357.346 159.2,372.21 167.6,383.554 176,392.495 184.4,399.724 192.8,405.69 201.2,410.697 209.6,414.959 218,418.631 226.4,421.828 234.8,424.636 243.2,427.122 251.6,429.338 260,431.326 268.4,433.12 276.8,434.747 285.2,436.228 293.6,437.583 302,438.828 310.4,439.974 318.8,441.034 327.2,442.017 335.6,442.93 344,443.781 352.4,444.577 360.8,445.322 369.2,446.021 377.6,446.678 386,447.297 394.4,447.881 402.8,448.433 411.2,448.956 419.6,449.451 428,449.921 436.4,450.368 444.8,450.794 453.2,451.199 461.6,451.586 470,451.955" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">货币等价值</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">10</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">单位时间产出Q</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">等价值</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式2 · C=100，D=1</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">212</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">424</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="α=1">
+  <polyline points="528,427.434 536.4,426.42 544.8,425.406 553.2,424.392 561.6,423.377 570,422.363 578.4,421.349 586.8,420.335 595.2,419.321 603.6,418.307 612,417.292 620.4,416.278 628.8,415.264 637.2,414.25 645.6,413.236 654,412.222 662.4,411.208 670.8,410.193 679.2,409.179 687.6,408.165 696,407.151 704.4,406.137 712.8,405.123 721.2,404.108 729.6,403.094 738,402.08 746.4,401.066 754.8,400.052 763.2,399.038 771.6,398.024 780,397.009 788.4,395.995 796.8,394.981 805.2,393.967 813.6,392.953 822,391.939 830.4,390.925 838.8,389.91 847.2,388.896 855.6,387.882 864,386.868" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#00A6A6" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">α=1</text>
+  <g data-role="line-series" data-series-name="α=2">
+  <polyline points="528,427.434 536.4,425.38 544.8,423.276 553.2,421.121 561.6,418.915 570,416.659 578.4,414.351 586.8,411.994 595.2,409.585 603.6,407.126 612,404.616 620.4,402.055 628.8,399.443 637.2,396.781 645.6,394.068 654,391.305 662.4,388.491 670.8,385.626 679.2,382.71 687.6,379.744 696,376.726 704.4,373.659 712.8,370.54 721.2,367.371 729.6,364.151 738,360.88 746.4,357.559 754.8,354.187 763.2,350.764 771.6,347.291 780,343.767 788.4,340.192 796.8,336.566 805.2,332.89 813.6,329.163 822,325.385 830.4,321.557 838.8,317.677 847.2,313.748 855.6,309.767 864,305.736" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  </g>
+  <line x1="572" y1="280" x2="592" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <text x="598" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">α=2</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">稀有度R</text>
+  <text x="532" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">道具价格</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="Q翻倍，等价值减半">
+  <circle cx="283.333" cy="435.91" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="283.333" cy="435.91" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="283.333" cy="435.91" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="220" y="320" width="130" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="230" y="340" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">Q翻倍，等价值减半</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先统一单位，再看产出、稀有度和需求怎样改变等价值</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">Q必须采用单位时间产出；原式若T也是时长会有量纲歧义，需先统一口径；示例参数只解释稀有度与需求乘区，不代表真实成交价</text>
+  </g>
+</svg>

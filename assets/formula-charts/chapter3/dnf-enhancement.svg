@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="32,33,34,35" data-interactive-tooltips="true">
+  <title id="title">DNF示例同时混合概率、属性和多种成本</title>
+  <desc id="desc">DNF强化成功率、异次元属性与期望成本。参数：严格按正文教学式；成本保留金币、结晶、保护券三种单位，不强行相加。。公式32·DNF强化率：P(n)=分段概率，从保送期进入递减期，再进入指数衰减；公式33·异次元属性：Stat=Base(1+0.15n)+Bonus(n)，基础属性按等级放大，再叠加分段额外值；公式34·异次元额外值：Bonus(n)=分段函数，4、8、12级附近的斜率发生改变；公式35·DNF期望成本：Costexpected=12.5·(金币+结晶)+保护券，不同货币不可直接相加；2024价格只是历史示例。怎么看：左看成功率，中看属性构成，右看12.5次期望下三种资源各要多少。。关键点：历史教学参数，不代表现行概率。一句话结论：概率高等级指数下滑；属性分段加速；期望成本必须按货币分别列，历史人民币换算不能当现行定价。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">DNF示例同时混合概率、属性和多种成本</text>
+  <rect x="670" y="28" width="248" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="794" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 32 · 33 · 34 · 35</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">严格按正文教学式；成本保留金币、结晶、保护券三种单位，不强行相加。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="32" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 32 · DNF强化率 ：P(n)=分段概率</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">从保送期进入递减期，再进入指数衰减</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="33" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 33 · 异次元属性 ：Stat=Base(1+0.15n)+Bonus(n)</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">基础属性按等级放大，再叠加分段额外值</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="34" data-series="component">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="184" width="30" height="16" rx="4" fill="#E6A817" opacity="0.9"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 34 · 异次元额外值 ：Bonus(n)=分段函数</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">4、8、12级附近的斜率发生改变</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="35" data-series="component">
+  <rect x="485" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="184" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="537" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 35 · DNF期望成本 ：Costexpected=12.5·(金币+结晶)+保护券</text>
+  <text x="537" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">不同货币不可直接相加；2024价格只是历史示例</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">强化成功率</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="338.667" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="134" y1="296" x2="338.667" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="134" y1="468" x2="338.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式32">
+  <polyline points="134,304.19 144.772,304.19 155.544,304.19 166.316,320.571 177.088,328.762 187.86,336.952 198.632,345.143 209.404,353.333 220.175,361.524 230.947,369.714 241.719,402.476 252.491,415.581 263.263,426.065 274.035,434.452 284.807,441.161 295.579,456.533 306.351,459.973 317.123,462.381 327.895,464.067 338.667,465.247" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式32</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="338.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">20</text>
+  <text x="338.667" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">%</text>
+  <rect x="362.667" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="372.667" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">Base=100</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="396.667" y1="382" x2="601.333" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">550</text>
+  <line x1="396.667" y1="296" x2="601.333" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="391.667" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1100</text>
+  <line x1="396.667" y1="468" x2="601.333" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="396.667" y1="296" x2="396.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="基础放大">
+  <polyline points="396.667,450.018 407.439,447.673 418.211,445.327 428.982,442.982 439.754,440.636 450.526,438.291 461.298,435.945 472.07,433.6 482.842,431.255 493.614,428.909 504.386,426.564 515.158,424.218 525.93,421.873 536.702,419.527 547.474,417.182 558.246,414.836 569.018,412.491 579.789,410.145 590.561,407.8 601.333,405.455" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="372.667" y1="280" x2="392.667" y2="280" stroke="#00A6A6" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="398.667" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">基础放大</text>
+  <g data-role="line-series" data-series-name="含Bonus">
+  <polyline points="396.667,450.018 407.439,447.673 418.211,445.327 428.982,439.855 439.754,434.382 450.526,428.909 461.298,423.436 472.07,412.491 482.842,404.673 493.614,396.855 504.386,389.036 515.158,377.309 525.93,367.145 536.702,356.982 547.474,346.818 558.246,336.655 569.018,326.491 579.789,316.327 590.561,306.164 601.333,296" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="448.667" y1="280" x2="468.667" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="474.667" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">含Bonus</text>
+  <text x="396.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="601.333" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">20</text>
+  <text x="601.333" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">增幅等级</text>
+  <text x="400.667" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">属性</text>
+  <rect x="625.333" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="635.333" y="266" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start">12.5次期望：三种单位不能相加</text>
+  <rect x="639.333" y="344" width="68.889" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="673.778" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">金币</text>
+  <text x="673.778" y="391" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">1250万</text>
+  <rect x="716.222" y="344" width="68.889" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="750.667" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">结晶</text>
+  <text x="750.667" y="391" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">1250</text>
+  <rect x="793.111" y="344" width="68.889" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="827.556" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">保护券</text>
+  <text x="827.556" y="391" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">另计</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="历史教学参数，不代表现行概率">
+  <circle cx="252.491" cy="415.581" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="252.491" cy="415.581" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="252.491" cy="415.581" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="108" y="323" width="190" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="118" y="343" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">历史教学参数，不代表现行概率</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左看成功率，中看属性构成，右看12.5次期望下三种资源各要多少。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">概率高等级指数下滑；属性分段加速；期望成本必须按货币分别列，历史人民币换算不能当现行定价。</text>
+  </g>
+</svg>

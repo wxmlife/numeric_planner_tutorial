@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="12" data-interactive-tooltips="true">
+  <title id="title">功绩上限与VIP增幅</title>
+  <desc id="desc">功绩上限与VIP增幅；横轴是实际赚取，纵轴是最终可结算功绩。参数：横轴是实际赚取，纵轴是最终可结算功绩。公式12·功绩封顶：G=min(G赚,G限(1+VIP))，VIP提高上限会扩大货币产能，与总量控制存在取舍。怎么看：横轴是实际赚取，纵轴是最终可结算功绩。关键点：VIP把产出上限从1000抬到1500。一句话结论：VIP提高上限会扩大货币产能，与总量控制存在取舍</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 05</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">功绩上限与VIP增幅</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 12</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">横轴是实际赚取，纵轴是最终可结算功绩</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="12" data-series="line">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 12 · 功绩封顶 ：G=min(G赚,G限(1+VIP))</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">VIP提高上限会扩大货币产能，与总量控制存在取舍</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式12 · 基础上限1000</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">810</text>
+  <line x1="134" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1620</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="无VIP">
+  <polyline points="134,468 152.25,463.222 170.5,458.444 188.75,453.667 207,448.889 225.25,444.111 243.5,439.333 261.75,434.556 280,429.778 298.25,425 316.5,420.222 334.75,415.444 353,410.667 371.25,405.889 389.5,401.111 407.75,396.333 426,391.556 444.25,386.778 462.5,382 480.75,377.222 499,372.444 517.25,367.667 535.5,362.889 553.75,361.827 572,361.827 590.25,361.827 608.5,361.827 626.75,361.827 645,361.827 663.25,361.827 681.5,361.827 699.75,361.827 718,361.827 736.25,361.827 754.5,361.827 772.75,361.827 791,361.827 809.25,361.827 827.5,361.827 845.75,361.827 864,361.827" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">无VIP</text>
+  <g data-role="line-series" data-series-name="VIP+50%">
+  <polyline points="134,468 152.25,463.222 170.5,458.444 188.75,453.667 207,448.889 225.25,444.111 243.5,439.333 261.75,434.556 280,429.778 298.25,425 316.5,420.222 334.75,415.444 353,410.667 371.25,405.889 389.5,401.111 407.75,396.333 426,391.556 444.25,386.778 462.5,382 480.75,377.222 499,372.444 517.25,367.667 535.5,362.889 553.75,358.111 572,353.333 590.25,348.556 608.5,343.778 626.75,339 645,334.222 663.25,329.444 681.5,324.667 699.75,319.889 718,315.111 736.25,310.333 754.5,308.741 772.75,308.741 791,308.741 809.25,308.741 827.5,308.741 845.75,308.741 864,308.741" fill="none" stroke="#E6A817" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  </g>
+  <line x1="186" y1="280" x2="206" y2="280" stroke="#E6A817" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <text x="212" y="284" font-size="10" font-weight="700" fill="#795100" text-anchor="start" data-role="series-label">VIP+50%</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1800</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">赚取功绩</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">可结算功绩</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="VIP把产出上限从1000抬到1500">
+  <circle cx="742.333" cy="308.741" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="742.333" cy="308.741" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="742.333" cy="308.741" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="440" y="317" width="202" height="46" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="450" y="337" font-size="12" font-weight="700" fill="#795100" text-anchor="start">VIP把产出上限从1000抬到</text>
+  <text x="450" y="353" font-size="12" font-weight="700" fill="#795100" text-anchor="start">1500</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">横轴是实际赚取，纵轴是最终可结算功绩</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">VIP提高上限会扩大货币产能，与总量控制存在取舍</text>
+  </g>
+</svg>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="31,32" data-interactive-tooltips="true">
+  <title id="title">MMO后段经验和版本属性都在加速</title>
+  <desc id="desc">MMO等级经验与每版本三倍属性膨胀的双面板。参数：经验图假设30级前条件乘区为1；版本n从0开始计算。。公式31·MMO后段经验：EXPₙ=1000n²·²×后段系数，图中假设n≤30系数为1、n&gt;30再乘1+0.03(n−30)；公式32·版本三倍膨胀：属性ₙ=基础×3ⁿ，每个版本翻3倍，5个版本就是243倍。怎么看：两图横轴含义不同：左是等级，右是版本；只比较各自的膨胀速度。。关键点：条件写法有歧义：此图采用分段假设；5个版本=243倍。一句话结论：31级后经验额外加速；每版本3倍会在少数版本内把属性推到天文数字。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">MMO后段经验和版本属性都在加速</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 31 · 32</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">经验图假设30级前条件乘区为1；版本n从0开始计算。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="31" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 31 · MMO后段经验 ：EXPₙ=1000n²·²×后段系数</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">图中假设n≤30系数为1、n&gt;30再乘1+0.03(n−30)</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="32" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 32 · 版本三倍膨胀 ：属性ₙ=基础×3ⁿ</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">每个版本翻3倍，5个版本就是243倍</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">经验：30级前乘区假设为1</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">838万</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1675万</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式31">
+  <polyline points="134,467.99 138.253,467.965 142.506,467.923 146.759,467.864 151.013,467.785 155.266,467.686 159.519,467.567 163.772,467.426 168.025,467.263 172.278,467.079 176.532,466.871 180.785,466.641 185.038,466.386 189.291,466.108 193.544,465.806 197.797,465.479 202.051,465.127 206.304,464.75 210.557,464.347 214.81,463.918 219.063,463.464 223.316,462.983 227.57,462.475 231.823,461.941 236.076,461.38 240.329,460.792 244.582,460.176 248.835,459.532 253.089,458.861 257.342,458.162 261.595,457.434 265.848,456.678 270.101,455.894 274.354,455.08 278.608,454.238 282.861,453.367 287.114,452.466 291.367,451.536 295.62,450.577 299.873,449.518 304.127,448.059 308.38,446.524 312.633,444.909 316.886,443.213 321.139,441.433 325.392,439.567 329.646,437.613 333.899,435.568 338.152,433.432 342.405,431.2 346.658,428.871 350.911,426.443 355.165,423.914 359.418,421.28 363.671,418.541 367.924,415.693 372.177,412.734 376.43,409.663 380.684,406.476 384.937,403.171 389.19,399.747 393.443,396.2 397.696,392.529 401.949,388.73 406.203,384.803 410.456,380.743 414.709,376.55 418.962,372.22 423.215,367.751 427.468,363.141 431.722,358.387 435.975,353.487 440.228,348.439 444.481,343.24 448.734,337.887 452.987,332.379 457.241,326.713 461.494,320.886 465.747,314.896 470,308.74" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式31</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">60</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">版本属性：每版×3</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">4万</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">8万</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式32">
+  <polyline points="528,467.785 584,467.355 640,466.065 696,462.195 752,450.585 808,415.755 864,311.265" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="3 5"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">公式32</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">6</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">版本n</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="条件写法有歧义：此图采用分段假设">
+  <circle cx="299.153" cy="449.757" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="299.153" cy="449.757" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="299.153" cy="449.757" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="108" y="317" width="214" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="118" y="337" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">条件写法有歧义：此图采用分段假设</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="5个版本=243倍">
+  <circle cx="808" cy="415.755" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="808" cy="415.755" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="808" cy="415.755" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="502" y="317" width="130" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="512" y="337" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">5个版本=243倍</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">两图横轴含义不同：左是等级，右是版本；只比较各自的膨胀速度。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">31级后经验额外加速；每版本3倍会在少数版本内把属性推到天文数字。</text>
+  </g>
+</svg>

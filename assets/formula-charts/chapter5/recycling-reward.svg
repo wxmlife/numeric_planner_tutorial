@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="11" data-interactive-tooltips="true">
+  <title id="title">销毁投入的平方根奖励</title>
+  <desc id="desc">销毁投入的平方根奖励；看总奖励上升，同时看边际奖励逐步下降。参数：看总奖励上升，同时看边际奖励逐步下降。公式11·销毁奖励：R=k√M，总奖励边际递减，但可被拆单或多账号绕过，结算必须按账号或活动累计。怎么看：看总奖励上升，同时看边际奖励逐步下降。关键点：投入2500得到500；继续投入仍有收益。一句话结论：总奖励边际递减，但可被拆单或多账号绕过，结算必须按账号或活动累计</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 05</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">销毁投入的平方根奖励</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 11</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">看总奖励上升，同时看边际奖励逐步下降</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="11" data-series="line">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 11 · 销毁奖励 ：R=k√M</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">总奖励边际递减，但可被拆单或多账号绕过，结算必须按账号或活动累计</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式11 · k=10</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">540</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1080</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="总奖励">
+  <polyline points="134,468 142.4,442.819 150.8,432.389 159.2,424.385 167.6,417.638 176,411.693 184.4,406.319 192.8,401.377 201.2,396.777 209.6,392.457 218,388.37 226.4,384.484 234.8,380.77 243.2,377.208 251.6,373.781 260,370.474 268.4,367.276 276.8,364.176 285.2,361.166 293.6,358.238 302,355.387 310.4,352.606 318.8,349.89 327.2,347.236 335.6,344.638 344,342.095 352.4,339.601 360.8,337.155 369.2,334.754 377.6,332.396 386,330.077 394.4,327.798 402.8,325.554 411.2,323.346 419.6,321.17 428,319.027 436.4,316.913 444.8,314.829 453.2,312.773 461.6,310.744 470,308.741" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">总奖励</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1万</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">销毁货币M</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">奖励R</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">每增加100货币得到的新奖励</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">53.8</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">107.6</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="边际奖励">
+  <polyline points="528,308.147 531.394,401.787 534.788,417.193 538.182,425.168 541.576,430.264 544.97,433.884 548.364,436.627 551.758,438.799 555.152,440.574 558.545,442.059 561.939,443.327 565.333,444.425 568.727,445.389 572.121,446.243 575.515,447.007 578.909,447.696 582.303,448.321 585.697,448.892 589.091,449.416 592.485,449.899 595.879,450.346 599.273,450.761 602.667,451.149 606.061,451.512 609.455,451.852 612.848,452.171 616.242,452.473 619.636,452.758 623.03,453.028 626.424,453.284 629.818,453.527 633.212,453.759 636.606,453.98 640,454.19 643.394,454.392 646.788,454.585 650.182,454.77 653.576,454.948 656.97,455.118 660.364,455.283 663.758,455.441 667.152,455.593 670.545,455.74 673.939,455.881 677.333,456.018 680.727,456.151 684.121,456.279 687.515,456.403 690.909,456.523 694.303,456.64 697.697,456.753 701.091,456.862 704.485,456.969 707.879,457.073 711.273,457.173 714.667,457.271 718.061,457.367 721.455,457.46 724.848,457.55 728.242,457.638 731.636,457.724 735.03,457.808 738.424,457.89 741.818,457.97 745.212,458.048 748.606,458.124 752,458.199 755.394,458.272 758.788,458.343 762.182,458.413 765.576,458.481 768.97,458.548 772.364,458.613 775.758,458.677 779.152,458.74 782.545,458.801 785.939,458.862 789.333,458.921 792.727,458.979 796.121,459.036 799.515,459.092 802.909,459.147 806.303,459.2 809.697,459.253 813.091,459.305 816.485,459.356 819.879,459.406 823.273,459.455 826.667,459.504 830.061,459.551 833.455,459.598 836.848,459.644 840.242,459.69 843.636,459.734 847.03,459.778 850.424,459.821 853.818,459.864 857.212,459.906 860.606,459.947 864,459.987" fill="none" stroke="#E6A817" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#E6A817" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#795100" text-anchor="start" data-role="series-label">边际奖励</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">9900</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">已有投入M</text>
+  <text x="532" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">新增奖励</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="投入2500得到500；继续投入仍有收益">
+  <circle cx="218" cy="388.37" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="218" cy="388.37" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="218" cy="388.37" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="200" y="313" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="210" y="333" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">投入2500得到500；继续投入</text>
+  <text x="210" y="349" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">仍有收益</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">看总奖励上升，同时看边际奖励逐步下降</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">总奖励边际递减，但可被拆单或多账号绕过，结算必须按账号或活动累计</text>
+  </g>
+</svg>

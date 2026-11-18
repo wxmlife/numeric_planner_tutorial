@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="6" data-interactive-tooltips="true">
+  <title id="title">等级抬高了有效护甲门槛</title>
+  <desc id="desc">不同攻击者等级下护甲与减伤率关系曲线。参数：K=450护甲/级；对比攻击者20、40、60级，纵轴是挡掉伤害的比例。。公式6·等级缩放减伤：减伤率 = A ÷ (A + K×L)，本图 K=450护甲/级；三条线只改变攻击者等级 L。怎么看：选同一个护甲数向上看，线越高表示挡掉的伤害越多；敌人等级越高，线越低。。关键点：20级：9000护甲挡50%；60级：27000护甲挡50%。一句话结论：同样护甲面对更高等级敌人时，挡掉的伤害更少；达到 50% 减伤所需护甲分别是 9000、18000、27000。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">等级抬高了有效护甲门槛</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 6</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">K=450护甲/级；对比攻击者20、40、60级，纵轴是挡掉伤害的比例。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="6" data-series="family">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 6 · 等级缩放减伤 ：减伤率 = A ÷ (A + K×L)</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">本图 K=450护甲/级；三条线只改变攻击者等级 L</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0%</text>
+  <line x1="110" y1="421.556" x2="872" y2="421.556" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="425.556" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">25%</text>
+  <line x1="110" y1="357.111" x2="872" y2="357.111" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="361.111" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50%</text>
+  <line x1="110" y1="292.667" x2="872" y2="292.667" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="296.667" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">75%</text>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <line x1="262.4" y1="254" x2="262.4" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="262.4" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">10k</text>
+  <line x1="414.8" y1="254" x2="414.8" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="414.8" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">20k</text>
+  <line x1="567.2" y1="254" x2="567.2" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="567.2" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">30k</text>
+  <line x1="719.6" y1="254" x2="719.6" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="719.6" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">40k</text>
+  <line x1="872" y1="254" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="872" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">50k</text>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">护甲 A（点）</text>
+  <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">挡掉的伤害（%）</text>
+  <line x1="126" y1="271" x2="150" y2="271" stroke="#2F80ED" stroke-width="4"/>
+  <text x="158" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">Lv.20</text>
+  <line x1="243" y1="271" x2="267" y2="271" stroke="#00A6A6" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="275" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">Lv.40</text>
+  <line x1="360" y1="271" x2="384" y2="271" stroke="#F16B5B" stroke-width="4" stroke-dasharray="3 5"/>
+  <text x="392" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">Lv.60</text>
+  <g data-role="line-series" data-series-name="Lv.20">
+  <polyline points="110,486 119.525,469.261 129.05,454.564 138.575,441.556 148.1,429.961 157.625,419.562 167.15,410.183 176.675,401.68 186.2,393.937 195.725,386.855 205.25,380.353 214.775,374.364 224.3,368.828 233.825,363.697 243.35,358.926 252.875,354.481 262.4,350.327 271.925,346.439 281.45,342.79 290.975,339.36 300.5,336.129 310.025,333.081 319.55,330.2 329.075,327.474 338.6,324.889 348.125,322.435 357.65,320.103 367.175,317.884 376.7,315.769 386.225,313.752 395.75,311.826 405.275,309.984 414.8,308.222 424.325,306.534 433.85,304.916 443.375,303.364 452.9,301.873 462.425,300.44 471.95,299.062 481.475,297.735 491,296.458 500.525,295.226 510.05,294.038 519.575,292.891 529.1,291.784 538.625,290.714 548.15,289.679 557.675,288.678 567.2,287.709 576.725,286.771 586.25,285.862 595.775,284.981 605.3,284.126 614.825,283.296 624.35,282.491 633.875,281.709 643.4,280.949 652.925,280.211 662.45,279.493 671.975,278.794 681.5,278.115 691.025,277.453 700.55,276.809 710.075,276.181 719.6,275.569 729.125,274.973 738.65,274.391 748.175,273.824 757.7,273.271 767.225,272.731 776.75,272.203 786.275,271.688 795.8,271.185 805.325,270.694 814.85,270.213 824.375,269.743 833.9,269.284 843.425,268.835 852.95,268.395 862.475,267.965 872,267.544" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-role="line-series" data-series-name="Lv.40">
+  <polyline points="110,486 119.525,477.35 129.05,469.261 138.575,461.681 148.1,454.564 157.625,447.867 167.15,441.556 176.675,435.597 186.2,429.961 195.725,424.624 205.25,419.562 214.775,414.755 224.3,410.183 233.825,405.83 243.35,401.68 252.875,397.72 262.4,393.937 271.925,390.318 281.45,386.855 290.975,383.536 300.5,380.353 310.025,377.299 319.55,374.364 329.075,371.543 338.6,368.828 348.125,366.215 357.65,363.697 367.175,361.269 376.7,358.926 386.225,356.665 395.75,354.481 405.275,352.369 414.8,350.327 424.325,348.352 433.85,346.439 443.375,344.586 452.9,342.79 462.425,341.049 471.95,339.36 481.475,337.721 491,336.129 500.525,334.583 510.05,333.081 519.575,331.621 529.1,330.2 538.625,328.818 548.15,327.474 557.675,326.164 567.2,324.889 576.725,323.646 586.25,322.435 595.775,321.255 605.3,320.103 614.825,318.98 624.35,317.884 633.875,316.814 643.4,315.769 652.925,314.749 662.45,313.752 671.975,312.778 681.5,311.826 691.025,310.895 700.55,309.984 710.075,309.094 719.6,308.222 729.125,307.369 738.65,306.534 748.175,305.717 757.7,304.916 767.225,304.132 776.75,303.364 786.275,302.611 795.8,301.873 805.325,301.15 814.85,300.44 824.375,299.744 833.9,299.062 843.425,298.392 852.95,297.735 862.475,297.09 872,296.458" fill="none" stroke="#00A6A6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <g data-role="line-series" data-series-name="Lv.60">
+  <polyline points="110,486 119.525,480.168 129.05,474.594 138.575,469.261 148.1,464.154 157.625,459.26 167.15,454.564 176.675,450.055 186.2,445.722 195.725,441.556 205.25,437.546 214.775,433.683 224.3,429.961 233.825,426.372 243.35,422.908 252.875,419.562 262.4,416.33 271.925,413.206 281.45,410.183 290.975,407.258 300.5,404.425 310.025,401.68 319.55,399.02 329.075,396.44 338.6,393.937 348.125,391.507 357.65,389.147 367.175,386.855 376.7,384.627 386.225,382.46 395.75,380.353 405.275,378.303 414.8,376.307 424.325,374.364 433.85,372.471 443.375,370.626 452.9,368.828 462.425,367.075 471.95,365.365 481.475,363.697 491,362.068 500.525,360.479 510.05,358.926 519.575,357.41 529.1,355.929 538.625,354.481 548.15,353.065 557.675,351.681 567.2,350.327 576.725,349.003 586.25,347.707 595.775,346.439 605.3,345.197 614.825,343.981 624.35,342.79 633.875,341.623 643.4,340.48 652.925,339.36 662.45,338.262 671.975,337.185 681.5,336.129 691.025,335.094 700.55,334.078 710.075,333.081 719.6,332.103 729.125,331.143 738.65,330.2 748.175,329.275 757.7,328.366 767.225,327.474 776.75,326.597 786.275,325.735 795.8,324.889 805.325,324.057 814.85,323.239 824.375,322.435 833.9,321.645 843.425,320.868 852.95,320.103 862.475,319.352 872,318.612" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="20级：9000护甲挡50%">
+  <circle cx="247.16" cy="357.111" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="247.16" cy="357.111" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="247.16" cy="357.111" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="257.16" y="327.111" width="190" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="267.16" y="347.111" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">20级：9000护甲挡50%</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="60级：27000护甲挡50%">
+  <circle cx="521.48" cy="357.111" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="521.48" cy="357.111" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="521.48" cy="357.111" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="531.48" y="327.111" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="541.48" y="347.111" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">60级：27000护甲挡50%</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">选同一个护甲数向上看，线越高表示挡掉的伤害越多；敌人等级越高，线越低。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">同样护甲面对更高等级敌人时，挡掉的伤害更少；达到 50% 减伤所需护甲分别是 9000、18000、27000。</text>
+  </g>
+</svg>

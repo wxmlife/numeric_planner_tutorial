@@ -1,3 +1,79 @@
+// Keep hovered or keyboard/touch-focused SVG callouts inside the visible chart window.
+// postMessage is used because file:// iframes have opaque origins and cannot be
+// inspected directly by their parent document.
+window.addEventListener('message', function(event) {
+    const data = event.data;
+    if (
+        !data ||
+        data.type !== 'formula-chart-tooltip-position' ||
+        !['focus', 'hover'].includes(data.mode) ||
+        !/^\d+$/.test(String(data.index)) ||
+        !Number.isFinite(data.left) ||
+        !Number.isFinite(data.right) ||
+        !Number.isFinite(data.scale) ||
+        data.scale <= 0 ||
+        data.right < data.left
+    ) {
+        return;
+    }
+
+    const frame = Array.from(document.querySelectorAll('.formula-chart__frame'))
+        .find(candidate => candidate.contentWindow === event.source);
+    if (!frame) {
+        return;
+    }
+
+    const viewport = frame.closest('.formula-chart__viewport');
+    if (!viewport || viewport.scrollWidth <= viewport.clientWidth) {
+        return;
+    }
+
+    const padding = Math.min(16, viewport.clientWidth * 0.05);
+    if (data.mode === 'hover') {
+        let offset = 0;
+        if (data.left < viewport.scrollLeft + padding) {
+            offset = viewport.scrollLeft + padding - data.left;
+        } else if (data.right > viewport.scrollLeft + viewport.clientWidth - padding) {
+            offset = viewport.scrollLeft + viewport.clientWidth - padding - data.right;
+        }
+        event.source.postMessage({
+            type: 'formula-chart-tooltip-shift',
+            index: data.index,
+            offset: offset / data.scale,
+        }, '*');
+        return;
+    }
+
+    let nextScrollLeft = viewport.scrollLeft;
+    if (data.left < viewport.scrollLeft + padding) {
+        nextScrollLeft = data.left - padding;
+    } else if (data.right > viewport.scrollLeft + viewport.clientWidth - padding) {
+        nextScrollLeft = data.right - viewport.clientWidth + padding;
+    }
+    const maximumScrollLeft = viewport.scrollWidth - viewport.clientWidth;
+    viewport.scrollLeft = Math.max(0, Math.min(maximumScrollLeft, nextScrollLeft));
+});
+
+// Let the responsive curve-tuning lab size its own iframe. The message is
+// matched to the sending window, so unrelated frames cannot resize it.
+window.addEventListener('message', function(event) {
+    const data = event.data;
+    if (
+        !data ||
+        data.type !== 'curve-tuning-lab-height' ||
+        !Number.isFinite(data.height)
+    ) {
+        return;
+    }
+    const frame = Array.from(document.querySelectorAll('.curve-tuning-lab__frame'))
+        .find(candidate => candidate.contentWindow === event.source);
+    if (!frame) {
+        return;
+    }
+    const height = Math.max(620, Math.min(2400, Math.ceil(data.height) + 2));
+    frame.style.height = `${height}px`;
+});
+
 // Sidebar toggle for mobile
 document.addEventListener('DOMContentLoaded', function() {
     const sidebar = document.getElementById('sidebar');

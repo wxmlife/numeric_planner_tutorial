@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="3,4" data-interactive-tooltips="true">
+  <title id="title">一个roll怎样变成词条数值</title>
+  <desc id="desc">0到1映射与截断正态Roll偏移问题。参数：数值区间取20–80；正态示例mu=1、sigma=0.2，用来暴露原式遗漏mu平移。。公式3·数值区间映射：Value=Vmin+(Vmax−Vmin)·roll，roll从0到1线性映射到词条区间；公式4·截断正态Roll：roll=clamp((N+3sigma)/(6sigma),0,1)，原式少减mu；mu不为0时分布中心会偏移。怎么看：左图从roll读最终词条；右图比较同一正态样本经过原式与补上mu平移后的结果。。关键点：原式把均值mu=1直接推到上限。一句话结论：公式3是清楚的线性尺子；公式4在mu不为0时会把中心推到上边界，必须先修正口径。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">一个roll怎样变成词条数值</text>
+  <rect x="802" y="28" width="116" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="860" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 3 · 4</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">数值区间取20–80；正态示例mu=1、sigma=0.2，用来暴露原式遗漏mu平移。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="3" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 3 · 数值区间映射 ：Value=Vmin+(Vmax−Vmin)·roll</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">roll从0到1线性映射到词条区间</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="4" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 4 · 截断正态Roll ：roll=clamp((N+3sigma)/(6sigma),0,1)</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">原式少减mu；mu不为0时分布中心会偏移</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">roll映射到20–80</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">15</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">85</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式3">
+  <polyline points="134,455.714 142.4,452.029 150.8,448.343 159.2,444.657 167.6,440.971 176,437.286 184.4,433.6 192.8,429.914 201.2,426.229 209.6,422.543 218,418.857 226.4,415.171 234.8,411.486 243.2,407.8 251.6,404.114 260,400.429 268.4,396.743 276.8,393.057 285.2,389.371 293.6,385.686 302,382 310.4,378.314 318.8,374.629 327.2,370.943 335.6,367.257 344,363.571 352.4,359.886 360.8,356.2 369.2,352.514 377.6,348.829 386,345.143 394.4,341.457 402.8,337.771 411.2,334.086 419.6,330.4 428,326.714 436.4,323.029 444.8,319.343 453.2,315.657 461.6,311.971 470,308.286" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式3</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">roll</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">词条值</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">mu=1, sigma=0.2</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0.53</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1.05</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="正文原式">
+  <polyline points="528,331.492 533.6,328.762 539.2,326.032 544.8,323.302 550.4,320.571 556,317.841 561.6,315.111 567.2,312.381 572.8,309.651 578.4,306.921 584,304.19 589.6,304.19 595.2,304.19 600.8,304.19 606.4,304.19 612,304.19 617.6,304.19 623.2,304.19 628.8,304.19 634.4,304.19 640,304.19 645.6,304.19 651.2,304.19 656.8,304.19 662.4,304.19 668,304.19 673.6,304.19 679.2,304.19 684.8,304.19 690.4,304.19 696,304.19 701.6,304.19 707.2,304.19 712.8,304.19 718.4,304.19 724,304.19 729.6,304.19 735.2,304.19 740.8,304.19 746.4,304.19 752,304.19 757.6,304.19 763.2,304.19 768.8,304.19 774.4,304.19 780,304.19 785.6,304.19 791.2,304.19 796.8,304.19 802.4,304.19 808,304.19 813.6,304.19 819.2,304.19 824.8,304.19 830.4,304.19 836,304.19 841.6,304.19 847.2,304.19 852.8,304.19 858.4,304.19 864,304.19" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">正文原式</text>
+  <g data-role="line-series" data-series-name="补上mu平移">
+  <polyline points="528,468 533.6,465.27 539.2,462.54 544.8,459.81 550.4,457.079 556,454.349 561.6,451.619 567.2,448.889 572.8,446.159 578.4,443.429 584,440.698 589.6,437.968 595.2,435.238 600.8,432.508 606.4,429.778 612,427.048 617.6,424.317 623.2,421.587 628.8,418.857 634.4,416.127 640,413.397 645.6,410.667 651.2,407.937 656.8,405.206 662.4,402.476 668,399.746 673.6,397.016 679.2,394.286 684.8,391.556 690.4,388.825 696,386.095 701.6,383.365 707.2,380.635 712.8,377.905 718.4,375.175 724,372.444 729.6,369.714 735.2,366.984 740.8,364.254 746.4,361.524 752,358.794 757.6,356.063 763.2,353.333 768.8,350.603 774.4,347.873 780,345.143 785.6,342.413 791.2,339.683 796.8,336.952 802.4,334.222 808,331.492 813.6,328.762 819.2,326.032 824.8,323.302 830.4,320.571 836,317.841 841.6,315.111 847.2,312.381 852.8,309.651 858.4,306.921 864,304.19" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="580" y1="280" x2="600" y2="280" stroke="#2F80ED" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="606" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">补上mu平移</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0.4</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">1.6</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">正态样本N</text>
+  <text x="532" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">roll</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="原式把均值mu=1直接推到上限">
+  <circle cx="696" cy="304.19" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="696" cy="304.19" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="696" cy="304.19" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="506" y="325" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="516" y="345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">原式把均值mu=1直接推到上限</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图从roll读最终词条；右图比较同一正态样本经过原式与补上mu平移后的结果。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">公式3是清楚的线性尺子；公式4在mu不为0时会把中心推到上边界，必须先修正口径。</text>
+  </g>
+</svg>

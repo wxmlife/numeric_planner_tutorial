@@ -1,0 +1,49 @@
+name: 发布教程到 GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: 检查教程与图表
+    runs-on: ubuntu-latest
+    steps:
+      - name: 获取项目
+        uses: actions/checkout@v6
+      - name: 验证公式、交互模型及资源同步
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: 确认网站入口
+        run: test -s html/index.html
+
+  deploy:
+    name: 部署网站
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 获取项目
+        uses: actions/checkout@v6
+      - name: 配置 GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: 上传静态网站
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: html
+      - name: 发布网站
+        id: deployment
+        uses: actions/deploy-pages@v4

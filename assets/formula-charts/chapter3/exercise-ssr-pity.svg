@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="41" data-interactive-tooltips="true">
+  <title id="title">这条SSR曲线的期望是23.05次，不是48次</title>
+  <desc id="desc">练习3.5递增SSR概率与累计获得概率。参数：前20次2%，21–100次每次增加1.225个百分点；使用精确首次成功分布。。公式41·SSR递增保底：P(n)=2%；20次后每次+1.225%，精确期望约23.05次，不是答案声称的约48次。怎么看：左图读每一抽的成功率，右图读到该抽为止至少获得一次的概率；悬浮关键点核对答案。。关键点：精确期望=23.05次，不是48次；40次内已中=97.51%。一句话结论：精确期望约23.05次，40次内已约97.51%；在前99次概率至少2%且第100次必中的条件下，期望最多也只有43.37次。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">这条SSR曲线的期望是23.05次，不是48次</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 41</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">前20次2%，21–100次每次增加1.225个百分点；使用精确首次成功分布。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="41" data-series="line">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#F16B5B" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 41 · SSR递增保底 ：P(n)=2%；20次后每次+1.225%</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">精确期望约23.05次，不是答案声称的约48次</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">单抽成功率</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式41">
+  <polyline points="134,464.724 137.394,464.724 140.788,464.724 144.182,464.724 147.576,464.724 150.97,464.724 154.364,464.724 157.758,464.724 161.152,464.724 164.545,464.724 167.939,464.724 171.333,464.724 174.727,464.724 178.121,464.724 181.515,464.724 184.909,464.724 188.303,464.724 191.697,464.724 195.091,464.724 198.485,464.724 201.879,462.717 205.273,460.71 208.667,458.704 212.061,456.697 215.455,454.69 218.848,452.684 222.242,450.677 225.636,448.67 229.03,446.664 232.424,444.657 235.818,442.65 239.212,440.644 242.606,438.637 246,436.63 249.394,434.624 252.788,432.617 256.182,430.61 259.576,428.604 262.97,426.597 266.364,424.59 269.758,422.584 273.152,420.577 276.545,418.57 279.939,416.564 283.333,414.557 286.727,412.55 290.121,410.544 293.515,408.537 296.909,406.53 300.303,404.524 303.697,402.517 307.091,400.51 310.485,398.504 313.879,396.497 317.273,394.49 320.667,392.484 324.061,390.477 327.455,388.47 330.848,386.464 334.242,384.457 337.636,382.45 341.03,380.444 344.424,378.437 347.818,376.43 351.212,374.424 354.606,372.417 358,370.41 361.394,368.404 364.788,366.397 368.182,364.39 371.576,362.384 374.97,360.377 378.364,358.37 381.758,356.364 385.152,354.357 388.545,352.35 391.939,350.344 395.333,348.337 398.727,346.33 402.121,344.324 405.515,342.317 408.909,340.31 412.303,338.304 415.697,336.297 419.091,334.29 422.485,332.284 425.879,330.277 429.273,328.27 432.667,326.264 436.061,324.257 439.455,322.25 442.848,320.244 446.242,318.237 449.636,316.23 453.03,314.224 456.424,312.217 459.818,310.21 463.212,308.204 466.606,306.197 470,304.19" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">公式41</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">第n次</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">本次概率%</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">到第n次至少中一次</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="累计概率">
+  <polyline points="528,464.724 531.394,461.513 534.788,458.367 538.182,455.283 541.576,452.261 544.97,449.3 548.364,446.398 551.758,443.554 555.152,440.766 558.545,438.035 561.939,435.358 565.333,432.735 568.727,430.164 572.121,427.644 575.515,425.175 578.909,422.755 582.303,420.384 585.697,418.06 589.091,415.783 592.485,413.551 595.879,410.024 599.273,405.315 602.667,399.576 606.061,392.994 609.455,385.779 612.848,378.15 616.242,370.329 619.636,362.525 623.03,354.927 626.424,347.697 629.818,340.964 633.212,334.823 636.606,329.332 640,324.517 643.394,320.376 646.788,316.88 650.182,313.983 653.576,311.628 656.97,309.748 660.364,308.276 663.758,307.143 667.152,306.288 670.545,305.655 673.939,305.195 677.333,304.867 680.727,304.638 684.121,304.481 687.515,304.376 690.909,304.306 694.303,304.261 697.697,304.233 701.091,304.215 704.485,304.205 707.879,304.199 711.273,304.195 714.667,304.193 718.061,304.192 721.455,304.191 724.848,304.191 728.242,304.191 731.636,304.191 735.03,304.191 738.424,304.19 741.818,304.19 745.212,304.19 748.606,304.19 752,304.19 755.394,304.19 758.788,304.19 762.182,304.19 765.576,304.19 768.97,304.19 772.364,304.19 775.758,304.19 779.152,304.19 782.545,304.19 785.939,304.19 789.333,304.19 792.727,304.19 796.121,304.19 799.515,304.19 802.909,304.19 806.303,304.19 809.697,304.19 813.091,304.19 816.485,304.19 819.879,304.19 823.273,304.19 826.667,304.19 830.061,304.19 833.455,304.19 836.848,304.19 840.242,304.19 843.636,304.19 847.03,304.19 850.424,304.19 853.818,304.19 857.212,304.19 860.606,304.19 864,304.19" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">累计概率</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">第n次</text>
+  <text x="532" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">累计概率%</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="精确期望=23.05次，不是48次">
+  <circle cx="208.667" cy="458.704" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="208.667" cy="458.704" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="208.667" cy="458.704" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="110" y="325" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="120" y="345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">精确期望=23.05次，不是48</text>
+  <text x="120" y="361" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">次</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="40次内已中=97.51%">
+  <circle cx="660.364" cy="308.276" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="660.364" cy="308.276" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="660.364" cy="308.276" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="504" y="325" width="178" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="514" y="345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">40次内已中=97.51%</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图读每一抽的成功率，右图读到该抽为止至少获得一次的概率；悬浮关键点核对答案。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">精确期望约23.05次，40次内已约97.51%；在前99次概率至少2%且第100次必中的条件下，期望最多也只有43</text>
+  <text x="58" y="661" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">.37次。</text>
+  </g>
+</svg>

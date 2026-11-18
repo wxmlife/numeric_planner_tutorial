@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="10,11,12" data-interactive-tooltips="true">
+  <title id="title">三种强化曲线：重点看+12到+13</title>
+  <desc id="desc">线性、指数和分段强化成功率曲线。参数：线性P0=100%、k=5%；指数Pmin=10%、lambda=0.18；分段严格按正文原式。。公式10·线性强化率：P(n)=P0−kn，易理解，但高等级可能降到负概率；公式11·指数强化率：P(n)=Pmin+(Pmax−Pmin)e^(−lambda n)，先快后慢并逐渐靠近最低成功率；公式12·分段强化率：P(n)=分阶段函数，按原式+12为35%，+13却回升到38%。怎么看：先比较三条线整体形状，再悬浮+12与+13圆点核对分段曲线是否反向上升。。关键点：+12=35%；下一档反而上升；+13=38%：与递减目标冲突。一句话结论：分段原式在+12为35%、+13却回升到38%，与‘随等级递减’的叙述冲突。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">三种强化曲线：重点看+12到+13</text>
+  <rect x="725" y="28" width="193" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="821.5" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 10 · 11 · 12</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">线性P0=100%、k=5%；指数Pmin=10%、lambda=0.18；分段严格按正文原式。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="10" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 10 · 线性强化率 ：P(n)=P0−kn</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">易理解，但高等级可能降到负概率</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="11" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 11 · 指数强化率 ：P(n)=Pmin+(Pmax−Pmin)e^(−lambda n)</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">先快后慢并逐渐靠近最低成功率</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="12" data-series="line">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="192" x2="102" y2="192" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 12 · 分段强化率 ：P(n)=分阶段函数</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">按原式+12为35%，+13却回升到38%</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">强化等级越高，成功率通常越低</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52.5</text>
+  <line x1="134" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">105</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式10·线性">
+  <polyline points="134,304.19 170.5,312.381 207,320.571 243.5,328.762 280,336.952 316.5,345.143 353,353.333 389.5,361.524 426,369.714 462.5,377.905 499,386.095 535.5,394.286 572,402.476 608.5,410.667 645,418.857 681.5,427.048 718,435.238 754.5,443.429 791,451.619 827.5,459.81 864,468" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式10·线性</text>
+  <g data-role="line-series" data-series-name="公式11·指数">
+  <polyline points="134,304.19 170.5,328.476 207,348.762 243.5,365.705 280,379.858 316.5,391.679 353,401.553 389.5,409.8 426,416.689 462.5,422.443 499,427.249 535.5,431.264 572,434.617 608.5,437.418 645,439.757 681.5,441.711 718,443.343 754.5,444.706 791,445.845 827.5,446.796 864,447.591" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="213" y1="280" x2="233" y2="280" stroke="#00A6A6" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="239" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">公式11·指数</text>
+  <g data-role="line-series" data-series-name="公式12·分段">
+  <polyline points="134,304.19 170.5,304.19 207,304.19 243.5,304.19 280,320.571 316.5,336.952 353,353.333 389.5,369.714 426,377.905 462.5,386.095 499,394.286 535.5,402.476 572,410.667 608.5,405.752 645,409.029 681.5,412.305 718,417.219 754.5,422.133 791,427.048 827.5,431.962 864,436.876" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <line x1="316" y1="280" x2="336" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="3 5"/>
+  <text x="342" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">公式12·分段</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">20</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">强化等级+n</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">成功率%</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="+12=35%；下一档反而上升">
+  <circle cx="572" cy="410.667" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="572" cy="410.667" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="572" cy="410.667" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="426" y="349.99" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="436" y="369.99" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">+12=35%；下一档反而上升</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="+13=38%：与递减目标冲突">
+  <circle cx="608.5" cy="405.752" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="608.5" cy="405.752" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="608.5" cy="405.752" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="645" y="338.524" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="655" y="358.524" font-size="12" font-weight="700" fill="#795100" text-anchor="start">+13=38%：与递减目标冲突</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先比较三条线整体形状，再悬浮+12与+13圆点核对分段曲线是否反向上升。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">分段原式在+12为35%、+13却回升到38%，与‘随等级递减’的叙述冲突。</text>
+  </g>
+</svg>

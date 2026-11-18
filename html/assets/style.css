@@ -15,6 +15,7 @@
     --code-bg: #f4f4f4;
     --link-color: #3498db;
     --link-hover: #2980b9;
+    --formula-chart-accent-text: #1557a6;
 }
 
 body {
@@ -493,6 +494,7 @@ body {
 /* Main content */
 .content {
     flex: 1;
+    min-width: 0;
     margin-left: 300px;
     padding: 40px;
     max-width: 900px;
@@ -710,11 +712,382 @@ blockquote {
         --sidebar-bg: #2c3e50;
         --border-color: #34495e;
         --code-bg: #2c3e50;
+        --formula-chart-accent-text: #8ec5ff;
     }
 }
 
-/* Math display */
-.MathJax_Display {
+/* Keep both display and unusually long inline equations inside the article.
+   MathJax 2 renders the formula itself wider than its wrapper on phones, so
+   the wrapper—not the whole page—owns any necessary horizontal scrolling. */
+.MathJax_Display,
+.MathJax {
+    max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
+}
+
+.MathJax {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+@media (max-width: 768px) {
+    /* MathJax 3's inner <mjx-math> keeps its intrinsic width. Let the
+       equation container scroll, but never let that intrinsic width enlarge
+       the whole chapter page. */
+    html,
+    body {
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    mjx-container.MathJax {
+        max-width: 100% !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+}
+
+/* Formula visual companions */
+.formula-chart {
+    width: min(960px, calc(100vw - 380px));
+    margin: 1.75rem 0 2.25rem;
+    padding: 0;
+}
+
+.formula-chart__link,
+.formula-chart__viewport {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    background: #f4f7fb;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(20, 33, 61, 0.10);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.formula-chart__viewport {
+    position: relative;
+    transition: box-shadow 0.2s ease;
+}
+
+.formula-chart__link:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(20, 33, 61, 0.15);
+}
+
+.formula-chart__link:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 3px;
+}
+
+.formula-chart img,
+.formula-chart__frame {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 960 / 680;
+    object-fit: contain;
+}
+
+.formula-chart__frame {
+    border: 0;
+}
+
+.formula-chart figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-top: 0.7rem;
+    color: #5d6b82;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.formula-chart figcaption span {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.5rem;
+    color: var(--formula-chart-accent-text);
+    background: rgba(52, 152, 219, 0.10);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.formula-chart__open {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--formula-chart-accent-text);
+    font-size: 0.75rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1279px) {
+    .formula-chart {
+        width: calc(100vw - 380px);
+        max-width: 960px;
+        min-width: 0;
+    }
+
+    .formula-chart__link,
+    .formula-chart__viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .formula-chart img,
+    .formula-chart__frame {
+        width: 960px;
+        height: 680px;
+        max-width: none;
+    }
+
+    .formula-chart figcaption {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .formula-chart figcaption::after {
+        content: "↔ 横向滑动查看";
+        flex: 0 0 auto;
+        margin-left: auto;
+        color: var(--formula-chart-accent-text);
+        font-size: 0.72rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 768px) {
+    .formula-chart {
+        width: 100%;
+        margin: 1.5rem 0 1.85rem;
+    }
+
+    .formula-chart__link,
+    .formula-chart__viewport {
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(20, 33, 61, 0.10);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .formula-chart img,
+    .formula-chart__frame {
+        width: max(100%, 960px);
+        height: 680px;
+        max-width: none;
+    }
+
+    .formula-chart figcaption {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        font-size: 0.8rem;
+    }
+
+    .formula-chart figcaption::after {
+        content: "↔ 横向滑动查看";
+        flex: 0 0 auto;
+        margin-left: auto;
+        color: var(--formula-chart-accent-text);
+        font-size: 0.72rem;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .formula-chart__link,
+    .formula-chart__viewport {
+        border-color: #43556d;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .formula-chart figcaption {
+        color: #b8c2d1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .formula-chart__link,
+    .formula-chart__viewport {
+        transition: none;
+    }
+}
+
+@media print {
+    .formula-chart {
+        width: 100%;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .formula-chart__link,
+    .formula-chart__viewport {
+        overflow: hidden;
+        border-color: #cbd5e1;
+        box-shadow: none;
+    }
+
+    .formula-chart img,
+    .formula-chart__frame {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+}
+
+/* Chapter 2–3 curve tuning laboratory */
+.curve-tuning-lab {
+    width: min(1120px, calc(100vw - 380px));
+    margin: 2rem 0 2.4rem;
+}
+
+.curve-tuning-lab__viewport {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    background: #f4f7fb;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(20, 33, 61, 0.10);
+}
+
+.curve-tuning-lab__frame {
+    display: block;
+    width: 100%;
+    height: 780px;
+    border: 0;
+    background: #f4f7fb;
+}
+
+/* The five Chapter 5 exercises contain two complete perspectives. Their
+   scripts shrink these fallback heights to the exact content size; without
+   JavaScript the larger values keep the static lesson fully readable. */
+.economy-tuning-lab .curve-tuning-lab__frame {
+    height: 1150px;
+}
+
+.curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
+    height: 990px;
+}
+
+.curve-tuning-lab figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    margin-top: 0.7rem;
+    color: #5d6b82;
+    font-size: 0.85rem;
+    line-height: 1.55;
+}
+
+.curve-tuning-lab figcaption span {
+    flex: 0 0 auto;
+    padding: 0.12rem 0.5rem;
+    color: #087b78;
+    background: rgba(0, 155, 152, 0.10);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.curve-tuning-lab figcaption a {
+    flex: 0 0 auto;
+    margin-left: auto;
+    color: var(--formula-chart-accent-text);
+    font-size: 0.75rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+@media (min-width: 769px) and (max-width: 1279px) {
+    .curve-tuning-lab {
+        width: calc(100vw - 380px);
+        max-width: 1120px;
+        min-width: 0;
+    }
+
+    /* The iframe resizes itself when JavaScript is available. These larger
+       values keep the full lab readable when scripts are disabled. */
+    .curve-tuning-lab__frame {
+        height: 1320px;
+    }
+
+    .economy-tuning-lab .curve-tuning-lab__frame {
+        height: 1900px;
+    }
+
+    .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
+        height: 1900px;
+    }
+}
+
+@media (max-width: 768px) {
+    .curve-tuning-lab {
+        width: 100%;
+        margin: 1.6rem 0 2rem;
+    }
+
+    .curve-tuning-lab__viewport {
+        border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(20, 33, 61, 0.10);
+    }
+
+    .curve-tuning-lab__frame {
+        height: 1300px;
+    }
+
+    .economy-tuning-lab .curve-tuning-lab__frame {
+        height: 1900px;
+    }
+
+    .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
+        height: 1900px;
+    }
+
+    .curve-tuning-lab figcaption {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        font-size: 0.8rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .curve-tuning-lab__viewport {
+        border-color: #43556d;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .curve-tuning-lab figcaption {
+        color: #b8c2d1;
+    }
+}
+
+@media print {
+    .curve-tuning-lab {
+        width: 100%;
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .curve-tuning-lab__viewport {
+        overflow: hidden;
+        border-color: #cbd5e1;
+        box-shadow: none;
+    }
+
+    .curve-tuning-lab__frame,
+    .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
+        width: 100%;
+        height: 1050px;
+    }
 }

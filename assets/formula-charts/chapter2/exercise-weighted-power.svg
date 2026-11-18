@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="44">
+  <title id="title">练习答案的7300战力从哪里来</title>
+  <desc id="desc">五维属性在练习角色战力中的贡献堆叠条。参数：暴击率按0.30、暴伤按1.50代入；使用答案给出的角色数值。。公式44·五维战力：CP=ATK+0.8DEF+0.1HP+2000暴击率+1000暴伤，每项先换算为战力贡献再相加。怎么看：逐块读贡献，最后核对所有块的总长度和7300是否一致。。一句话结论：攻击2000、防御1200、生命2000、暴击600、暴伤1500相加得到7300。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">练习答案的7300战力从哪里来</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 44</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">暴击率按0.30、暴伤按1.50代入；使用答案给出的角色数值。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="44" data-series="component">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 44 · 五维战力 ：CP=ATK+0.8DEF+0.1HP+2000暴击率+1000暴伤</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">每项先换算为战力贡献再相加</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="266" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">每项已经乘过自己的权重</text>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="ATK">
+  <rect x="114" y="280" width="11" height="11" rx="3" fill="#2F80ED"/>
+  <text x="130" y="290" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="stacked-component-label">ATK</text>
+  <text x="255.6" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">2000</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="DEF">
+  <rect x="263.6" y="280" width="11" height="11" rx="3" fill="#00A6A6"/>
+  <text x="279.6" y="290" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="stacked-component-label">DEF</text>
+  <text x="405.2" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">1200</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="HP">
+  <rect x="413.2" y="280" width="11" height="11" rx="3" fill="#F16B5B"/>
+  <text x="429.2" y="290" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="stacked-component-label">HP</text>
+  <text x="554.8" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">2000</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="暴击">
+  <rect x="562.8" y="280" width="11" height="11" rx="3" fill="#E6A817"/>
+  <text x="578.8" y="290" font-size="10" font-weight="700" fill="#795100" text-anchor="start" data-role="stacked-component-label">暴击</text>
+  <text x="704.4" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">600</text>
+  </g>
+  <g data-role="stacked-component-legend" data-label-placement="legend" data-component="暴伤">
+  <rect x="712.4" y="280" width="11" height="11" rx="3" fill="#7A5AF8"/>
+  <text x="728.4" y="290" font-size="10" font-weight="700" fill="#5137B8" text-anchor="start" data-role="stacked-component-label">暴伤</text>
+  <text x="854" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">1500</text>
+  </g>
+  <rect x="128" y="325" width="197.26" height="36" rx="3" fill="#2F80ED"/>
+  <rect x="325.26" y="325" width="118.356" height="36" rx="3" fill="#00A6A6"/>
+  <rect x="443.616" y="325" width="197.26" height="36" rx="3" fill="#F16B5B"/>
+  <rect x="640.877" y="325" width="59.178" height="36" rx="3" fill="#E6A817"/>
+  <rect x="700.055" y="325" width="147.945" height="36" rx="3" fill="#7A5AF8"/>
+  <text x="848" y="380" font-size="10" font-weight="750" fill="#14213D" text-anchor="end">总计 7300</text>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">逐块读贡献，最后核对所有块的总长度和7300是否一致。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">攻击2000、防御1200、生命2000、暴击600、暴伤1500相加得到7300。</text>
+  </g>
+</svg>

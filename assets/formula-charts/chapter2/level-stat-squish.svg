@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="33,34" data-interactive-tooltips="true">
+  <title id="title">压等级和压属性不是同一种映射</title>
+  <desc id="desc">旧等级到新等级的阶梯映射与属性0.3次幂压缩。参数：等级范围1–120；属性图取k=100作为可见的教学标定。。公式33·等级压缩：新等级=⌈旧等级/120×50⌉，向上取整让多个旧等级映射到同一新等级；公式34·属性幂压缩：新属性=旧属性⁰·³×k，0.3次幂压低大数，但k必须负责重新标定。怎么看：左图看多个旧等级落到同一级，右图看大属性之间的距离被压近。。关键点：120级 → 50级；100万被压成约6310。一句话结论：等级压缩因向上取整形成阶梯；属性幂压缩保持次序但大幅缩小比例。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">压等级和压属性不是同一种映射</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 33 · 34</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">等级范围1–120；属性图取k=100作为可见的教学标定。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="33" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 33 · 等级压缩 ：新等级=⌈旧等级/120×50⌉</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">向上取整让多个旧等级映射到同一新等级</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="34" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 34 · 属性幂压缩 ：新属性=旧属性⁰·³×k</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">0.3次幂压低大数，但k必须负责重新标定</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">等级压缩（向上取整）</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">26</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">52</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式33">
+  <polyline points="134,464.692 136.824,464.692 139.647,461.385 142.471,461.385 145.294,458.077 148.118,458.077 150.941,458.077 153.765,454.769 156.588,454.769 159.412,451.462 162.235,451.462 165.059,451.462 167.882,448.154 170.706,448.154 173.529,444.846 176.353,444.846 179.176,441.538 182,441.538 184.824,441.538 187.647,438.231 190.471,438.231 193.294,434.923 196.118,434.923 198.941,434.923 201.765,431.615 204.588,431.615 207.412,428.308 210.235,428.308 213.059,425 215.882,425 218.706,425 221.529,421.692 224.353,421.692 227.176,418.385 230,418.385 232.824,418.385 235.647,415.077 238.471,415.077 241.294,411.769 244.118,411.769 246.941,408.462 249.765,408.462 252.588,408.462 255.412,405.154 258.235,405.154 261.059,401.846 263.882,401.846 266.706,401.846 269.529,398.538 272.353,398.538 275.176,395.231 278,395.231 280.824,391.923 283.647,391.923 286.471,391.923 289.294,388.615 292.118,388.615 294.941,385.308 297.765,385.308 300.588,385.308 303.412,382 306.235,382 309.059,378.692 311.882,378.692 314.706,375.385 317.529,375.385 320.353,375.385 323.176,372.077 326,372.077 328.824,368.769 331.647,368.769 334.471,368.769 337.294,365.462 340.118,365.462 342.941,362.154 345.765,362.154 348.588,358.846 351.412,358.846 354.235,358.846 357.059,355.538 359.882,355.538 362.706,352.231 365.529,352.231 368.353,352.231 371.176,348.923 374,348.923 376.824,345.615 379.647,345.615 382.471,342.308 385.294,342.308 388.118,342.308 390.941,339 393.765,339 396.588,335.692 399.412,335.692 402.235,335.692 405.059,332.385 407.882,332.385 410.706,329.077 413.529,329.077 416.353,325.769 419.176,325.769 422,325.769 424.824,322.462 427.647,322.462 430.471,319.154 433.294,319.154 436.118,319.154 438.941,315.846 441.765,315.846 444.588,312.538 447.412,312.538 450.235,309.231 453.059,309.231 455.882,309.231 458.706,305.923 461.529,305.923 464.353,302.615 467.176,302.615 470,302.615" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式33</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">120</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">旧等级</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">属性0.3次幂（k=100）</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">3403.17</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">6806.34</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式34">
+  <polyline points="528,465.473 532.253,425.013 536.506,415.077 540.759,408.232 545.013,402.845 549.266,398.334 553.519,394.418 557.772,390.935 562.025,387.785 566.278,384.9 570.532,382.232 574.785,379.744 579.038,377.41 583.291,375.208 587.544,373.122 591.797,371.138 596.051,369.244 600.304,367.432 604.557,365.692 608.81,364.019 613.063,362.407 617.316,360.85 621.57,359.344 625.823,357.885 630.076,356.47 634.329,355.096 638.582,353.76 642.835,352.459 647.089,351.192 651.342,349.955 655.595,348.749 659.848,347.57 664.101,346.417 668.354,345.29 672.608,344.186 676.861,343.104 681.114,342.044 685.367,341.005 689.62,339.985 693.873,338.983 698.127,338 702.38,337.033 706.633,336.083 710.886,335.148 715.139,334.229 719.392,333.324 723.646,332.433 727.899,331.555 732.152,330.691 736.405,329.839 740.658,328.999 744.911,328.171 749.165,327.354 753.418,326.548 757.671,325.752 761.924,324.967 766.177,324.192 770.43,323.426 774.684,322.67 778.937,321.923 783.19,321.184 787.443,320.455 791.696,319.733 795.949,319.02 800.203,318.314 804.456,317.616 808.709,316.926 812.962,316.243 817.215,315.567 821.468,314.898 825.722,314.235 829.975,313.58 834.228,312.93 838.481,312.287 842.734,311.651 846.987,311.02 851.241,310.395 855.494,309.775 859.747,309.162 864,308.554" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#00A6A6" stroke-width="2.6" stroke-dasharray="3 5"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">公式34</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100万</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">旧属性</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="120级 → 50级">
+  <circle cx="470" cy="302.615" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="470" cy="302.615" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="470" cy="302.615" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="108" y="315" width="142" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="118" y="335" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">120级 → 50级</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="100万被压成约6310">
+  <circle cx="864" cy="308.554" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="864" cy="308.554" r="10" fill="none" stroke="#00A6A6" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="864" cy="308.554" r="4.5" fill="#FFFFFF" stroke="#00A6A6" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="502" y="315" width="166" height="30" rx="8" fill="#FFFFFF" stroke="#00A6A6"/>
+  <text x="512" y="335" font-size="12" font-weight="700" fill="#006B6B" text-anchor="start">100万被压成约6310</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图看多个旧等级落到同一级，右图看大属性之间的距离被压近。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">等级压缩因向上取整形成阶梯；属性幂压缩保持次序但大幅缩小比例。</text>
+  </g>
+</svg>

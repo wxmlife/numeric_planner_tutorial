@@ -1,0 +1,26 @@
+{
+  "generated": [
+    "affix-level-weight.svg",
+    "affix-synergy.svg",
+    "artifact-score.svg",
+    "attribute-correlation.svg",
+    "chapter-summary.svg",
+    "combination-explosion.svg",
+    "dnf-enhancement.svg",
+    "enhancement-curves.svg",
+    "equipment-score.svg",
+    "exercise-ssr-pity.svg",
+    "failure-penalty.svg",
+    "mixed-build.svg",
+    "pity-expectation.svg",
+    "prd-probability.svg",
+    "quality-clamp.svg",
+    "rarity-growth.svg",
+    "roll-mapping.svg",
+    "set-activation.svg",
+    "set-power-synergy.svg",
+    "set-roi.svg",
+    "total-cost-time.svg",
+    "upgrade-cost.svg"
+  ]
+}

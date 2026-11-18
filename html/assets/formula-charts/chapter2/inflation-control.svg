@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="40,41" data-interactive-tooltips="true">
+  <title id="title">先量月度通胀，再用饱和曲线控制长期上限</title>
+  <desc id="desc">月度均值变化率和有上限属性曲线的双面板。参数：通胀使用同一cohort；饱和示例上限1000、半程等级10。。公式40·月度通胀：通胀率=(本月均值−上月均值)/上月均值，同一玩家口径下比较相邻月份均值；公式41·饱和属性：属性=上限×(1−e⁻ᵏˡᵉᵛᵉˡ)，前期增长快，后期无限接近但不越过上限。怎么看：左边看月环比是否越警戒线，右边看属性离上限还剩多少空间。。关键点：4月16%越过警戒线；10级=上限的一半。一句话结论：通胀率告诉你增长有多快，饱和函数让属性越来越接近但不穿过上限。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">先量月度通胀，再用饱和曲线控制长期上限</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 40 · 41</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">通胀使用同一cohort；饱和示例上限1000、半程等级10。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="40" data-series="bar">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 40 · 月度通胀 ：通胀率=(本月均值−上月均值)/上月均值</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">同一玩家口径下比较相邻月份均值</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="41" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 41 · 饱和属性 ：属性=上限×(1−e⁻ᵏˡᵉᵛᵉˡ)</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">前期增长快，后期无限接近但不越过上限</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">月度通胀率</text>
+  <line x1="130" y1="474" x2="472" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <line x1="130" y1="364.625" x2="472" y2="364.625" stroke="#F16B5B" stroke-width="1.7" stroke-dasharray="6 4" data-role="threshold-line"/>
+  <text x="472" y="360.625" font-size="10" font-weight="700" fill="#F16B5B" text-anchor="end">警戒 10</text>
+  <g data-role="bar-mark" data-label="1月" data-value="4">
+  <rect x="142.996" y="430.25" width="42.408" height="43.75" rx="3" fill="#2F80ED"/>
+  <g data-role="bar-value-label" data-value="4">
+  <rect x="155.2" y="415.25" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="164.2" y="426.25" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">4</text>
+  </g>
+  <text x="164.2" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1月</text>
+  </g>
+  <g data-role="bar-mark" data-label="2月" data-value="6">
+  <rect x="211.396" y="408.375" width="42.408" height="65.625" rx="3" fill="#00A6A6"/>
+  <g data-role="bar-value-label" data-value="6">
+  <rect x="223.6" y="393.375" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="232.6" y="404.375" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">6</text>
+  </g>
+  <text x="232.6" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">2月</text>
+  </g>
+  <g data-role="bar-mark" data-label="3月" data-value="9">
+  <rect x="279.796" y="375.562" width="42.408" height="98.438" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="9">
+  <rect x="292" y="360.562" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="301" y="371.562" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">9</text>
+  </g>
+  <text x="301" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">3月</text>
+  </g>
+  <g data-role="bar-mark" data-label="4月" data-value="16">
+  <rect x="348.196" y="299" width="42.408" height="175" rx="3" fill="#E6A817"/>
+  <g data-role="bar-value-label" data-value="16">
+  <rect x="358.4" y="284" width="22" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="369.4" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">16</text>
+  </g>
+  <text x="369.4" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">4月</text>
+  </g>
+  <g data-role="bar-mark" data-label="5月" data-value="7">
+  <rect x="416.596" y="397.438" width="42.408" height="76.562" rx="3" fill="#7A5AF8"/>
+  <g data-role="bar-value-label" data-value="7">
+  <rect x="428.8" y="382.438" width="18" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="437.8" y="393.438" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">7</text>
+  </g>
+  <text x="437.8" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">5月</text>
+  </g>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">上限1000，10级到一半</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">525</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1050</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式41">
+  <polyline points="528,468 532.253,459.599 536.506,451.63 540.759,444.069 545.013,436.895 549.266,430.09 553.519,423.634 557.772,417.508 562.025,411.697 566.278,406.184 570.532,400.953 574.785,395.991 579.038,391.283 583.291,386.817 587.544,382.58 591.797,378.56 596.051,374.746 600.304,371.128 604.557,367.695 608.81,364.438 613.063,361.349 617.316,358.417 621.57,355.637 625.823,352.998 630.076,350.495 634.329,348.121 638.582,345.868 642.835,343.731 647.089,341.703 651.342,339.779 655.595,337.954 659.848,336.223 664.101,334.58 668.354,333.021 672.608,331.543 676.861,330.14 681.114,328.809 685.367,327.547 689.62,326.349 693.873,325.213 698.127,324.135 702.38,323.112 706.633,322.142 710.886,321.221 715.139,320.348 719.392,319.519 723.646,318.733 727.899,317.987 732.152,317.28 736.405,316.608 740.658,315.972 744.911,315.367 749.165,314.794 753.418,314.25 757.671,313.735 761.924,313.245 766.177,312.781 770.43,312.34 774.684,311.922 778.937,311.526 783.19,311.15 787.443,310.793 791.696,310.454 795.949,310.133 800.203,309.828 804.456,309.539 808.709,309.265 812.962,309.005 817.215,308.758 821.468,308.523 825.722,308.301 829.975,308.09 834.228,307.89 838.481,307.701 842.734,307.521 846.987,307.35 851.241,307.188 855.494,307.034 859.747,306.888 864,306.75" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#2F80ED" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="530" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式41</text>
+  <text x="528" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">60</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="4月16%越过警戒线">
+  <circle cx="375.04" cy="310" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="375.04" cy="310" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="375.04" cy="310" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="108" y="317" width="142" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="118" y="337" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">4月16%越过警戒线</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="10级=上限的一半">
+  <circle cx="584" cy="386.095" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="584" cy="386.095" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="584" cy="386.095" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="502" y="317" width="130" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="512" y="337" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">10级=上限的一半</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左边看月环比是否越警戒线，右边看属性离上限还剩多少空间。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">通胀率告诉你增长有多快，饱和函数让属性越来越接近但不穿过上限。</text>
+  </g>
+</svg>

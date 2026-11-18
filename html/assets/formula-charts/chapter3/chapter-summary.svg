@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="37,38,39,40">
+  <title id="title">四条总公式是一张装备系统地图</title>
+  <desc id="desc">评分、随机、成本和套装收益四个环节的关系图。参数：四条公式重复本章核心框架，不重复虚构新参数曲线。。公式37·评分汇总：Score=sum Wi(Vi/Vi,max)·100，复用装备评分框架；公式38·PRD汇总：Pn=P0+nC，复用逐次递增概率框架；公式39·成本汇总：E[Cost]=sum E[Ai]·Cost(i)，复用逐级期望成本框架；公式40·套装收益汇总：Rset=(Pset−Pindiv)/Pindiv，复用套装相对收益框架。怎么看：沿箭头读：生成概率→属性评分→强化成本→套装相对收益；每一步回答不同问题。。一句话结论：一件装备从随机生成开始，经评分与强化成本筛选，最后用套装收益决定是否进入Build。</desc>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">四条总公式是一张装备系统地图</text>
+  <rect x="670" y="28" width="248" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="794" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 37 · 38 · 39 · 40</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">四条公式重复本章核心框架，不重复虚构新参数曲线。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <g data-section="formula-guide" data-formula-number="37" data-series="component">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="146" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 37 · 评分汇总 ：Score=sum Wi(Vi/Vi,max)·100</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">复用装备评分框架</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="38" data-series="component">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="146" width="30" height="16" rx="4" fill="#00A6A6" opacity="0.9"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 38 · PRD汇总 ：Pn=P0+nC</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">复用逐次递增概率框架</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="39" data-series="component">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="70" y="184" width="30" height="16" rx="4" fill="#F16B5B" opacity="0.9"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 39 · 成本汇总 ：E[Cost]=sum E[Ai]·Cost(i)</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">复用逐级期望成本框架</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="40" data-series="component">
+  <rect x="485" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="184" width="30" height="16" rx="4" fill="#E6A817" opacity="0.9"/>
+  <text x="537" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 40 · 套装收益汇总 ：Rset=(Pset−Pindiv)/Pindiv</text>
+  <text x="537" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">复用套装相对收益框架</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="266" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">四个问题，四条公式</text>
+  <rect x="114" y="344" width="172" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="200" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">随机</text>
+  <text x="200" y="389" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">公式38 PRD</text>
+  <text x="296" y="381" font-size="16" font-weight="750" fill="#00A6A6" text-anchor="middle">→</text>
+  <rect x="306" y="344" width="172" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="392" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">评价</text>
+  <text x="392" y="389" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">公式37 Score</text>
+  <text x="488" y="381" font-size="16" font-weight="750" fill="#00A6A6" text-anchor="middle">→</text>
+  <rect x="498" y="344" width="172" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="584" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">投入</text>
+  <text x="584" y="389" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">公式39 Cost</text>
+  <text x="680" y="381" font-size="16" font-weight="750" fill="#00A6A6" text-anchor="middle">→</text>
+  <rect x="690" y="344" width="172" height="64" rx="8" fill="#EEF5FF" stroke="#C9DCF5"/>
+  <text x="776" y="368" font-size="10" font-weight="700" fill="#1557A6" text-anchor="middle">配装</text>
+  <text x="776" y="389" font-size="10" font-weight="750" fill="#14213D" text-anchor="middle">公式40 Rset</text>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">沿箭头读：生成概率→属性评分→强化成本→套装相对收益；每一步回答不同问题。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">一件装备从随机生成开始，经评分与强化成本筛选，最后用套装收益决定是否进入Build。</text>
+  </g>
+</svg>

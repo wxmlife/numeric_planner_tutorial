@@ -56,6 +56,14 @@ $$V_{currency} = \frac{T_{average} \cdot E_{efficiency}}{Q_{output}}$$
 **道具锚定模型：**
 $$P_{item} = C_{base} \cdot (1 + R_{rarity})^{\alpha} \cdot D_{demand}$$
 
+<!-- formula-chart:currency-value-anchors -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="1,2">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/currency-value-anchors.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-currency-value-anchors" title="交互图表：货币与道具的价值锚定；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-currency-value-anchors"><span>公式图解</span>先统一单位，再看产出、稀有度和需求怎样改变等价值<a class="formula-chart__open" href="assets/formula-charts/chapter5/currency-value-anchors.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 5.1.3 货币转换机制
 
 不同货币间的转换需要精心设计以避免套利：
@@ -83,6 +91,14 @@ $$P_{total} = P_{daily} + P_{quest} + P_{event} + P_{random}$$
 
 **等级调整产出：**
 $$P_{level} = P_{base} \cdot (1 + L_{current}/L_{max})^{\beta}$$
+
+<!-- formula-chart:production-growth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="3,4">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/production-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-production-growth" title="交互图表：产出来源与等级成长；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-production-growth"><span>公式图解</span>左边拆来源，右边比较不同β的等级产出<a class="formula-chart__open" href="assets/formula-charts/chapter5/production-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 其中$\beta$通常取0.5-0.8，避免高等级产出过度膨胀。
 
@@ -118,8 +134,25 @@ $$C_{rate} = C_{base} \cdot e^{k \cdot t}$$
 **平衡指标：**
 $$B_{index} = \frac{\sum P_{in} - \sum C_{out}}{\sum M_{circulation}} \times 100\%$$
 
+<!-- formula-chart:consumption-balance -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="5,6">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/consumption-balance.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-consumption-balance" title="交互图表：消耗增长与日度净流量；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-consumption-balance"><span>公式图解</span>消耗曲线与净注入比例必须放在同一周期阅读<a class="formula-chart__open" href="assets/formula-charts/chapter5/consumption-balance.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 当$B_{index} > 5\%$时，存在通胀风险；
 当$B_{index} < -5\%$时，存在通缩风险。
+
+<!-- economy-lab:balance -->
+<figure class="curve-tuning-lab economy-tuning-lab" data-mode="balance">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter5/economy-tuning-lab.html#balance" title="双视角经济调控实验：产消平衡" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>双视角交互</span>调基础消耗和交易税，分别观察30天货币存量与新老玩家攒取同一道具的时间。<a href="assets/formula-charts/chapter5/economy-tuning-lab.html#balance" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
 
 ---
 
@@ -146,6 +179,14 @@ $$I_{inflation} = \frac{M_{t} - M_{t-1}}{M_{t-1}} - \frac{GDP_{t} - GDP_{t-1}}{G
 
 **物价指数监控：**
 $$CPI_{game} = \sum_{i=1}^{n} W_i \cdot \frac{P_{i,t}}{P_{i,0}}$$
+
+<!-- formula-chart:inflation-monitoring -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="7,8">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/inflation-monitoring.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-inflation-monitoring" title="交互图表：供应压力与物价篮子；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-inflation-monitoring"><span>公式图解</span>一个看供应和交易额，一个直接看固定篮子的价格<a class="formula-chart__open" href="assets/formula-charts/chapter5/inflation-monitoring.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ### 5.3.3 通胀控制手段
 
@@ -175,6 +216,14 @@ $$T_{rate} = \begin{cases}
 **累进税率公式：**
 $$T_{total} = V \cdot [T_{base} + T_{progressive} \cdot \log(1 + V/V_{threshold})]$$
 
+<!-- formula-chart:transaction-tax -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="9,10">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/transaction-tax.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-transaction-tax" title="交互图表：两种交易税如何改变实收；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-transaction-tax"><span>公式图解</span>比较税率跳档与连续累进，重点观察玩家到手金额<a class="formula-chart__open" href="assets/formula-charts/chapter5/transaction-tax.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 5.4.2 货币回收机制
 
 **主动回收：**
@@ -192,6 +241,14 @@ $$T_{total} = V \cdot [T_{base} + T_{progressive} \cdot \log(1 + V/V_{threshold}
 **销毁式活动：**
 投入货币获得限定奖励，货币直接销毁：
 $$R_{reward} = f(M_{invested}) = k \cdot \sqrt{M_{invested}}$$
+
+<!-- formula-chart:recycling-reward -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="11">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/recycling-reward.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-recycling-reward" title="交互图表：销毁投入的平方根奖励；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-recycling-reward"><span>公式图解</span>看总奖励上升，同时看边际奖励逐步下降<a class="formula-chart__open" href="assets/formula-charts/chapter5/recycling-reward.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 使用平方根函数避免土豪垄断。
 
@@ -235,6 +292,14 @@ EVE以其复杂真实的经济系统著称：
 
 **三界功绩系统：**
 $$G_{merit} = \min(G_{earned}, G_{limit} \cdot (1 + VIP_{bonus}))$$
+
+<!-- formula-chart:merit-cap -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="12">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/merit-cap.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-merit-cap" title="交互图表：功绩上限与VIP增幅；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-merit-cap"><span>公式图解</span>横轴是实际赚取，纵轴是最终可结算功绩<a class="formula-chart__open" href="assets/formula-charts/chapter5/merit-cap.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 通过功绩限制每日产出上限，有效控制货币总量。
 
@@ -349,6 +414,14 @@ $$G_{merit} = \min(G_{earned}, G_{limit} \cdot (1 + VIP_{bonus}))$$
 
 6. **数据驱动**：建立经济数据监控体系，及时发现和解决问题
 
+<!-- formula-chart:economy-control -->
+<figure class="formula-chart" data-formulas="13,14">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter5/economy-control.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-economy-control" aria-label="打开大图：货币守恒与税率目标">
+    <img src="assets/formula-charts/chapter5/economy-control.svg" alt="货币守恒与税率目标；先算净流量，再说明最优税率还需要供需响应函数" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-economy-control"><span>公式图解</span>先算净流量，再说明最优税率还需要供需响应函数</figcaption>
+</figure>
+
 记住：健康的游戏经济是长期运营的基础，任何短视的设计都可能导致生态崩溃。
 
 ---
@@ -358,6 +431,15 @@ $$G_{merit} = \min(G_{earned}, G_{limit} \cdot (1 + VIP_{bonus}))$$
 ### 基础题（理解概念）
 
 **题目5.1：** 某游戏采用双货币体系（钻石和金币），钻石通过充值获得（1元=10钻石），金币通过游戏产出。如果1钻石=1000金币的兑换率，一个玩家每天可以产出10000金币，相当于多少人民币价值？这样的设定是否合理？
+
+<!-- economy-lab:value -->
+<figure class="curve-tuning-lab economy-tuning-lab" data-mode="value">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter5/economy-tuning-lab.html#value" title="双视角经济调控实验：价值锚" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>双视角交互</span>调金币产出和金币/钻石口径，同时检查购买替代成本与玩家攒取目标所需时间。<a href="assets/formula-charts/chapter5/economy-tuning-lab.html#value" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
 
 <details>
 <summary>提示（点击展开）</summary>
@@ -476,6 +558,15 @@ $$G_{merit} = \min(G_{earned}, G_{limit} \cdot (1 + VIP_{bonus}))$$
 
 **题目5.4：** 设计一个自适应的交易税系统，能够根据市场流通量自动调整税率，写出具体的数学模型。
 
+<!-- economy-lab:tax -->
+<figure class="curve-tuning-lab economy-tuning-lab" data-mode="tax">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter5/economy-tuning-lab.html#tax" title="双视角经济调控实验：动态税率" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>双视角交互</span>让同一组税率参数通过三种市场，同时检查普通卖家的实际到手金额与净利润。<a href="assets/formula-charts/chapter5/economy-tuning-lab.html#tax" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
+
 <details>
 <summary>提示（点击展开）</summary>
 
@@ -522,6 +613,22 @@ $$T_{rate} = \begin{cases}
 
 5. 平滑处理（避免剧烈波动）：
 $$T_{final} = 0.7 \cdot T_{current} + 0.3 \cdot T_{rate}$$
+
+<!-- formula-chart:adaptive-tax-inputs -->
+<figure class="formula-chart" data-formulas="15,16,17,18">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter5/adaptive-tax-inputs.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-adaptive-tax-inputs" aria-label="打开大图：自适应税的输入与候选值">
+    <img src="assets/formula-charts/chapter5/adaptive-tax-inputs.svg" alt="自适应税的输入与候选值；从交易量和货币存量得到指标，再进入候选税率" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-adaptive-tax-inputs"><span>公式图解</span>从交易量和货币存量得到指标，再进入候选税率</figcaption>
+</figure>
+
+<!-- formula-chart:adaptive-tax-controller -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="19,20">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/adaptive-tax-controller.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-adaptive-tax-controller" title="交互图表：税率钳制与平滑；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-adaptive-tax-controller"><span>公式图解</span>先钳制，再平滑；顺序不能颠倒<a class="formula-chart__open" href="assets/formula-charts/chapter5/adaptive-tax-controller.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 **参数建议：**
 - $T_{base} = 0.05$（5%基础税率）
@@ -582,6 +689,14 @@ $$R_{score} = W_1 \cdot R_{price} + W_2 \cdot R_{frequency} + W_3 \cdot R_{relat
 价格异常检测：
 $$R_{price} = \frac{|P_{trade} - P_{market}|}{P_{market}}$$
 
+<!-- formula-chart:rmt-risk-score -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="21,22">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/rmt-risk-score.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-rmt-risk-score" title="交互图表：异常交易评分的正确口径；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-rmt-risk-score"><span>公式图解</span>先把分项归一，再将价格偏离作为一个证据<a class="formula-chart__open" href="assets/formula-charts/chapter5/rmt-risk-score.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 当$R_{price} > 0.5$（偏离50%）时触发预警
 
 **3. 分级处理机制：**
@@ -615,6 +730,14 @@ $$R_{price} = \frac{|P_{trade} - P_{market}|}{P_{market}}$$
 
 手续费机制：
 $$F_{fee} = \max(P_{trade} \times 0.05, 100)$$
+
+<!-- formula-chart:auction-fee -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="23">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/auction-fee.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-auction-fee" title="交互图表：拍卖行最低手续费；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-auction-fee"><span>公式图解</span>观察5%比例费与100金币保底费的交点<a class="formula-chart__open" href="assets/formula-charts/chapter5/auction-fee.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 **6. 社交验证：**
 
@@ -724,6 +847,14 @@ $$V_{equipment} = f(Rarity, Demand, Money_{supply})$$
 数学模型：
 $$Bind_{probability} = 1 - e^{-\lambda \cdot Trades}$$
 
+<!-- formula-chart:equipment-trade-binding -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="24,25">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/equipment-trade-binding.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-equipment-trade-binding" title="交互图表：装备估值与交易后绑定；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-equipment-trade-binding"><span>公式图解</span>估值只画结构；绑定概率才有确定曲线<a class="formula-chart__open" href="assets/formula-charts/chapter5/equipment-trade-binding.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 其中$\lambda$控制绑定速度。
 
 **结论：**
@@ -732,6 +863,15 @@ $$Bind_{probability} = 1 - e^{-\lambda \cdot Trades}$$
 </details>
 
 **题目5.7：** 设计一个"季节性经济重置"系统（类似暗黑3赛季），要求既能解决通胀问题，又能保持玩家的长期投入价值。
+
+<!-- economy-lab:season -->
+<figure class="curve-tuning-lab economy-tuning-lab" data-mode="season">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter5/economy-tuning-lab.html#season" title="双视角经济调控实验：赛季转换" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>双视角交互</span>调赛季转换率与成就系数，同时检查永久服注入和玩家真正保留的资产。<a href="assets/formula-charts/chapter5/economy-tuning-lab.html#season" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
 
 <details>
 <summary>提示（点击展开）</summary>
@@ -829,6 +969,14 @@ $$R_{rank} = R_{base} \times (1 + \frac{1}{\log(Rank + 1)})$$
 账号成长系统：
 $$P_{account} = \sum_{i=1}^{n} S_i \times W_i$$
 
+<!-- formula-chart:season-conversion -->
+<figure class="formula-chart" data-formulas="27,29">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter5/season-conversion.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-season-conversion" aria-label="打开大图：赛季资产转换与长期账号成长">
+    <img src="assets/formula-charts/chapter5/season-conversion.svg" alt="赛季资产转换与长期账号成长；货币迁移影响永久服，成绩权重影响长期身份" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-season-conversion"><span>公式图解</span>货币迁移影响永久服，成绩权重影响长期身份</figcaption>
+</figure>
+
 其中：
 - $S_i$：第i个赛季的成就
 - $W_i$：权重（近期赛季权重更高）
@@ -847,6 +995,14 @@ $$P_{account} = \sum_{i=1}^{n} S_i \times W_i$$
 
 回归奖励：
 $$R_{return} = R_{base} \times (1 + 0.1 \times N_{absent})$$
+
+<!-- formula-chart:season-rewards -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="26,28,30">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/season-rewards.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-season-rewards" title="交互图表：赛季参与、排名与回归奖励；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-season-rewards"><span>公式图解</span>三种奖励服务不同玩家动机，不能混成一个分数<a class="formula-chart__open" href="assets/formula-charts/chapter5/season-rewards.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 最多累积3个赛季。
 
@@ -883,6 +1039,15 @@ $$R_{return} = R_{base} \times (1 + 0.1 \times N_{absent})$$
 </details>
 
 **题目5.8：** 某区块链游戏声称实现了"真正的玩家所有权"和"去中心化经济"，请从游戏数值策划角度分析这种模式的优势、风险和设计挑战。
+
+<!-- economy-lab:token -->
+<figure class="curve-tuning-lab economy-tuning-lab" data-mode="token">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter5/economy-tuning-lab.html#token" title="双视角经济调控实验：代币沙盘" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>双视角交互</span>在局部教学模型中调铸造、销毁、需求和游玩时间，查看玩家钱包、投入时长与价格路径。<a href="assets/formula-charts/chapter5/economy-tuning-lab.html#token" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
 
 <details>
 <summary>提示（点击展开）</summary>
@@ -925,6 +1090,14 @@ $$V_{total} = V_{governance} + V_{utility} + V_{speculative}$$
 玩家激励增强：
 $$ROI_{player} = \frac{Revenue_{play} + Appreciation_{asset}}{Cost_{time} + Cost_{initial}}$$
 
+<!-- formula-chart:token-value-return -->
+<figure class="formula-chart" data-formulas="31,32">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter5/token-value-return.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-token-value-return" aria-label="打开大图：代币价值与玩家收益口径">
+    <img src="assets/formula-charts/chapter5/token-value-return.svg" alt="代币价值与玩家收益口径；价值组成要去重，收益比不能冒充完整净ROI" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-token-value-return"><span>公式图解</span>价值组成要去重，收益比不能冒充完整净ROI</figcaption>
+</figure>
+
 **3. 风险分析：**
 
 死亡螺旋（Death Spiral）：
@@ -957,6 +1130,14 @@ $$P_{t+1} = P_t \times (1 - \alpha \times \frac{S_t - D_t}{S_t})$$
 
 平衡方程：
 $$\frac{dM}{dt} = R_{mint} - R_{burn} - R_{loss}$$
+
+<!-- formula-chart:token-price-supply -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="33,34">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/token-price-supply.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-token-price-supply" title="交互图表：代币价格与供应流量；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-token-price-supply"><span>公式图解</span>价格更新和供应守恒是不同层级的两条方程<a class="formula-chart__open" href="assets/formula-charts/chapter5/token-price-supply.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 需要精确控制$R_{burn}$（销毁率）。
 
@@ -1003,6 +1184,14 @@ $$S_{ponzi} = \frac{Revenue_{new\_players}}{Revenue_{total}}$$
 
 动态调节机制：
 $$R_{reward} = R_{base} \times f(Price_{token}, Players_{active})$$
+
+<!-- formula-chart:token-sustainability -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="35,36">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter5/token-sustainability.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-token-sustainability" title="交互图表：可持续性预警与奖励反馈；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-token-sustainability"><span>公式图解</span>新玩家收入占比只是信号；未知反馈函数不能保证稳定<a class="formula-chart__open" href="assets/formula-charts/chapter5/token-sustainability.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 根据代币价格和活跃玩家数动态调整产出。
 

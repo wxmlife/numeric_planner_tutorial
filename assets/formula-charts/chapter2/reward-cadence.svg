@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="43" data-interactive-tooltips="true">
+  <title id="title">等级越高，奖励间隔按根号慢慢拉长</title>
+  <desc id="desc">不同基础间隔下等级与下次奖励间隔的关系。参数：对比Tbase=5、15、30分钟；横轴等级1–100。。公式43·奖励间隔：间隔=Tbase×(1+0.1√等级)，等级越高奖励间隔越长；左侧应理解为间隔而非绝对时刻。怎么看：先选基础间隔，再从等级向上碰线；纵轴读需要等待的分钟数。。关键点：100级：15分钟基础变成30分钟。一句话结论：奖励会变稀但增长越来越慢；它描述的是间隔，不是日历上的绝对时间点。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 02</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">等级越高，奖励间隔按根号慢慢拉长</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 43</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">对比Tbase=5、15、30分钟；横轴等级1–100。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="43" data-series="family">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 43 · 奖励间隔 ：间隔=Tbase×(1+0.1√等级)</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">等级越高奖励间隔越长；左侧应理解为间隔而非绝对时刻</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">奖励间隔随等级拉长</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">32.5</text>
+  <line x1="134" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">65</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="基础5分钟">
+  <polyline points="134,453.446 144.58,452.705 155.159,452.167 165.739,451.722 176.319,451.335 186.899,450.987 197.478,450.668 208.058,450.372 218.638,450.096 229.217,449.834 239.797,449.586 250.377,449.349 260.957,449.122 271.536,448.904 282.116,448.694 292.696,448.49 303.275,448.293 313.855,448.102 324.435,447.916 335.014,447.736 345.594,447.559 356.174,447.387 366.754,447.219 377.333,447.054 387.913,446.893 398.493,446.735 409.072,446.581 419.652,446.429 430.232,446.279 440.812,446.133 451.391,445.989 461.971,445.847 472.551,445.707 483.13,445.57 493.71,445.434 504.29,445.3 514.87,445.169 525.449,445.039 536.029,444.911 546.609,444.784 557.188,444.659 567.768,444.536 578.348,444.414 588.928,444.293 599.507,444.174 610.087,444.056 620.667,443.939 631.246,443.824 641.826,443.71 652.406,443.597 662.986,443.485 673.565,443.374 684.145,443.265 694.725,443.156 705.304,443.048 715.884,442.942 726.464,442.836 737.043,442.731 747.623,442.627 758.203,442.524 768.783,442.422 779.362,442.321 789.942,442.22 800.522,442.121 811.101,442.022 821.681,441.924 832.261,441.826 842.841,441.73 853.42,441.634 864,441.538" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">基础5分钟</text>
+  <g data-role="line-series" data-series-name="基础15分钟">
+  <polyline points="134,424.338 144.58,422.114 155.159,420.5 165.739,419.166 176.319,418.004 186.899,416.96 197.478,416.004 208.058,415.117 218.638,414.287 229.217,413.502 239.797,412.758 250.377,412.047 260.957,411.366 271.536,410.712 282.116,410.081 292.696,409.471 303.275,408.88 313.855,408.307 324.435,407.749 335.014,407.207 345.594,406.678 356.174,406.162 366.754,405.657 377.333,405.163 387.913,404.68 398.493,404.206 409.072,403.742 419.652,403.286 430.232,402.838 440.812,402.398 451.391,401.966 461.971,401.54 472.551,401.121 483.13,400.709 493.71,400.302 504.29,399.901 514.87,399.506 525.449,399.116 536.029,398.732 546.609,398.352 557.188,397.977 567.768,397.607 578.348,397.241 588.928,396.879 599.507,396.522 610.087,396.168 620.667,395.818 631.246,395.472 641.826,395.13 652.406,394.791 662.986,394.455 673.565,394.123 684.145,393.794 694.725,393.468 705.304,393.145 715.884,392.825 726.464,392.508 737.043,392.194 747.623,391.882 758.203,391.573 768.783,391.267 779.362,390.963 789.942,390.661 800.522,390.362 811.101,390.066 821.681,389.771 832.261,389.479 842.841,389.189 853.42,388.901 864,388.615" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="195" y1="280" x2="215" y2="280" stroke="#00A6A6" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="221" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">基础15分钟</text>
+  <g data-role="line-series" data-series-name="基础30分钟">
+  <polyline points="134,380.677 144.58,376.228 155.159,372.999 165.739,370.332 176.319,368.007 186.899,365.919 197.478,364.008 208.058,362.235 218.638,360.573 229.217,359.005 239.797,357.515 250.377,356.094 260.957,354.733 271.536,353.424 282.116,352.162 292.696,350.942 303.275,349.76 313.855,348.614 324.435,347.499 335.014,346.414 345.594,345.356 356.174,344.323 366.754,343.314 377.333,342.327 387.913,341.36 398.493,340.413 409.072,339.484 419.652,338.572 430.232,337.677 440.812,336.797 451.391,335.932 461.971,335.08 472.551,334.242 483.13,333.417 493.71,332.604 504.29,331.803 514.87,331.012 525.449,330.233 536.029,329.464 546.609,328.704 557.188,327.954 567.768,327.214 578.348,326.482 588.928,325.758 599.507,325.043 610.087,324.336 620.667,323.636 631.246,322.944 641.826,322.259 652.406,321.582 662.986,320.91 673.565,320.246 684.145,319.588 694.725,318.936 705.304,318.29 715.884,317.65 726.464,317.016 737.043,316.387 747.623,315.764 758.203,315.146 768.783,314.533 779.362,313.926 789.942,313.323 800.522,312.725 811.101,312.131 821.681,311.542 832.261,310.958 842.841,310.378 853.42,309.802 864,309.231" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <line x1="289" y1="280" x2="309" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="3 5"/>
+  <text x="315" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">基础30分钟</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">100</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">等级</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">分钟</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="100级：15分钟基础变成30分钟">
+  <circle cx="864" cy="388.615" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="864" cy="388.615" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="864" cy="388.615" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="458.444" y="307.4" width="214" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="468.444" y="327.4" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">100级：15分钟基础变成30分</text>
+  <text x="468.444" y="343.4" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">钟</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先选基础间隔，再从等级向上碰线；纵轴读需要等待的分钟数。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">奖励会变稀但增长越来越慢；它描述的是间隔，不是日历上的绝对时间点。</text>
+  </g>
+</svg>

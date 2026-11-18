@@ -12,6 +12,14 @@
 
 $$\text{技能伤害} = (\text{基础伤害} + \text{技能系数} \times \text{属性值}) \times \text{技能等级加成} \times \text{其他加成}$$
 
+<!-- formula-chart:skill-damage-model -->
+<figure class="formula-chart" data-formulas="1">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter4/skill-damage-model.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-skill-damage-model" aria-label="打开大图：技能伤害的乘区拆解">
+    <img src="assets/formula-charts/chapter4/skill-damage-model.svg" alt="技能伤害的乘区拆解；固定乘区，观察属性推动最终伤害" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-skill-damage-model"><span>公式图解</span>固定乘区，观察属性推动最终伤害</figcaption>
+</figure>
+
 其中技能系数的设计至关重要，它决定了技能的成长潜力和后期表现。
 
 ### 4.1.2 技能系数设计原则
@@ -58,6 +66,14 @@ $$\text{伤害} = 100 + 0.6 \times \text{攻击力} + 30 \times \sqrt{\text{攻�
 
 **多属性融合模型**：
 $$\text{伤害} = \text{基础} \times (1 + \frac{\text{主属性}}{250}) \times (1 + \frac{\text{副属性}}{500}) \times \text{暴击期望}$$
+
+<!-- formula-chart:damage-growth-models -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="2,3,4,5">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/damage-growth-models.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-damage-growth-models" title="交互图表：伤害成长与属性配比；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-damage-growth-models"><span>公式图解</span>前三式比较攻击成长；多属性式独立展示<a class="formula-chart__open" href="assets/formula-charts/chapter4/damage-growth-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 其中暴击期望 = $(1 - \text{暴击率}) + \text{暴击率} \times \text{暴击伤害}$
 
@@ -119,6 +135,14 @@ $$\text{技能效果} = (100 + 15 \times \text{等级}) \times (1 + 0.05 \times 
 - 7-9级：第二次乘法提升（10%）
 - 10级+：继续阶梯增长
 
+<!-- formula-chart:skill-level-growth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="6">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/skill-level-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-skill-level-growth" title="交互图表：每三级一次的复合成长；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-skill-level-growth"><span>公式图解</span>保留整数等级，不把台阶解释成连续成长<a class="formula-chart__open" href="assets/formula-charts/chapter4/skill-level-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 4.1.4 冷却与消耗平衡
 
 技能的威力必须与其可用性相平衡，这是防止技能系统失衡的关键机制：
@@ -130,6 +154,14 @@ $$\text{技能效率} = \frac{\text{技能效果}}{\text{资源消耗} + \text{�
 更精确的模型需要考虑实战因素：
 
 $$\text{实战效率} = \frac{\text{技能效果} \times \text{命中率} \times \text{有效场景率}}{\text{实际CD} + \text{施法时间} + \text{资源等待时间}}$$
+
+<!-- formula-chart:efficiency-models -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="7,8">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/efficiency-models.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-efficiency-models" title="交互图表：两种效率口径；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-efficiency-models"><span>公式图解</span>资源口径和时间口径分别阅读，单位不同<a class="formula-chart__open" href="assets/formula-charts/chapter4/efficiency-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 #### 技能分级与资源配置
 
@@ -159,6 +191,14 @@ $$\text{实际CD} = \text{基础CD} \times \frac{1}{1 + \text{CDR}/100}$$
 - 分段上限：不同技能类型不同上限
 
 $$\text{有效CDR} = \min(\text{CDR}, 40) + 0.5 \times \max(\text{CDR} - 40, 0)$$
+
+<!-- formula-chart:cooldown-reduction -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="9,10">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/cooldown-reduction.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-cooldown-reduction" title="交互图表：急速冷却与软上限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-cooldown-reduction"><span>公式图解</span>先折算有效急速，再计算冷却<a class="formula-chart__open" href="assets/formula-charts/chapter4/cooldown-reduction.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 #### 资源系统协同设计
 
@@ -202,6 +242,14 @@ $$\text{实际连携收益} = \text{基础收益} \times \text{连携系数} \ti
 - 连携系数：1.2-2.0（根据难度调整）
 - 时机系数：0.5-1.5（最佳时机释放获得额外加成）
 - 执行成功率：60%-95%（考虑操作难度）
+
+<!-- formula-chart:combo-benefit -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="11,12">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/combo-benefit.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-combo-benefit" title="交互图表：连携收益与执行风险；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-combo-benefit"><span>公式图解</span>名义收益与实际收益不能直接等同<a class="formula-chart__open" href="assets/formula-charts/chapter4/combo-benefit.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 #### 常见的连携类型
 
@@ -253,6 +301,14 @@ $$\text{实际连携收益} = \text{基础收益} \times \text{连携系数} \ti
 
 $$\text{强化伤害} = \text{基础伤害} \times (1 + 0.3 \times \text{资源层数})^{1.2}$$
 
+<!-- formula-chart:resource-stack-damage -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="13">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/resource-stack-damage.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-resource-stack-damage" title="交互图表：资源层数的超线性强化；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-resource-stack-damage"><span>公式图解</span>观察层数增长与边际增益同时变大<a class="formula-chart__open" href="assets/formula-charts/chapter4/resource-stack-damage.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 4.2.2 连携深度控制
 
 为避免单一最优解，需要设计多层次的连携系统，创造丰富的战术选择：
@@ -294,6 +350,14 @@ $$\text{第n个连携加成} = \text{基础加成} \times 0.8^{n-1}$$
 资源消耗模型：
 $$\text{连携消耗} = \text{基础消耗} \times (1 + 0.2 \times \text{连携深度})$$
 
+<!-- formula-chart:combo-depth-tradeoff -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="14,15">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/combo-depth-tradeoff.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-combo-depth-tradeoff" title="交互图表：连携深度的收益与成本；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-combo-depth-tradeoff"><span>公式图解</span>边际收益下降，资源成本持续上升<a class="formula-chart__open" href="assets/formula-charts/chapter4/combo-depth-tradeoff.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 #### 连携评分系统
 
 用于评估连携组合的价值：
@@ -306,6 +370,14 @@ $$\text{连携评分} = \frac{\text{总输出} \times \text{控制价值} \times
 - 生存加成：1.0 + 0.2×减伤/回复
 - 执行难度：1.0-3.0（操作要求）
 - 资源投入：消耗资源/总资源
+
+<!-- formula-chart:combo-score -->
+<figure class="formula-chart" data-formulas="16">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter4/combo-score.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-combo-score" aria-label="打开大图：连携评分对难度和消耗的敏感性">
+    <img src="assets/formula-charts/chapter4/combo-score.svg" alt="连携评分对难度和消耗的敏感性；其余乘区固定，只比较难度和资源投入" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-combo-score"><span>公式图解</span>其余乘区固定，只比较难度和资源投入</figcaption>
+</figure>
 
 #### 防止最优解垄断
 
@@ -385,6 +457,14 @@ $$\text{实战DPS} = \text{理论DPS} \times \text{执行率} \times \text{uptim
 - Uptime：可以输出的时间占比（60-90%）
 - 位置系数：处于最佳输出位置的时间占比（50-80%）
 
+<!-- formula-chart:rotation-dps -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="17,18">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/rotation-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-rotation-dps" title="交互图表：循环输出如何折损；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-rotation-dps"><span>公式图解</span>空档和执行折损分别解释，避免重复折减<a class="formula-chart__open" href="assets/formula-charts/chapter4/rotation-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 #### 典型循环模式
 
 **1. 优先级循环**
@@ -435,6 +515,14 @@ $$\text{资源效率} = \frac{\text{实际使用资源}}{\text{总生成资源}}
 
 每30秒形成一次小爆发，每90秒形成一次大爆发。
 
+<!-- formula-chart:rotation-utilization -->
+<figure class="formula-chart" data-formulas="19,20">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter4/rotation-utilization.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rotation-utilization" aria-label="打开大图：时间利用率与资源利用率">
+    <img src="assets/formula-charts/chapter4/rotation-utilization.svg" alt="时间利用率与资源利用率；两种覆盖率不等于DPS，可独立诊断循环" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-rotation-utilization"><span>公式图解</span>两种覆盖率不等于DPS，可独立诊断循环</figcaption>
+</figure>
+
 ## 4.3 天赋树的拓扑结构与点数分配
 
 ### 4.3.1 天赋树拓扑类型
@@ -483,6 +571,14 @@ $$\text{资源效率} = \frac{\text{实际使用资源}}{\text{总生成资源}}
 点数获取曲线：
 $$\text{累计点数} = \lfloor 0.5 \times \text{等级} + 0.1 \times \text{等级}^{1.5} \rfloor$$
 
+<!-- formula-chart:talent-point-curve -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="21">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/talent-point-curve.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-talent-point-curve" title="交互图表：天赋点数的整数成长；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-talent-point-curve"><span>公式图解</span>等级越高增长越快，取整产生小台阶<a class="formula-chart__open" href="assets/formula-charts/chapter4/talent-point-curve.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 4.3.3 天赋权重设计
 
 天赋效果的数值设计需要考虑：
@@ -493,6 +589,14 @@ $$\text{累计点数} = \lfloor 0.5 \times \text{等级} + 0.1 \times \text{等�
 
 效果计算公式：
 $$\text{天赋效果} = \text{基础值} \times (1 + 0.2 \times \text{已投入点数}) \times \text{层级系数}$$
+
+<!-- formula-chart:talent-effect -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="22">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/talent-effect.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-talent-effect" title="交互图表：天赋投入与层级乘区；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-talent-effect"><span>公式图解</span>比较相同投入在不同层级下的结果<a class="formula-chart__open" href="assets/formula-charts/chapter4/talent-effect.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ## 4.4 Build有效性验证
 
@@ -513,6 +617,14 @@ $$H = -\sum_{i=1}^{n} p_i \log p_i$$
 3. **Build距离矩阵**：
 衡量不同Build之间的差异度，避免同质化
 
+<!-- formula-chart:build-diversity -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="23,24">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/build-diversity.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-build-diversity" title="交互图表：Build可行性与分布熵；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-build-diversity"><span>公式图解</span>数量和分布是两项指标，熵需要指定对数底<a class="formula-chart__open" href="assets/formula-charts/chapter4/build-diversity.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 4.4.2 数值模拟验证
 
 Build验证流程：
@@ -522,6 +634,14 @@ Build验证流程：
 
 性能评分模型：
 $$\text{Build评分} = 0.4 \times \text{输出} + 0.3 \times \text{生存} + 0.2 \times \text{功能} + 0.1 \times \text{操作难度}^{-1}$$
+
+<!-- formula-chart:build-score -->
+<figure class="formula-chart" data-formulas="25">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter4/build-score.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-build-score" aria-label="打开大图：归一后的Build综合评分">
+    <img src="assets/formula-charts/chapter4/build-score.svg" alt="归一后的Build综合评分；各分项使用相同标度后才可加权比较" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-build-score"><span>公式图解</span>各分项使用相同标度后才可加权比较</figcaption>
+</figure>
 
 ### 4.4.3 Meta预防机制
 
@@ -614,6 +734,14 @@ $$\text{Build评分} = 0.4 \times \text{输出} + 0.3 \times \text{生存} + 0.2
 **数值保障**：
 $$\text{最弱Build DPS} \geq 0.6 \times \text{最强Build DPS}$$
 
+<!-- formula-chart:build-floor -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="26">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/build-floor.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-build-floor" title="交互图表：最弱Build的相对底线；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-build-floor"><span>公式图解</span>固定最强DPS为100，对照60%的底线<a class="formula-chart__open" href="assets/formula-charts/chapter4/build-floor.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 4.6.3 组合爆炸失控
 
 **问题表现**：
@@ -626,6 +754,14 @@ $$\text{总加成} = 1 + \sum(\text{加成}_i \times 0.9^i)$$
 
 2. 类型互斥：同类加成取最高值而非叠加
 3. 上限设计：暴击率≤75%、减伤≤80%
+
+<!-- formula-chart:stacking-diminishing-bonus -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="27">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter4/stacking-diminishing-bonus.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-stacking-diminishing-bonus" title="交互图表：递减叠加的下标与顺序；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-stacking-diminishing-bonus"><span>公式图解</span>同一组加成，不同下标或排序会改变总乘数<a class="formula-chart__open" href="assets/formula-charts/chapter4/stacking-diminishing-bonus.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ### 4.6.4 技能同质化
 

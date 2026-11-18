@@ -1,0 +1,26 @@
+{
+  "generated": [
+    "attack-speed-dps.svg",
+    "combo-damage.svg",
+    "combo-score.svg",
+    "cooldown-budget.svg",
+    "cooldown-reduction.svg",
+    "critical-expectation.svg",
+    "damage-models.svg",
+    "damage-randomness.svg",
+    "diminishing-returns.svg",
+    "energy-regeneration.svg",
+    "exercise-armor-curve.svg",
+    "frame-advantage.svg",
+    "growth-curves.svg",
+    "hit-evasion.svg",
+    "level-scaled-armor.svg",
+    "mana-regeneration.svg",
+    "negative-armor.svg",
+    "nonlinear-combat-power.svg",
+    "rage-generation.svg",
+    "rotation-and-stat-dps.svg",
+    "skill-scaling.svg",
+    "weighted-combat-power.svg"
+  ]
+}

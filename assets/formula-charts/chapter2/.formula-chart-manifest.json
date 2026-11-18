@@ -1,0 +1,31 @@
+{
+  "generated": [
+    "attribute-bonus-order.svg",
+    "attribute-growth.svg",
+    "breakthrough-attribute.svg",
+    "chapter-growth-map.svg",
+    "choice-rate-suppression.svg",
+    "combat-match-score.svg",
+    "enhancement-investment.svg",
+    "exercise-log-growth.svg",
+    "exercise-rebirth.svg",
+    "exercise-route-balance.svg",
+    "exercise-weighted-power.svg",
+    "experience-models.svg",
+    "genshin-investment.svg",
+    "growth-cliff.svg",
+    "inflation-control.svg",
+    "level-gap-control.svg",
+    "level-stat-squish.svg",
+    "material-demand.svg",
+    "milestone-growth.svg",
+    "mmo-growth.svg",
+    "piecewise-experience.svg",
+    "pokemon-stats.svg",
+    "power-compression.svg",
+    "rebirth-loop.svg",
+    "reward-cadence.svg",
+    "synergy-effect-power.svg",
+    "weighted-power.svg"
+  ]
+}

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="1,2,3,4" data-interactive-tooltips="true">
+  <title id="title">三种防御模型如何改变伤害</title>
+  <desc id="desc">攻击力固定为100时，减法、最低伤害保护和乘法防御模型的伤害曲线对比。参数：ATK=100，最低伤害=10；红实线、黄虚线、蓝点线分别对应公式2、3、4。。公式1·伤害总定义：D = f(ATK, DEF)，总定义：具体规则由下面三种模型决定；不单独画线；公式2·减法防御：D = ATK − DEF，红实线：防御每加 1，伤害减 1；公式3·最低伤害保护：D = max(ATK − DEF, 10)，黄虚线：伤害最低停在 10；公式4·乘法防御：D = ATK × 100 ÷ (100 + DEF)，蓝点线：防御越高，下降越慢。怎么看：先在横轴找到敌人的防御 DEF，再向上碰到一条线；线越高，这次受到的伤害越大。。关键点：DEF ≤ 90：公式2与3重合；DEF=100：公式4仍有50伤害；公式2 · 红实线 · 减法（负数是无效区）；公式3 · 黄虚线 · 最低10伤害；公式4 · 蓝点线 · 乘法。一句话结论：DEF ≤ 90 时红黄线重合；超过 90 后黄线停在 10，红线继续进入无效负值区，蓝线始终大于 0。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">三种防御模型如何改变伤害</text>
+  <rect x="714" y="28" width="204" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="816" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 1 · 2 · 3 · 4</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">ATK=100，最低伤害=10；红实线、黄虚线、蓝点线分别对应公式2、3、4。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="1" data-series="none">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="67" y="145" width="36" height="16" rx="8" fill="#EEF2F7"/>
+  <text x="85" y="156.5" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle">无曲线</text>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 1 · 伤害总定义 ：D = f(ATK, DEF)</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">总定义：具体规则由下面三种模型决定；不单独画线</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="2" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#F16B5B" stroke-width="3.5"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 2 · 减法防御 ：D = ATK − DEF</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：防御每加 1，伤害减 1</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="3" data-series="line">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="192" x2="102" y2="192" stroke="#E6A817" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 3 · 最低伤害保护 ：D = max(ATK − DEF, 10)</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">黄虚线：伤害最低停在 10</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="4" data-series="line">
+  <rect x="485" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="192" x2="529" y2="192" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="3 5"/>
+  <text x="537" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 4 · 乘法防御 ：D = ATK × 100 ÷ (100 + DEF)</text>
+  <text x="537" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝点线：防御越高，下降越慢</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-100</text>
+  <line x1="110" y1="430.762" x2="872" y2="430.762" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="434.762" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-50</text>
+  <line x1="110" y1="375.524" x2="872" y2="375.524" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="379.524" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="110" y1="320.286" x2="872" y2="320.286" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="324.286" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50</text>
+  <line x1="110" y1="265.048" x2="872" y2="265.048" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="269.048" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">100</text>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <line x1="300.5" y1="254" x2="300.5" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="300.5" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">50</text>
+  <line x1="491" y1="254" x2="491" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="491" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">100</text>
+  <line x1="681.5" y1="254" x2="681.5" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="681.5" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">150</text>
+  <line x1="872" y1="254" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
+  <text x="872" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">200</text>
+  <line x1="110" y1="486" x2="872" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
+  <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">敌人防御 DEF（点）</text>
+  <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">受到的伤害（点）</text>
+  <line x1="110" y1="375.524" x2="872" y2="375.524" stroke="#14213D" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <g data-role="line-series" data-series-name="公式2 · 减法">
+  <polyline points="110,265.048 119.525,267.81 129.05,270.571 138.575,273.333 148.1,276.095 157.625,278.857 167.15,281.619 176.675,284.381 186.2,287.143 195.725,289.905 205.25,292.667 214.775,295.429 224.3,298.19 233.825,300.952 243.35,303.714 252.875,306.476 262.4,309.238 271.925,312 281.45,314.762 290.975,317.524 300.5,320.286 310.025,323.048 319.55,325.81 329.075,328.571 338.6,331.333 348.125,334.095 357.65,336.857 367.175,339.619 376.7,342.381 386.225,345.143 395.75,347.905 405.275,350.667 414.8,353.429 424.325,356.19 433.85,358.952 443.375,361.714 452.9,364.476 462.425,367.238 471.95,370 481.475,372.762 491,375.524 500.525,378.286 510.05,381.048 519.575,383.81 529.1,386.571 538.625,389.333 548.15,392.095 557.675,394.857 567.2,397.619 576.725,400.381 586.25,403.143 595.775,405.905 605.3,408.667 614.825,411.429 624.35,414.19 633.875,416.952 643.4,419.714 652.925,422.476 662.45,425.238 671.975,428 681.5,430.762 691.025,433.524 700.55,436.286 710.075,439.048 719.6,441.81 729.125,444.571 738.65,447.333 748.175,450.095 757.7,452.857 767.225,455.619 776.75,458.381 786.275,461.143 795.8,463.905 805.325,466.667 814.85,469.429 824.375,472.19 833.9,474.952 843.425,477.714 852.95,480.476 862.475,483.238 872,486" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式3 · 最低伤害">
+  <polyline points="110,265.048 119.525,267.81 129.05,270.571 138.575,273.333 148.1,276.095 157.625,278.857 167.15,281.619 176.675,284.381 186.2,287.143 195.725,289.905 205.25,292.667 214.775,295.429 224.3,298.19 233.825,300.952 243.35,303.714 252.875,306.476 262.4,309.238 271.925,312 281.45,314.762 290.975,317.524 300.5,320.286 310.025,323.048 319.55,325.81 329.075,328.571 338.6,331.333 348.125,334.095 357.65,336.857 367.175,339.619 376.7,342.381 386.225,345.143 395.75,347.905 405.275,350.667 414.8,353.429 424.325,356.19 433.85,358.952 443.375,361.714 452.9,364.476 462.425,364.476 471.95,364.476 481.475,364.476 491,364.476 500.525,364.476 510.05,364.476 519.575,364.476 529.1,364.476 538.625,364.476 548.15,364.476 557.675,364.476 567.2,364.476 576.725,364.476 586.25,364.476 595.775,364.476 605.3,364.476 614.825,364.476 624.35,364.476 633.875,364.476 643.4,364.476 652.925,364.476 662.45,364.476 671.975,364.476 681.5,364.476 691.025,364.476 700.55,364.476 710.075,364.476 719.6,364.476 729.125,364.476 738.65,364.476 748.175,364.476 757.7,364.476 767.225,364.476 776.75,364.476 786.275,364.476 795.8,364.476 805.325,364.476 814.85,364.476 824.375,364.476 833.9,364.476 843.425,364.476 852.95,364.476 862.475,364.476 872,364.476" fill="none" stroke="#E6A817" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <g data-role="line-series" data-series-name="公式4 · 乘法">
+  <polyline points="110,265.048 119.525,267.742 129.05,270.308 138.575,272.755 148.1,275.091 157.625,277.323 167.15,279.458 176.675,281.502 186.2,283.46 195.725,285.339 205.25,287.143 214.775,288.876 224.3,290.542 233.825,292.146 243.35,293.69 252.875,295.177 262.4,296.612 271.925,297.997 281.45,299.333 290.975,300.625 300.5,301.873 310.025,303.08 319.55,304.249 329.075,305.38 338.6,306.476 348.125,307.538 357.65,308.569 367.175,309.568 376.7,310.538 386.225,311.48 395.75,312.395 405.275,313.284 414.8,314.148 424.325,314.989 433.85,315.807 443.375,316.603 452.9,317.378 462.425,318.134 471.95,318.869 481.475,319.586 491,320.286 500.525,320.968 510.05,321.633 519.575,322.282 529.1,322.916 538.625,323.535 548.15,324.14 557.675,324.73 567.2,325.307 576.725,325.872 586.25,326.423 595.775,326.963 605.3,327.491 614.825,328.007 624.35,328.513 633.875,329.008 643.4,329.492 652.925,329.967 662.45,330.431 671.975,330.887 681.5,331.333 691.025,331.771 700.55,332.2 710.075,332.62 719.6,333.033 729.125,333.438 738.65,333.835 748.175,334.224 757.7,334.607 767.225,334.982 776.75,335.351 786.275,335.713 795.8,336.068 805.325,336.417 814.85,336.76 824.375,337.097 833.9,337.429 843.425,337.754 852.95,338.074 862.475,338.389 872,338.698" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="DEF ≤ 90：公式2与3重合">
+  <circle cx="281.45" cy="314.762" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="281.45" cy="314.762" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="281.45" cy="314.762" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="291.45" y="284.762" width="214" height="30" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="301.45" y="304.762" font-size="12" font-weight="700" fill="#795100" text-anchor="start">DEF ≤ 90：公式2与3重合</text>
+  </g>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="DEF=100：公式4仍有50伤害">
+  <circle cx="491" cy="320.286" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="491" cy="320.286" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="491" cy="320.286" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="501" y="290.286" width="226" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="511" y="310.286" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">DEF=100：公式4仍有50伤害</text>
+  </g>
+  </g>
+  <g data-role="direct-series-label" data-formula-number="2">
+  <g data-role="annotation-trigger" data-annotation-index="2" tabindex="0" role="button" aria-label="公式2 · 红实线 · 减法（负数是无效区）">
+  <circle cx="681.5" cy="430.762" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="681.5" cy="430.762" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="681.5" cy="430.762" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="423.5" y="401.762" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="433.5" y="421.762" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">公式2 · 红实线 · 减法（负数是无</text>
+  <text x="433.5" y="437.762" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">效区）</text>
+  </g>
+  </g>
+  </g>
+  <g data-role="direct-series-label" data-formula-number="3">
+  <g data-role="annotation-trigger" data-annotation-index="3" tabindex="0" role="button" aria-label="公式3 · 黄虚线 · 最低10伤害">
+  <circle cx="681.5" cy="364.476" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="681.5" cy="364.476" r="10" fill="none" stroke="#E6A817" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="681.5" cy="364.476" r="4.5" fill="#FFFFFF" stroke="#E6A817" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="691.5" y="335.476" width="238" height="30" rx="8" fill="#FFFFFF" stroke="#E6A817"/>
+  <text x="701.5" y="355.476" font-size="12" font-weight="700" fill="#795100" text-anchor="start">公式3 · 黄虚线 · 最低10伤害</text>
+  </g>
+  </g>
+  </g>
+  <g data-role="direct-series-label" data-formula-number="4">
+  <g data-role="annotation-trigger" data-annotation-index="4" tabindex="0" role="button" aria-label="公式4 · 蓝点线 · 乘法">
+  <circle cx="681.5" cy="331.333" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="681.5" cy="331.333" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="681.5" cy="331.333" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="691.5" y="302.333" width="190" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="701.5" y="322.333" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">公式4 · 蓝点线 · 乘法</text>
+  </g>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先在横轴找到敌人的防御 DEF，再向上碰到一条线；线越高，这次受到的伤害越大。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">DEF ≤ 90 时红黄线重合；超过 90 后黄线停在 10，红线继续进入无效负值区，蓝线始终大于 0。</text>
+  </g>
+</svg>

@@ -245,6 +245,14 @@ $$P_{rare} = P_{base} \times (1 + k \times rare_{level})$$
 <p><strong>指数增长模型：</strong>
 $$P_{rare} = P_{base} \times \alpha^{rare_{level}}$$
 其中 $\alpha$ 是增长因子（通常为1.3-1.5）。指数模型会让高稀有度装备显著强于低稀有度，但需要注意平衡性。</p>
+<!-- formula-chart:rarity-growth -->
+<figure class="formula-chart" data-formulas="1,2">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/rarity-growth.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rarity-growth" aria-label="打开大图：稀有度：固定加一点，还是每档乘一次">
+    <img src="assets/formula-charts/chapter3/rarity-growth.svg" alt="线性与指数稀有度成长曲线对比" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-rarity-growth"><span>公式图解</span>Pbase=1%，k=0.5，alpha=1.6；示例只比较成长形状，不代表掉落概率建议。</figcaption>
+</figure>
+
 <h3 id="322">3.2.2 属性池与权重分配</h3>
 <p>装备属性通常分为主属性和副属性。主属性较少但数值较高，副属性种类繁多但数值较低。</p>
 <div class="codehilite"><pre><span></span><code>属性池示例：
@@ -267,10 +275,26 @@ $$P_{rare} = P_{base} \times \alpha^{rare_{level}}$$
 $$Value = V_{min} + (V_{max} - V_{min}) \times roll$$
 其中 $roll$ 可以是均匀分布 $U(0,1)$ 或其他分布。为了避免极端情况，常用截断正态分布：
 $$roll = \max(0, \min(1, \frac{N(\mu, \sigma) - (-3\sigma)}{6\sigma}))$$</p>
+<!-- formula-chart:roll-mapping -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="3,4">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/roll-mapping.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-roll-mapping" title="交互图表：一个roll怎样变成词条数值；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-roll-mapping"><span>公式图解</span>数值区间取20–80；正态示例mu=1、sigma=0.2，用来暴露原式遗漏mu平移。<a class="formula-chart__open" href="assets/formula-charts/chapter3/roll-mapping.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <h3 id="324">3.2.4 装备评分算法</h3>
 <p>装备评分是帮助玩家快速判断装备价值的重要工具：
 $$Score = \sum_{i} W_i \times \frac{V_i}{V_{i,max}} \times 100$$
 其中 $W_i$ 是属性权重，$V_i$ 是实际属性值，$V_{i,max}$ 是该属性理论最大值。</p>
+<!-- formula-chart:equipment-score -->
+<figure class="formula-chart" data-formulas="5">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/equipment-score.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-equipment-score" aria-label="打开大图：装备评分先归一，再看每项贡献">
+    <img src="assets/formula-charts/chapter3/equipment-score.svg" alt="三项属性归一并加权后的装备评分贡献" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-equipment-score"><span>公式图解</span>示例权重0.5、0.3、0.2，总和为1；实际值分别达到上限的80%、60%、90%。</figcaption>
+</figure>
+
 <p>权重设计需要考虑：</p>
 <ul>
 <li>不同职业对属性的需求差异</li>
@@ -313,10 +337,26 @@ $$Score = \sum_{i} W_i \times \frac{V_i}{V_{i,max}} \times 100$$
 <p><strong>品质系数生成：</strong>
 $$Q = \max(0.5, \min(1.5, \mu + \sigma \times Z))$$
 其中Z是标准正态分布随机数，μ=1.0，σ=0.15。这确保品质系数在[0.5, 1.5]之间，大部分集中在1.0附近。</p>
+<!-- formula-chart:quality-clamp -->
+<figure class="formula-chart" data-formulas="6">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/quality-clamp.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-quality-clamp" aria-label="打开大图：正态品质被钳在0.5到1.5之间">
+    <img src="assets/formula-charts/chapter3/quality-clamp.svg" alt="正态品质变量经过上下限钳制后的映射" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-quality-clamp"><span>公式图解</span>mu=1、sigma=0.25；横轴Z从−3到3，纵轴是最终品质Q。</figcaption>
+</figure>
+
 <p><strong>多属性生成的相关性：</strong>
 使用多元正态分布可以创建属性间的相关性：
 $$\begin{pmatrix} ATK \\ DEF \end{pmatrix} \sim N\left(\begin{pmatrix} \mu_{ATK} \\ \mu_{DEF} \end{pmatrix}, \begin{pmatrix} \sigma_{ATK}^2 &amp; \rho\sigma_{ATK}\sigma_{DEF} \\ \rho\sigma_{ATK}\sigma_{DEF} &amp; \sigma_{DEF}^2 \end{pmatrix}\right)$$
 其中ρ是相关系数，负值表示攻防互斥，正值表示同时增强。</p>
+<!-- formula-chart:attribute-correlation -->
+<figure class="formula-chart" data-formulas="7">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/attribute-correlation.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-attribute-correlation" aria-label="打开大图：rho决定攻击和防御是同涨还是互补">
+    <img src="assets/formula-charts/chapter3/attribute-correlation.svg" alt="负相关、无相关和正相关的攻击防御关系示意" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-attribute-correlation"><span>公式图解</span>三块面板只改变rho；中心与波动保持一致，线表示条件均值方向。</figcaption>
+</figure>
+
 <h3 id="333">3.3.3 权重池机制详解</h3>
 <p>权重池是控制稀有属性出现概率的重要工具：</p>
 <p><strong>基础权重池算法：</strong></p>
@@ -348,6 +388,14 @@ $$P_n = P_0 + n \times C$$
 其中C是递增常数，当成功后重置为P₀。期望概率E[P]的C值计算：
 $$C \approx \frac{E[P]^2}{1 + E[P]}$$
 <strong>种子控制的应用：</strong></p>
+<!-- formula-chart:prd-probability -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="8,9">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/prd-probability.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-prd-probability" title="交互图表：PRD把连续未中变成逐次加码；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-prd-probability"><span>公式图解</span>P0=5%，目标E[P]=5%，由公式9得到C约0.238个百分点；同时显示原式超过100%的区间。<a class="formula-chart__open" href="assets/formula-charts/chapter3/prd-probability.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ol>
 <li><strong>可重现性</strong>：使用固定种子生成的装备属性相同，便于调试</li>
 <li><strong>防作弊</strong>：服务器端使用种子生成，客户端无法篡改</li>
@@ -372,6 +420,14 @@ $$P(n) = \begin{cases}
 \max(10\%, 34\% - 3\% \times (n-15)), &amp; n &gt; 15
 \end{cases}$$
 分段模型的优势在于可以精确控制每个阶段的体验：</p>
+<!-- formula-chart:enhancement-curves -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="10,11,12">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/enhancement-curves.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-enhancement-curves" title="交互图表：三种强化曲线：重点看+12到+13；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-enhancement-curves"><span>公式图解</span>线性P0=100%、k=5%；指数Pmin=10%、lambda=0.18；分段严格按正文原式。<a class="formula-chart__open" href="assets/formula-charts/chapter3/enhancement-curves.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ul>
 <li><strong>新手友好期（+1到+3）</strong>：100%成功率，让玩家熟悉系统</li>
 <li><strong>风险递增期（+4到+7）</strong>：开始出现失败可能，培养风险意识</li>
@@ -379,6 +435,14 @@ $$P(n) = \begin{cases}
 <li><strong>高端追求期（+13到+15）</strong>：给核心玩家的挑战</li>
 <li><strong>极限突破期（+16以上）</strong>：顶级玩家的炫耀资本</li>
 </ul>
+<!-- formula-simulator:curve-tuning-lab -->
+<figure class="curve-tuning-lab" data-mode="enhancement">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/shared/curve-tuning-lab.html#enhancement" title="交互模拟：强化与保底参数调优实验室" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>交互实验</span>拖动衰减、概率下限、软保底与硬保底，实时查看期望、分位数和成本。<a href="assets/formula-charts/shared/curve-tuning-lab.html#enhancement" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+
 <h3 id="342">3.4.2 保底机制的数学模型</h3>
 <p>保底机制是缓解玩家挫败感的重要设计，它在维持随机性的同时提供了可预期的上限：</p>
 <p><strong>垫子系统（失败累积）：</strong>
@@ -393,6 +457,14 @@ $$E = \sum_{k=1}^{n} k \times p \times (1-p)^{k-1} + n \times (1-p)^n$$
 简化后：
 $$E \approx \frac{1}{p} - \frac{\delta}{2p^2}$$
 <strong>材料保护机制：</strong></p>
+<!-- formula-chart:pity-expectation -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="13,14,15,16">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/pity-expectation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-pity-expectation" title="交互图表：保底要同时看概率、分布和期望；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-pity-expectation"><span>公式图解</span>基础成功率10%，每败+3个百分点，最多20次；精确结果由逐次首次成功分布计算。<a class="formula-chart__open" href="assets/formula-charts/chapter3/pity-expectation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ul>
 <li><strong>保护符系统</strong>：失败时装备不降级，消耗保护符</li>
 <li>获取难度与强化等级匹配</li>
@@ -426,6 +498,15 @@ $$Protect(n) = \begin{cases}
 <p>稀有材料，主要通过充值或活动获取</p>
 </li>
 </ul>
+<!-- formula-chart:upgrade-cost -->
+<figure class="formula-chart" data-formulas="17,18">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/upgrade-cost.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-upgrade-cost" aria-label="打开大图：单次成本上升，保护符还会跳档">
+    <img src="assets/formula-charts/chapter3/upgrade-cost.svg" alt="强化等级的指数成本与保护符阶梯" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-upgrade-cost"><span>公式图解</span>Cbase=100、alpha=30%；保护符严格按正文0/1/2张规则。</figcaption>
+</figure>
+
+
 <p><strong>经济循环考虑：</strong></p>
 <ol>
 <li>
@@ -449,6 +530,15 @@ $$T = \frac{E[TotalCost]}{DailyIncome} \times (1 + \text{失败重试系数})$$
 <li>+12需要20-30天</li>
 <li>+15需要60-90天</li>
 </ul>
+
+
+<!-- formula-chart:total-cost-time -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="19,20">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/total-cost-time.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-total-cost-time" title="交互图表：从逐级尝试次数算到养成天数；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-total-cost-time"><span>公式图解</span>教学示例把所有资源先折成同一价值单位；日产出=1000价值点，不再额外乘失败重试。<a class="formula-chart__open" href="assets/formula-charts/chapter3/total-cost-time.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 <h3 id="344">3.4.4 失败惩罚机制</h3>
 <p>失败惩罚增加了强化的风险和策略性，让高强化成为真正的成就：</p>
 <p><strong>降级机制：</strong>
@@ -458,6 +548,14 @@ Level_{old} - 1, &amp; \text{if } P_{downgrade} \text{ triggered} \\
 Level_{old}, &amp; \text{otherwise}
 \end{cases}$$
 降级概率设计：</p>
+<!-- formula-chart:failure-penalty -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="21">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/failure-penalty.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-failure-penalty" title="交互图表：失败后去哪：安全、不变或降一级；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-failure-penalty"><span>公式图解</span>SafeLevel=10；11级以上按正文30%/40%/50%降级示例展示期望新等级。<a class="formula-chart__open" href="assets/formula-charts/chapter3/failure-penalty.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ul>
 <li>11-12级：30%降级概率</li>
 <li>13-14级：40%降级概率</li>
@@ -510,6 +608,14 @@ B_1 + B_2, &amp; n = 4 \\
 B_1 + B_2 + B_3, &amp; n = 6
 \end{cases}$$
 其中 $n$ 是装备件数，$B_i$ 是各阶段加成。</p>
+<!-- formula-chart:set-activation -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="22">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/set-activation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-set-activation" title="交互图表：套装公式只写了2、4、6件，其他件数没有答案；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-set-activation"><span>公式图解</span>示例B1=15、B2=20、B3=30；3件、5件和6件以上按原式标为未定义。<a class="formula-chart__open" href="assets/formula-charts/chapter3/set-activation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <p><strong>灵活激活机制：</strong></p>
 <ul>
 <li><strong>任意组合</strong>：8件套装中任意4件激活效果</li>
@@ -535,6 +641,14 @@ B_1 + B_2 + B_3, &amp; n = 6
 <p><strong>套装收益率计算：</strong>
 $$R_{set} = \frac{P_{set} - P_{individual}}{P_{individual}} \times 100\%$$
 其中 $P_{set}$ 是套装总属性，$P_{individual}$ 是散件最优组合属性。</p>
+<!-- formula-chart:set-roi -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="23">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/set-roi.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-set-roi" title="交互图表：套装收益率把两套Build放到同一把尺子；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-set-roi"><span>公式图解</span>散件强度固定100；套装强度80–170。正文随后给出的品质判定在1.20–1.25倍区间会重叠。<a class="formula-chart__open" href="assets/formula-charts/chapter3/set-roi.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <p><strong>建议收益率：</strong></p>
 <ul>
 <li>2件套：10%-15%额外收益</li>
@@ -546,6 +660,14 @@ $$Power_{total} = \sum_{i} P_{base,i} + \sum_{j} Bonus_j \times f(synergy)$$
 其中 $f(synergy)$ 是协同系数，考虑套装内部属性的协同效应：
 $$f(synergy) = 1 + 0.1 \times \text{匹配属性数}$$
 <strong>平衡性控制原则：</strong></p>
+<!-- formula-chart:set-power-synergy -->
+<figure class="formula-chart" data-formulas="24,25">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/set-power-synergy.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-set-power-synergy" aria-label="打开大图：匹配属性越多，同一套装奖励越值钱">
+    <img src="assets/formula-charts/chapter3/set-power-synergy.svg" alt="套装总强度和协同系数的共同作用" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-set-power-synergy"><span>公式图解</span>基础属性总和=100，套装奖励=40；匹配属性数0–5。</figcaption>
+</figure>
+
 <ol>
 <li><strong>机会成本考虑</strong>：套装收益要超过放弃散件的损失</li>
 <li><strong>获取难度匹配</strong>：越难获取的套装，收益应该越高</li>
@@ -580,6 +702,14 @@ $$C_{total} = \sum_{i_1+i_2+...+i_m \leq k} \prod_{j=1}^{m} C(n_j, i_j)$$
 </ol>
 <p>效果计算：
 $$Effect_{total} = Effect_{main} + \sum Effect_{sub_i} \times 0.5$$</p>
+<!-- formula-chart:combination-explosion -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="26,27">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/combination-explosion.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-combination-explosion" title="交互图表：组合数会爆炸，副套装效果却只算一半；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-combination-explosion"><span>公式图解</span>每套4件、6个栏位；对比2–5套。组合式的&lt;=6包含未装满栏位的情况。<a class="formula-chart__open" href="assets/formula-charts/chapter3/combination-explosion.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <h3 id="354">3.5.4 套装与散件的权衡</h3>
 <p>创造有意义的选择是游戏设计的核心，套装vs散件就是典型案例：</p>
 <p><strong>散件优势设计：</strong></p>
@@ -608,6 +738,14 @@ $$Effect_{total} = Effect_{main} + \sum Effect_{sub_i} \times 0.5$$</p>
 <p>平衡公式：
 $$Score_{mixed} = \alpha \times Score_{set} + (1-\alpha) \times Score_{individual}$$
 其中 $\alpha$ 是套装权重（通常0.6-0.7）。</p>
+<!-- formula-chart:mixed-build -->
+<figure class="formula-chart" data-formulas="28">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/mixed-build.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-mixed-build" aria-label="打开大图：alpha是一只从散件滑向套装的旋钮">
+    <img src="assets/formula-charts/chapter3/mixed-build.svg" alt="套装权重变化时混搭评分的线性变化" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-mixed-build"><span>公式图解</span>套装分120、散件分100；alpha从0到1。</figcaption>
+</figure>
+
 <h2 id="36_1">3.6 案例分析</h2>
 <h3 id="361">3.6.1 暗黑破坏神的词缀系统</h3>
 <p>暗黑破坏神系列的词缀系统是ARPG装备设计的教科书级范例。从D2的符文之语到D3的传奇特效，再到D4的词缀强度系统，每一代都在装备深度上进行创新。</p>
@@ -648,6 +786,14 @@ if (玩家职业 == &quot;野蛮人&quot;) {
 <p>实际权重计算：
 $$W_{actual} = W_{base} \times f_{class} \times f_{smart} \times f_{difficulty}$$
 其中：</p>
+<!-- formula-chart:affix-level-weight -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="29,30">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/affix-level-weight.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-affix-level-weight" title="交互图表：先决定能进池，再决定抽中权重；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-affix-level-weight"><span>公式图解</span>左图固定ItemLevel=60；右图Wbase=10，分别展示职业乘区0.1、1、10。<a class="formula-chart__open" href="assets/formula-charts/chapter3/affix-level-weight.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ul>
 <li>$f_{class}$：职业相关性系数（0.1-10）</li>
 <li>$f_{smart}$：智能掉落系数（根据玩家当前装备调整）</li>
@@ -682,6 +828,14 @@ $$W_{actual} = W_{base} \times f_{class} \times f_{smart} \times f_{difficulty}$
 <p>协同系数计算：
 $$Synergy = 1 + \sum_{i,j} S_{ij} \times \min(1, \frac{V_i}{V_{i,ref}} \times \frac{V_j}{V_{j,ref}})$$
 其中 $S_{ij}$ 是词缀i和j的协同系数矩阵。</p>
+<!-- formula-chart:affix-synergy -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="31">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/affix-synergy.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-affix-synergy" title="交互图表：协同矩阵要避免把同一对算两遍；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-affix-synergy"><span>公式图解</span>矩阵按对称值展示；实际求和应只取i&lt;j或将非对角项除以2。<a class="formula-chart__open" href="assets/formula-charts/chapter3/affix-synergy.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <h3 id="362-dnf">3.6.2 DNF的强化与增幅系统</h3>
 <p>DNF（地下城与勇士）的强化系统是韩式网游的典型代表，其特点是高风险高收益，充满赌博性但又有各种保护机制。</p>
 <p><strong>基础强化系统：</strong></p>
@@ -739,6 +893,14 @@ $$Bonus(n) = \begin{cases}
 <p>总期望成本：
 $$Cost_{expected} = 12.5 \times (100万金币 + 100结晶) + 保护券成本$$
 实际价值转换（以2024年国服物价）：</p>
+<!-- formula-chart:dnf-enhancement -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="32,33,34,35">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/dnf-enhancement.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-dnf-enhancement" title="交互图表：DNF示例同时混合概率、属性和多种成本；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-dnf-enhancement"><span>公式图解</span>严格按正文教学式；成本保留金币、结晶、保护券三种单位，不强行相加。<a class="formula-chart__open" href="assets/formula-charts/chapter3/dnf-enhancement.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <ul>
 <li>100万金币 ≈ ￥1</li>
 <li>100结晶 ≈ ￥2</li>
@@ -782,6 +944,14 @@ $$Cost_{expected} = 12.5 \times (100万金币 + 100结晶) + 保护券成本$$
 <p>玩家社区发展出"有效词条"概念来评价圣遗物：
 $$Score = \sum_{i} \frac{V_i}{V_{max,i}} \times W_i \times 100$$
 <strong>期望值计算：</strong></p>
+<!-- formula-chart:artifact-score -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="36">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/artifact-score.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-artifact-score" title="交互图表：圣遗物评分和毕业概率是两条不同的链；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-artifact-score"><span>公式图解</span>示例四项权重和为1；毕业漏斗按10%×2%×30%=0.06%，约1667次。<a class="formula-chart__open" href="assets/formula-charts/chapter3/artifact-score.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 <p>获得一个"毕业"圣遗物（30+词条分）的概率极低：</p>
 <ul>
 <li>正确主属性：约10%（暴击头）</li>
@@ -828,6 +998,14 @@ $$P_n = P_0 + n \times C, \quad C \approx \frac{E[P]^2}{1 + E[P]}$$
 $$E[Cost] = \sum_{i=1}^{target} E[Attempts_i] \times Cost(i)$$
 <strong>套装收益率：</strong>
 $$R_{set} = \frac{P_{set} - P_{individual}}{P_{individual}} \times 100\%$$</p>
+<!-- formula-chart:chapter-summary -->
+<figure class="formula-chart" data-formulas="37,38,39,40">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter3/chapter-summary.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-chapter-summary" aria-label="打开大图：四条总公式是一张装备系统地图">
+    <img src="assets/formula-charts/chapter3/chapter-summary.svg" alt="评分、随机、成本和套装收益四个环节的关系图" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-chapter-summary"><span>公式图解</span>四条公式重复本章核心框架，不重复虚构新参数曲线。</figcaption>
+</figure>
+
 <h3 id="_4">设计原则总结</h3>
 <ol>
 <li><strong>层次性</strong>：通过稀有度、强化等级、套装效果创造多层次追求</li>
@@ -1057,6 +1235,15 @@ $$P(n) = \begin{cases}
 <li>期望值适中，大部分玩家40-60次获得</li>
 </ol>
 </details>
+<!-- formula-chart:exercise-ssr-pity -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="41">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter3/exercise-ssr-pity.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-ssr-pity" title="交互图表：这条SSR曲线的期望是23.05次，不是48次；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-ssr-pity"><span>公式图解</span>前20次2%，21–100次每次增加1.225个百分点；使用精确首次成功分布。<a class="formula-chart__open" href="assets/formula-charts/chapter3/exercise-ssr-pity.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
+
 <p><strong>练习3.6：装备系统经济平衡</strong>
 某游戏玩家每日可获得1000金币和10个强化石。装备强化消耗：+1到+5每级100金币+1强化石；+6到+10每级500金币+3强化石。设计一个合理的强化成功率，使得玩家平均需要30天将一件装备强化到+10。</p>
 <details>

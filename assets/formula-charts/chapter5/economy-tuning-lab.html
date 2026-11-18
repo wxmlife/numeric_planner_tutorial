@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第五章 · 经济调控双视角实验室</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #14213d; --muted: #5c6b84; --blue: #2f7df4; --blue-dark: #145cb8;
+    --teal: #008d89; --gold: #d98d00; --coral: #e65c4f; --line: #d6e0ec;
+    --panel: #fff; --wash: #f4f7fb; --soft-blue: #eaf3ff; --soft-teal: #e5f7f5;
+    --soft-gold: #fff5dc; --soft-coral: #fff0ed; --focus: #7247d7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-width: 0; overflow-x: hidden; background: var(--wash); color: var(--ink); font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+  body { padding: 16px; }
+  button, input { font: inherit; }
+  button, input { min-height: 44px; }
+  button:focus-visible, input:focus-visible { outline: 3px solid color-mix(in srgb, var(--focus) 65%, transparent); outline-offset: 2px; }
+  .lab { max-width: 1120px; margin: 0 auto; }
+  .header { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; margin-bottom: 12px; }
+  .eyebrow { margin: 0 0 4px; color: var(--blue-dark); font-size: 12px; font-weight: 800; letter-spacing: .11em; }
+  h1 { margin: 0; font-size: clamp(22px, 4vw, 31px); line-height: 1.16; }
+  .lead { margin: 6px 0 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+  .header-note { flex: 0 0 auto; margin: 0; padding: 7px 11px; border-radius: 999px; background: var(--soft-blue); color: var(--blue-dark); font-size: 12px; font-weight: 750; }
+  .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 12px; }
+  .tabs button { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-weight: 750; cursor: pointer; }
+  .tabs button[aria-selected="true"] { border-color: var(--blue); background: var(--soft-blue); color: var(--blue-dark); box-shadow: inset 0 -3px 0 var(--blue); }
+  [role="tabpanel"][hidden] { display: none; }
+  html:not(.js) #value:target[hidden], html:not(.js) #balance:target[hidden], html:not(.js) #tax:target[hidden], html:not(.js) #season:target[hidden], html:not(.js) #token:target[hidden] { display: block !important; }
+  html:not(.js) .lab:has([role="tabpanel"]:target) [role="tabpanel"]:not(:target) { display: none !important; }
+  .mode-head { margin-bottom: 10px; }
+  .mode-head h2 { margin: 0 0 4px; font-size: 19px; }
+  .mode-head p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+  .constraint { color: var(--blue-dark); font-weight: 800; }
+  .workspace { display: grid; grid-template-columns: minmax(245px, 305px) minmax(0, 1fr); gap: 12px; align-items: start; }
+  .controls, .view { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 8px 24px rgba(20, 33, 61, .06); }
+  .controls { padding: 14px; }
+  .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+  .view { padding: 14px; }
+  .designer-view { border-top: 4px solid var(--blue); }
+  .player-view { border-top: 4px solid var(--teal); }
+  h3 { margin: 0 0 5px; font-size: 16px; }
+  .formula { margin: 0 0 10px; padding: 8px 10px; border-radius: 9px; background: #eff4fa; color: #243956; font-size: 12px; font-weight: 700; line-height: 1.5; }
+  .control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 9px; margin: 10px 0; }
+  .control label { font-size: 12px; font-weight: 750; }
+  .control output { min-width: 64px; text-align: right; color: var(--blue-dark); font-size: 12px; font-variant-numeric: tabular-nums; font-weight: 800; }
+  .control input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--blue); cursor: pointer; }
+  .control small { grid-column: 1 / -1; color: var(--muted); font-size: 11px; line-height: 1.4; }
+  .check-row { display: flex; gap: 9px; align-items: center; margin: 10px 0; color: var(--ink); font-size: 12px; font-weight: 750; }
+  .check-row input { flex: 0 0 44px; width: 44px; accent-color: var(--blue); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px; }
+  .actions button { border: 1px solid #c6d5e7; border-radius: 9px; background: #f8fbff; color: #27496d; font-size: 11px; font-weight: 750; cursor: pointer; }
+  .actions button:first-child { border-color: var(--blue); background: var(--soft-blue); color: var(--blue-dark); }
+  .guard { display: flex; align-items: flex-start; gap: 7px; margin: 8px 0; padding: 8px 9px; border-radius: 9px; background: #f2f5f9; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .guard::before { content: "○"; flex: 0 0 auto; font-weight: 900; }
+  .guard.pass { background: var(--soft-teal); color: #086865; }
+  .guard.pass::before { content: "✓"; }
+  .guard.fail { background: var(--soft-coral); color: #a63c31; }
+  .guard.fail::before { content: "×"; }
+  .status { margin: 10px 0 0; padding: 9px 10px; border-radius: 9px; background: var(--soft-gold); color: #785000; font-size: 12px; font-weight: 780; line-height: 1.45; }
+  .status.pass { background: var(--soft-teal); color: #086865; }
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin: 9px 0; }
+  .stat { min-width: 0; padding: 8px; border-radius: 9px; background: #f6f8fb; }
+  .stat span { display: block; color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .stat strong { display: block; margin-top: 2px; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .note { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+  .warning { margin: 8px 0 0; color: #9a4c00; font-size: 11px; line-height: 1.5; }
+  .journey { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin: 9px 0; }
+  .journey div { position: relative; padding: 8px 5px; border-radius: 8px; background: #f1f6fb; text-align: center; font-size: 11px; line-height: 1.4; }
+  .journey strong { display: block; color: var(--blue-dark); font-size: 13px; }
+  .meter { height: 12px; overflow: hidden; border-radius: 999px; background: #e5ebf2; }
+  .meter > span { display: block; height: 100%; width: 0; background: var(--teal); transition: width .18s ease; }
+  .chart { width: 100%; height: auto; min-height: 150px; border: 1px solid #e0e8f1; border-radius: 10px; background: #fbfdff; }
+  .chart .grid { stroke: #dfe7f0; stroke-width: 1; }
+  .chart .axis { stroke: #31445f; stroke-width: 1.2; }
+  .chart .series { fill: none; stroke: var(--blue); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+  .chart .end-leader { fill: none; stroke: #8290a5; stroke-width: 1.2; stroke-dasharray: 4 4; }
+  .chart .target { fill: #dff3ef; opacity: .8; }
+  .chart text { fill: #5c6b84; font-size: 11px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 11px; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid #e2e8f0; text-align: right; font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; }
+  .table-pass { color: #08746f; font-weight: 800; }
+  .table-fail { color: #b2473d; font-weight: 800; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 900px) { .views { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) {
+    body { padding: 10px; }
+    .header { display: block; }
+    .header-note { display: inline-block; margin-top: 8px; }
+    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .workspace { grid-template-columns: 1fr; }
+    .views { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 350px) {
+    body { padding: 8px; }
+    .tabs { gap: 5px; }
+    .tabs button { font-size: 12px; }
+    .controls, .view { padding: 11px; border-radius: 11px; }
+    .journey { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="lab">
+  <header class="header">
+    <div>
+      <p class="eyebrow">ECONOMY LAB · CHAPTER 05</p>
+      <h1>经济调控双视角实验室</h1>
+      <p class="lead">先像数值策划调参数，再立刻变成一名玩家，看看同一参数会怎样改变钱包、目标时间与交易感受。</p>
+    </div>
+    <p class="header-note">公式正确 ≠ 体验一定合理</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="选择经济练习">
+    <button id="tab-value" type="button" role="tab" data-mode="value" aria-controls="value" aria-selected="true" tabindex="0">5.1 价值锚</button>
+    <button id="tab-balance" type="button" role="tab" data-mode="balance" aria-controls="balance" aria-selected="false" tabindex="-1">产消平衡</button>
+    <button id="tab-tax" type="button" role="tab" data-mode="tax" aria-controls="tax" aria-selected="false" tabindex="-1">5.4 税率</button>
+    <button id="tab-season" type="button" role="tab" data-mode="season" aria-controls="season" aria-selected="false" tabindex="-1">5.7 赛季</button>
+    <button id="tab-token" type="button" role="tab" data-mode="token" aria-controls="token" aria-selected="false" tabindex="-1">5.8 代币</button>
+  </nav>
+
+  <section id="value" role="tabpanel" data-mode="value" aria-labelledby="tab-value">
+    <div class="mode-head"><h2>题5.1 · 让免费产出既不过量，也不让目标遥不可及</h2><p><span class="constraint">本练习验收约束：</span>每日购买替代成本0.10–0.20元；玩家攒到1万金币目标需25–45分钟。区间仅用于本题，非普遍规律。</p></div>
+    <div class="workspace">
+      <aside class="controls">
+        <h3>调控台</h3><p class="formula">购买替代成本 = 日产金币 ÷（金币/钻石）÷（钻石/元）</p>
+        <div class="control"><label for="value-daily-coins">每日金币产出</label><output id="value-daily-coins-value" for="value-daily-coins">10000</output><input id="value-daily-coins" type="range" min="1000" max="20000" step="500" value="10000"><small>玩家完成每日内容后得到的金币</small></div>
+        <div class="control"><label for="value-coins-per-diamond">每钻石可兑换金币</label><output id="value-coins-per-diamond-value" for="value-coins-per-diamond">1000</output><input id="value-coins-per-diamond" type="range" min="1000" max="10000" step="100" value="1000"><small>始终按“金币/钻石”读，数值越大，金币的替代成本越低</small></div>
+        <div class="control"><label for="value-play-minutes">每日获得上述产出的游玩时间</label><output id="value-play-minutes-value" for="value-play-minutes">30分钟</output><input id="value-play-minutes" type="range" min="15" max="90" step="5" value="30"></div>
+        <div class="actions"><button type="button" data-preset="value-feasible">查看可行参数</button><button type="button" data-reset="value">恢复题目原值</button></div>
+      </aside>
+      <div class="views">
+        <article class="view designer-view"><h3>数值策划视角</h3><div class="stats"><div class="stat"><span>每日购买替代成本</span><strong id="value-yuan">1.00元</strong></div><div class="stat"><span>30天累计替代成本</span><strong id="value-month-yuan">30.00元</strong></div></div><div id="value-econ-guard" class="guard">经济护栏：0.10–0.20元/日</div><p class="note">固定条件：10钻石/元、目标道具1万金币。这是商城单向报价的购买替代成本，不是玩家可提现的人民币价值。</p></article>
+        <article class="view player-view"><h3>玩家体验视角</h3><div class="journey"><div>游玩<strong id="value-play-step">30分钟</strong></div><div>得到<strong id="value-coin-step">10000金币</strong></div><div>购买<strong>1件目标物</strong></div></div><p id="value-player-summary" class="note">玩家30分钟可攒到目标。</p><div id="value-player-guard" class="guard">体验护栏：目标时间25–45分钟</div><div id="value-status" class="status">等待调参</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="balance" role="tabpanel" data-mode="balance" aria-labelledby="tab-balance" hidden>
+    <div class="mode-head"><h2>5.2.3 · 把一天的平衡放大到30天</h2><p><span class="constraint">本练习验收约束：</span>日平衡指标±1%、第30天存量为初始的90%–110%；新人2–5天、老玩家≤2天攒到目标。</p></div>
+    <div class="workspace">
+      <aside class="controls"><h3>调控台</h3><p class="formula">ΔM = 产出 − 基础消耗 − 交易额×税率；M₃₀=M₀+30ΔM</p>
+        <div class="control"><label for="balance-sink">每日基础消耗（万）</label><output id="balance-sink-value" for="balance-sink">600</output><input id="balance-sink" type="range" min="600" max="1200" step="10" value="600"></div>
+        <div class="control"><label for="balance-tax">交易税率</label><output id="balance-tax-value" for="balance-tax">1.0%</output><input id="balance-tax" type="range" min="1" max="10" step="0.5" value="1"></div>
+        <div class="control"><label for="balance-player-income">新玩家每日收入</label><output id="balance-player-income-value" for="balance-player-income">100金币</output><input id="balance-player-income" type="range" min="50" max="150" step="10" value="100"></div>
+        <div class="actions"><button type="button" data-preset="balance-feasible">查看可行参数</button><button type="button" data-reset="balance">恢复失衡案例</button></div>
+      </aside>
+      <div class="views">
+        <article class="view designer-view">
+          <h3>数值策划视角</h3>
+          <svg class="chart" viewBox="0 0 360 180" role="img" aria-labelledby="balance-chart-title balance-chart-desc">
+            <title id="balance-chart-title">30天货币存量路径</title>
+            <desc id="balance-chart-desc">纵轴会随实际路径自动扩展，绿色区域为初始存量的90%到110%。</desc>
+            <rect id="balance-target" class="target" x="42" y="123.0" width="300" height="18.1"></rect>
+            <line class="grid" x1="42" y1="85" x2="342" y2="85"></line>
+            <line class="axis" x1="42" y1="18" x2="42" y2="150"></line>
+            <line class="axis" x1="42" y1="150" x2="342" y2="150"></line>
+            <polyline id="balance-line" class="series" points="42.0,132.0 52.0,128.6 62.0,125.1 72.0,121.7 82.0,118.3 92.0,114.8 102.0,111.4 112.0,108.0 122.0,104.5 132.0,101.1 142.0,97.7 152.0,94.2 162.0,90.8 172.0,87.3 182.0,83.9 192.0,80.5 202.0,77.0 212.0,73.6 222.0,70.2 232.0,66.7 242.0,63.3 252.0,59.9 262.0,56.4 272.0,53.0 282.0,49.6 292.0,46.1 302.0,42.7 312.0,39.3 322.0,35.8 332.0,32.4 342.0,29.0"></polyline>
+            <path id="balance-end-leader" class="end-leader" d="M342 29 L342 20 L338 20" aria-hidden="true"></path>
+            <text id="balance-target-high" x="46" y="119.0">110%</text>
+            <text id="balance-target-low" x="46" y="146.0">90%</text>
+            <text id="balance-end-label" x="336" y="16" text-anchor="end">第30天 214%</text>
+            <text x="42" y="168">第0天</text><text x="295" y="168">第30天</text>
+          </svg>
+          <div class="stats"><div class="stat"><span>每日净变化</span><strong id="balance-net">+380万</strong></div><div class="stat"><span>第30天存量</span><strong id="balance-stock">21400万</strong></div></div>
+          <div id="balance-econ-guard" class="guard">经济护栏</div><p id="balance-depletion" class="warning" hidden></p>
+          <p class="note">固定条件：初始存量1亿、日产出1000万、交易额2000万。交易额只有税收部分是回收。</p>
+        </article>
+        <article class="view player-view"><h3>玩家体验视角</h3><div class="stats"><div class="stat"><span>同一道具的教学代理价</span><strong id="balance-price">642金币</strong></div><div class="stat"><span>新人攒够目标</span><strong id="balance-goal-days">6.42天</strong></div><div class="stat"><span>老玩家攒够目标</span><strong id="balance-veteran-days">2.57天</strong></div><div class="stat"><span>老玩家每日收入</span><strong id="balance-veteran-income">250金币</strong></div></div><div class="meter" aria-hidden="true"><span id="balance-meter"></span></div><p id="balance-player-summary" class="note">相同市场价格下，新老玩家会因收入差异感受到不同节奏。</p><div id="balance-player-guard" class="guard">体验护栏</div><div id="balance-status" class="status">等待调参</div><p class="warning">教学代理：暂设“物价与货币存量同比变化”；老玩家收入按新人2.5倍。真实价格还受产能、需求和交易结构影响。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tax" role="tabpanel" data-mode="tax" aria-labelledby="tab-tax" hidden>
+    <div class="mode-head"><h2>题5.4 · 一套税率参数，要经得起三种市场</h2><p><span class="constraint">本练习验收约束：</span>三种市场分别命中税率目标；单次变化≤3个百分点，卖家最差净利润≥100金币。</p></div>
+    <div class="workspace">
+      <aside class="controls"><h3>调控台</h3><p class="formula">Traw=5%(1+αv)(1+βI) → 1%–15%钳制 → 平滑</p>
+        <div class="control"><label for="tax-alpha">流通速度权重 α</label><output id="tax-alpha-value" for="tax-alpha">0.50</output><input id="tax-alpha" type="range" min="0" max="1" step="0.05" value="0.5"></div>
+        <div class="control"><label for="tax-beta">7日供应增速权重 β</label><output id="tax-beta-value" for="tax-beta">1.00</output><input id="tax-beta" type="range" min="0" max="4" step="0.1" value="1"></div>
+        <div class="control"><label for="tax-smoothing">本次采用候选税率比例</label><output id="tax-smoothing-value" for="tax-smoothing">30%</output><input id="tax-smoothing" type="range" min="0.1" max="1" step="0.05" value="0.3"></div>
+        <div class="control"><label for="tax-listing">玩家挂单价</label><output id="tax-listing-value" for="tax-listing">1000金币</output><input id="tax-listing" type="range" min="500" max="5000" step="100" value="1000"></div>
+        <div class="control"><label for="tax-cost">卖家取得成本</label><output id="tax-cost-value" for="tax-cost">800金币</output><input id="tax-cost" type="range" min="300" max="1500" step="50" value="800"><small>用于检验“税率达标，但玩家是否还有利润”</small></div>
+        <div class="actions"><button type="button" data-preset="tax-feasible">查看可行参数</button><button type="button" data-reset="tax">恢复默认参数</button></div>
+      </aside>
+      <div class="views">
+        <article class="view designer-view"><h3>数值策划视角</h3><table><thead><tr><th>情景</th><th>原始</th><th>最终</th><th>目标</th></tr></thead><tbody id="tax-table"><tr><td>平稳</td><td>5.5%</td><td>5.15%</td><td class="table-pass">命中</td></tr><tr><td>供应高增长</td><td>9.4%</td><td>6.31%</td><td class="table-fail">未命中</td></tr><tr><td>供应收缩</td><td>3.7%</td><td>4.60%</td><td class="table-fail">未命中</td></tr></tbody></table><div id="tax-econ-guard" class="guard">经济护栏：1/3个市场命中目标</div><p class="note">固定情景(v, I)：平稳(0.2, 0)、高增长(0.5, 0.5)、收缩(0.1, −0.3)。I是7日货币库存增速，不是价格通胀率。</p></article>
+        <article class="view player-view"><h3>玩家体验视角</h3><p id="tax-player-summary" class="note">同一件挂单商品，在不同市场卖出后的实收与利润：</p><div class="stats"><div class="stat"><span>平稳市场实收</span><strong id="tax-player-stable">948.5金币</strong></div><div class="stat"><span>高增长市场实收</span><strong id="tax-player-high">936.9金币</strong></div><div class="stat"><span>收缩市场实收</span><strong id="tax-player-low">954.0金币</strong></div><div class="stat"><span>最差净利润</span><strong id="tax-player-profit">136.9金币</strong></div><div class="stat"><span>最大单次变动</span><strong id="tax-player-change">1.31个百分点</strong></div><div class="stat"><span>买家总支付</span><strong id="tax-buyer-total">1000金币</strong></div></div><div id="tax-player-guard" class="guard">体验护栏：最差净利润≥100金币且变化≤3个百分点</div><div id="tax-status" class="status">等待调参</div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="season" role="tabpanel" data-mode="season" aria-labelledby="tab-season" hidden>
+    <div class="mode-head"><h2>题5.7 · 重置经济时，玩家到底留下了什么</h2><p><span class="constraint">本练习验收约束：</span>普通玩家货币保留8%–12%，高成就保留10%–15%，永久服最大注入≤7.5%，赛季间货币隔离。</p></div>
+    <div class="workspace">
+      <aside class="controls"><h3>调控台</h3><p class="formula">永久货币 = 赛季货币 × 转换率 × 成就系数</p>
+        <div class="control"><label for="season-rate">基础转换率</label><output id="season-rate-value" for="season-rate">20.0%</output><input id="season-rate" type="range" min="0" max="30" step="0.5" value="20"></div>
+        <div class="control"><label for="season-multiplier">最高成就系数</label><output id="season-multiplier-value" for="season-multiplier">1.50</output><input id="season-multiplier" type="range" min="1" max="1.5" step="0.05" value="1.5"></div>
+        <div class="control"><label for="season-player-coins">示例玩家赛季金币</label><output id="season-player-coins-value" for="season-player-coins">100000</output><input id="season-player-coins" type="range" min="50000" max="500000" step="10000" value="100000"></div>
+        <label class="check-row" for="season-cross"><input id="season-cross" type="checkbox" checked>允许新赛季直接使用旧赛季货币</label>
+        <div class="actions"><button type="button" data-preset="season-feasible">查看可行参数</button><button type="button" data-reset="season">恢复高迁移案例</button></div>
+      </aside>
+      <div class="views">
+        <article class="view designer-view"><h3>数值策划视角</h3><div class="journey"><div>赛季总量<strong>500万</strong></div><div>最大迁移<strong id="season-injection">150万</strong></div><div>永久服增量<strong id="season-ratio">15.0%</strong></div></div><div id="season-econ-guard" class="guard">经济护栏</div><p class="note">按全体玩家都达到最高系数估算压力上界；这不等于真实全服平均。</p></article>
+        <article class="view player-view"><h3>玩家体验视角</h3><div class="stats"><div class="stat"><span>普通玩家带入永久服</span><strong id="season-standard">20000金币</strong></div><div class="stat"><span>高成就玩家带入永久服</span><strong id="season-achiever">30000金币</strong></div><div class="stat"><span>普通玩家未转换</span><strong id="season-lost">80000金币</strong></div><div class="stat"><span>按1000金币/日重新攒取</span><strong id="season-recovery">80天</strong></div><div class="stat"><span>新赛季开局钱包</span><strong id="season-new-wallet">沿用100000金币</strong></div><div class="stat"><span>仍保留</span><strong>外观与成就</strong></div></div><div id="season-player-guard" class="guard">体验护栏</div><div id="season-status" class="status">等待调参</div><p class="warning">恢复天数是按固定1000金币/日计算的体验尺，不代表真实补偿。通过也不等于保证玩家接受。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="token" role="tabpanel" data-mode="token" aria-labelledby="tab-token" hidden>
+    <div class="mode-head"><h2>题5.8 · 代币可持续性局部沙盘</h2><p><span class="constraint">本练习验收约束：</span>日净供应≤存量±1%、30日价格代理90%–110%、新玩家收入占比≤70%；玩家5–15天且累计5–15小时可换目标。</p></div>
+    <div class="workspace">
+      <aside class="controls"><h3>调控台</h3><p class="formula">dM/dt=铸造−销毁−损失；Pₜ₊₁=Pₜ[1−α(S−D)/S]</p>
+        <div class="control"><label for="token-mint">每日铸造</label><output id="token-mint-value" for="token-mint">180</output><input id="token-mint" type="range" min="50" max="200" step="5" value="180"></div>
+        <div class="control"><label for="token-burn">每日销毁</label><output id="token-burn-value" for="token-burn">20</output><input id="token-burn" type="range" min="0" max="150" step="5" value="20"></div>
+        <div class="control"><label for="token-demand">需求/卖出供给</label><output id="token-demand-value" for="token-demand">0.70</output><input id="token-demand" type="range" min="0.5" max="1.2" step="0.01" value="0.7"></div>
+        <div class="control"><label for="token-new-share">收入来自新玩家占比</label><output id="token-new-share-value" for="token-new-share">80%</output><input id="token-new-share" type="range" min="0" max="100" step="5" value="80"></div>
+        <div class="control"><label for="token-play-minutes">玩家每日投入时间</label><output id="token-play-minutes-value" for="token-play-minutes">60分钟</output><input id="token-play-minutes" type="range" min="30" max="180" step="15" value="60"></div>
+        <div class="actions"><button type="button" data-preset="token-feasible">查看可行参数</button><button type="button" data-reset="token">恢复高风险案例</button></div>
+      </aside>
+      <div class="views">
+        <article class="view designer-view">
+          <h3>数值策划视角</h3>
+          <svg class="chart" viewBox="0 0 360 180" role="img" aria-labelledby="token-chart-title token-chart-desc">
+            <title id="token-chart-title">30天代币价格代理路径</title>
+            <desc id="token-chart-desc">纵轴随价格路径自动扩展，绿色区域为初始代理价的90%到110%。</desc>
+            <rect id="token-target" class="target" x="42" y="29.0" width="300" height="32.1"></rect>
+            <line class="axis" x1="42" y1="20" x2="42" y2="150"></line>
+            <line class="axis" x1="42" y1="150" x2="342" y2="150"></line>
+            <polyline id="token-line" class="series" points="42.0,45.0 52.0,49.8 62.0,54.5 72.0,59.0 82.0,63.4 92.0,67.6 102.0,71.8 112.0,75.8 122.0,79.7 132.0,83.4 142.0,87.1 152.0,90.6 162.0,94.1 172.0,97.4 182.0,100.7 192.0,103.8 202.0,106.8 212.0,109.8 222.0,112.7 232.0,115.4 242.0,118.1 252.0,120.8 262.0,123.3 272.0,125.8 282.0,128.1 292.0,130.5 302.0,132.7 312.0,134.9 322.0,137.0 332.0,139.0 342.0,141.0"></polyline>
+            <path id="token-end-leader" class="end-leader" d="M342 141 L342 20 L338 20" aria-hidden="true"></path>
+            <text id="token-target-high" x="46" y="25.0">110%</text>
+            <text id="token-target-low" x="46" y="73.0">90%</text>
+            <text id="token-end-label" x="336" y="16" text-anchor="end">第30天 40%</text>
+            <text x="42" y="168">第0天</text><text x="295" y="168">第30天</text>
+          </svg>
+          <div class="stats"><div class="stat"><span>日净供应</span><strong id="token-net">+140</strong></div><div class="stat"><span>30日价格代理</span><strong id="token-price">0.40</strong></div></div>
+          <div id="token-econ-guard" class="guard">经济护栏</div>
+          <p class="note">固定条件：每日退出流通20、流通供应5000、初始代理价1。“损失”只表示退出可交易流通，不等于链上总供应被销毁；本模型不是市场预测。</p>
+        </article>
+        <article class="view player-view"><h3>玩家体验视角</h3><div class="stats"><div class="stat"><span>每日分到代币</span><strong id="token-daily-player">0.72</strong></div><div class="stat"><span>换到5代币目标</span><strong id="token-goal-days">6.94天</strong></div><div class="stat"><span>累计游玩时间</span><strong id="token-goal-hours">6.94小时</strong></div><div class="stat"><span>30日钱包</span><strong id="token-wallet">21.60代币</strong></div><div class="stat"><span>30日毛折算值</span><strong id="token-gross-value">8.66教学单位</strong></div><div class="stat"><span>扣5%交易费后</span><strong id="token-net-value">8.23教学单位</strong></div></div><div id="token-player-guard" class="guard">体验护栏</div><div id="token-status" class="status">等待调参</div><p class="warning">固定假设：40%铸造由100名活跃玩家均分。折算值没有计入初始支出、流动性与时间成本，不是现金承诺或完整净ROI。</p></article>
+      </div>
+    </div>
+  </section>
+
+  <p id="lab-announcer" class="sr-only" aria-live="polite"></p>
+  <noscript><p class="status">当前显示题目默认参数的静态快照，包含数值策划与玩家体验两侧。启用JavaScript后可拖动参数并实时验收。</p></noscript>
+</main>
+<script>
+(() => {
+  'use strict';
+  document.documentElement.classList.add('js');
+  const modes = ['value', 'balance', 'tax', 'season', 'token'];
+  const $ = (id) => document.getElementById(id);
+  const number = (id) => Number($(id).value);
+  const fmt = (value, digits = 0) => Number(value).toLocaleString('zh-CN', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  const pct = (value, digits = 1) => `${fmt(value * 100, digits)}%`;
+  const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+
+  function guard(id, passed, text) {
+    const node = $(id); node.className = `guard ${passed ? 'pass' : 'fail'}`; node.textContent = text;
+  }
+  function status(mode, economy, player, detail) {
+    const node = $(`${mode}-status`);
+    node.className = `status ${economy && player ? 'pass' : ''}`;
+    node.textContent = economy && player ? `双重通过：${detail}` : `尚未双重通过：${detail}`;
+  }
+  function drawRatioSeries(prefix, values) {
+    const targetLow = .9, targetHigh = 1.1;
+    const observedLow = Math.min(targetLow, ...values), observedHigh = Math.max(targetHigh, ...values);
+    const spread = Math.max(.2, observedHigh - observedLow);
+    const domainLow = Math.max(0, observedLow - spread * .08), domainHigh = observedHigh + spread * .08;
+    const y = (value) => 150 - (value - domainLow) / (domainHigh - domainLow) * 130;
+    const points = values.map((value, index) => {
+      const x = 42 + index / (values.length - 1) * 300;
+      return `${x.toFixed(1)},${y(value).toFixed(1)}`;
+    }).join(' ');
+    $(`${prefix}-line`).setAttribute('points', points);
+    const targetTop = y(targetHigh), targetBottom = y(targetLow), target = $(`${prefix}-target`);
+    target.setAttribute('y', targetTop.toFixed(1));
+    target.setAttribute('height', Math.max(1, targetBottom - targetTop).toFixed(1));
+    $(`${prefix}-target-high`).setAttribute('y', clamp(targetTop - 4, 14, 144).toFixed(1));
+    $(`${prefix}-target-low`).setAttribute('y', clamp(targetBottom + 12, 16, 146).toFixed(1));
+    const end = values[values.length - 1], endY = y(end), endLabel = $(`${prefix}-end-label`);
+    endLabel.setAttribute('y', '16');
+    endLabel.textContent = `第30天 ${pct(end, 0)}`;
+    $(`${prefix}-end-leader`).setAttribute('d', `M342 ${endY.toFixed(1)} L342 20 L338 20`);
+  }
+
+  function updateValue() {
+    const daily = number('value-daily-coins'), rate = number('value-coins-per-diamond'), minutes = number('value-play-minutes');
+    const yuan = daily / rate / 10, goalMinutes = 10000 / daily * minutes;
+    $('value-daily-coins-value').value = fmt(daily); $('value-coins-per-diamond-value').value = fmt(rate); $('value-play-minutes-value').value = `${fmt(minutes)}分钟`;
+    $('value-yuan').textContent = `${fmt(yuan, 2)}元`; $('value-month-yuan').textContent = `${fmt(yuan * 30, 2)}元`;
+    $('value-play-step').textContent = `${fmt(goalMinutes, 1)}分钟`; $('value-coin-step').textContent = '10000金币';
+    $('value-player-summary').textContent = `玩家需${fmt(goalMinutes, 1)}分钟攒到1万金币；30天累计可攒${fmt(daily * 30 / 10000, 1)}件目标物的金币。`;
+    const economy = yuan >= .1 && yuan <= .2, player = goalMinutes >= 25 && goalMinutes <= 45;
+    guard('value-econ-guard', economy, `经济护栏：购买替代成本${fmt(yuan, 2)}元/日（目标0.10–0.20）`);
+    guard('value-player-guard', player, `体验护栏：目标时间${fmt(goalMinutes, 1)}分钟（目标25–45）`);
+    status('value', economy, player, economy && player ? '免费价值与攒取节奏同时命中本题区间。' : '继续同时检查价值和时间，不能只调一边。');
+  }
+
+  function updateBalance() {
+    const sink = number('balance-sink'), tax = number('balance-tax') / 100, income = number('balance-player-income');
+    const net = 1000 - sink - 2000 * tax, projectedStock = 10000 + 30 * net;
+    const depletionDay = net < 0 && projectedStock <= 0 ? Math.ceil(10000 / -net) : null;
+    const finalStock = Math.max(0, projectedStock), proxy = finalStock / 10000;
+    const price = depletionDay === null ? 300 * proxy : null;
+    const days = depletionDay === null ? price / income : Infinity, veteranIncome = income * 2.5, veteranDays = depletionDay === null ? price / veteranIncome : Infinity;
+    $('balance-sink-value').value = fmt(sink); $('balance-tax-value').value = pct(tax); $('balance-player-income-value').value = `${fmt(income)}金币`;
+    $('balance-net').textContent = `${net >= 0 ? '+' : ''}${fmt(net)}万`; $('balance-stock').textContent = `${fmt(finalStock)}万`;
+    $('balance-price').textContent = depletionDay === null ? `${fmt(price)}金币` : '无法估算';
+    $('balance-goal-days').textContent = depletionDay === null ? `${fmt(days, 2)}天` : '目标中断';
+    $('balance-veteran-days').textContent = depletionDay === null ? `${fmt(veteranDays, 2)}天` : '目标中断';
+    $('balance-veteran-income').textContent = `${fmt(veteranIncome)}金币`;
+    $('balance-player-summary').textContent = depletionDay === null
+      ? `代理价由300变为${fmt(price)}金币；新人每天${fmt(income)}金币，老玩家每天${fmt(veteranIncome)}金币。`
+      : `货币在第${depletionDay}天耗尽，负价格和负等待时间没有意义，玩家目标被判定为中断。`;
+    $('balance-meter').style.width = `${Number.isFinite(days) ? clamp(days / 10 * 100, 0, 100) : 100}%`;
+    const stocks = Array.from({length: 31}, (_, day) => Math.max(0, 10000 + day * net));
+    drawRatioSeries('balance', stocks.map((stock) => stock / 10000));
+    $('balance-depletion').hidden = depletionDay === null;
+    $('balance-depletion').textContent = depletionDay === null ? '' : `第${depletionDay}天：模型货币存量耗尽（归零），后续价格代理停止。`;
+    const economy = depletionDay === null && Math.abs(net / 10000) <= .01 && finalStock >= 9000 && finalStock <= 11000;
+    const player = depletionDay === null && days >= 2 && days <= 5 && veteranDays <= 2;
+    guard('balance-econ-guard', economy, `经济护栏：日指标${pct(net / 10000, 2)}；${depletionDay === null ? `30日存量${fmt(finalStock)}万` : `第${depletionDay}天耗尽`}`);
+    guard('balance-player-guard', player, depletionDay === null ? `体验护栏：新人${fmt(days, 2)}天（目标2–5）；老玩家${fmt(veteranDays, 2)}天（目标≤2）` : '体验护栏：经济耗尽，玩家目标中断');
+    status('balance', economy, player, economy && player ? '宏观存量与新老玩家节奏分别通过本题验收。' : '存量安全不等于玩家节奏合理，两个视角需要分别检查。');
+  }
+
+  const taxScenarios = [
+    { name: '平稳', v: .2, i: 0, low: .05, high: .06 },
+    { name: '供应高增长', v: .5, i: .5, low: .07, high: .08 },
+    { name: '供应收缩', v: .1, i: -.3, low: .035, high: .045 },
+  ];
+  function updateTax() {
+    const alpha = number('tax-alpha'), beta = number('tax-beta'), smoothing = number('tax-smoothing'), listing = number('tax-listing'), cost = number('tax-cost');
+    $('tax-alpha-value').value = alpha.toFixed(2); $('tax-beta-value').value = beta.toFixed(2); $('tax-smoothing-value').value = pct(smoothing, 0); $('tax-listing-value').value = `${fmt(listing)}金币`; $('tax-cost-value').value = `${fmt(cost)}金币`;
+    const rows = taxScenarios.map((scenario) => {
+      const raw = .05 * (1 + alpha * scenario.v) * (1 + beta * scenario.i), bounded = clamp(raw, .01, .15), final = (1 - smoothing) * .05 + smoothing * bounded;
+      const take = listing * (1 - final);
+      return { ...scenario, raw, final, target: final >= scenario.low - 1e-12 && final <= scenario.high + 1e-12, take, profit: take - cost, change: Math.abs(final - .05) };
+    });
+    $('tax-table').innerHTML = rows.map((row) => `<tr><td>${row.name}</td><td>${pct(row.raw)}</td><td>${pct(row.final, 2)}</td><td class="${row.target ? 'table-pass' : 'table-fail'}">${row.target ? '命中' : '未命中'}</td></tr>`).join('');
+    $('tax-player-stable').textContent = `${fmt(rows[0].take, 1)}金币`; $('tax-player-high').textContent = `${fmt(rows[1].take, 1)}金币`; $('tax-player-low').textContent = `${fmt(rows[2].take, 1)}金币`;
+    const minProfit = Math.min(...rows.map((row) => row.profit)), maxChange = Math.max(...rows.map((row) => row.change));
+    $('tax-player-profit').textContent = `${fmt(minProfit, 1)}金币`; $('tax-player-change').textContent = `${fmt(maxChange * 100, 2)}个百分点`; $('tax-buyer-total').textContent = `${fmt(listing)}金币`;
+    $('tax-player-summary').textContent = `挂单${fmt(listing)}金币、取得成本${fmt(cost)}金币；比较三个市场的卖家实收和最差净利润。`;
+    const economy = rows.every((row) => row.target), player = minProfit >= 100 - 1e-9 && maxChange <= .03 + 1e-12;
+    guard('tax-econ-guard', economy, `经济护栏：${rows.filter((row) => row.target).length}/3个市场命中目标`);
+    guard('tax-player-guard', player, `体验护栏：最差净利润${fmt(minProfit, 1)}金币（目标≥100）；最大变动${fmt(maxChange * 100, 2)}个百分点`);
+    status('tax', economy, player, economy && player ? '三个市场与卖家利润同时通过本题验收。' : '税率命中不代表玩家一定有利润，需分别检查。');
+  }
+
+  function updateSeason() {
+    const rate = number('season-rate') / 100, multiplier = number('season-multiplier'), coins = number('season-player-coins'), cross = $('season-cross').checked;
+    const injection = 5000000 * rate * multiplier, ratio = injection / 10000000, standard = coins * rate, achiever = standard * multiplier;
+    $('season-rate-value').value = pct(rate); $('season-multiplier-value').value = multiplier.toFixed(2); $('season-player-coins-value').value = fmt(coins);
+    const lost = coins - standard, recovery = lost / 1000;
+    $('season-injection').textContent = `${fmt(injection / 10000)}万`; $('season-ratio').textContent = pct(ratio); $('season-standard').textContent = `${fmt(standard)}金币`; $('season-achiever').textContent = `${fmt(achiever)}金币`; $('season-lost').textContent = `${fmt(lost)}金币`; $('season-recovery').textContent = `${fmt(recovery, 1)}天`; $('season-new-wallet').textContent = cross ? `沿用${fmt(coins)}金币` : '0金币';
+    const economy = ratio <= .075 + 1e-12 && !cross, player = rate >= .08 && rate <= .12 && rate * multiplier >= .10 && rate * multiplier <= .15 + 1e-12;
+    guard('season-econ-guard', economy, `经济护栏：最大注入${pct(ratio)}；赛季货币${cross ? '未隔离' : '已隔离'}`);
+    guard('season-player-guard', player, `体验护栏：普通保留${pct(rate)}；高成就保留${pct(rate * multiplier)}`);
+    status('season', economy, player, economy && player ? '迁移压力与玩家价值保留同时通过本题验收。' : '继续同时检查永久服压力、新赛季公平和玩家保留感。');
+  }
+
+  function updateToken() {
+    const mint = number('token-mint'), burn = number('token-burn'), demand = number('token-demand'), newShare = number('token-new-share') / 100, playMinutes = number('token-play-minutes');
+    const net = mint - burn - 20, ratio = net / 5000, finalSupply = Math.max(0, 5000 + 30 * net), factor = Math.max(0, 1 - .1 * (1 - demand));
+    const prices = Array.from({length: 31}, (_, day) => Math.pow(factor, day)), finalPrice = prices[30];
+    const playerDaily = mint * .4 / 100, goalDays = 5 / playerDaily, goalHours = goalDays * playMinutes / 60, wallet = playerDaily * 30, grossValue = wallet * finalPrice, netValue = grossValue * .95;
+    $('token-mint-value').value = fmt(mint); $('token-burn-value').value = fmt(burn); $('token-demand-value').value = demand.toFixed(2); $('token-new-share-value').value = pct(newShare, 0); $('token-play-minutes-value').value = `${fmt(playMinutes)}分钟`;
+    drawRatioSeries('token', prices); $('token-net').textContent = `${net >= 0 ? '+' : ''}${fmt(net)}`; $('token-price').textContent = finalPrice.toFixed(2);
+    $('token-daily-player').textContent = playerDaily.toFixed(2); $('token-goal-days').textContent = `${fmt(goalDays, 2)}天`; $('token-goal-hours').textContent = `${fmt(goalHours, 2)}小时`; $('token-wallet').textContent = `${fmt(wallet, 2)}代币`; $('token-gross-value').textContent = `${fmt(grossValue, 2)}教学单位`; $('token-net-value').textContent = `${fmt(netValue, 2)}教学单位`;
+    const economy = finalSupply > 0 && Math.abs(ratio) <= .01 && newShare <= .70 && finalPrice >= .90 && finalPrice <= 1.10;
+    const player = goalDays >= 5 && goalDays <= 15 && goalHours >= 5 && goalHours <= 15;
+    guard('token-econ-guard', economy, `经济护栏：日净供应${pct(ratio, 2)}；30日剩余供应${fmt(finalSupply)}；价格代理${pct(finalPrice, 1)}；新玩家收入${pct(newShare, 0)}`);
+    guard('token-player-guard', player, `体验护栏：${fmt(goalDays, 2)}天、累计${fmt(goalHours, 2)}小时换到5代币目标`);
+    status('token', economy, player, economy && player ? '局部经济与玩家目标时间同时通过本题验收。' : '价格路径、供应、收入结构和玩家目标必须一起看。');
+  }
+
+  const updaters = { value: updateValue, balance: updateBalance, tax: updateTax, season: updateSeason, token: updateToken };
+  const defaults = {
+    value: { 'value-daily-coins': 10000, 'value-coins-per-diamond': 1000, 'value-play-minutes': 30 },
+    balance: { 'balance-sink': 600, 'balance-tax': 1, 'balance-player-income': 100 },
+    tax: { 'tax-alpha': .5, 'tax-beta': 1, 'tax-smoothing': .3, 'tax-listing': 1000, 'tax-cost': 800 },
+    season: { 'season-rate': 20, 'season-multiplier': 1.5, 'season-player-coins': 100000, 'season-cross': true },
+    token: { 'token-mint': 180, 'token-burn': 20, 'token-demand': .7, 'token-new-share': 80, 'token-play-minutes': 60 },
+  };
+  const feasible = {
+    value: { 'value-daily-coins': 10000, 'value-coins-per-diamond': 5000, 'value-play-minutes': 30 },
+    balance: { 'balance-sink': 900, 'balance-tax': 5, 'balance-player-income': 100 },
+    tax: { 'tax-alpha': .5, 'tax-beta': 2, 'tax-smoothing': .4, 'tax-listing': 1000, 'tax-cost': 800 },
+    season: { 'season-rate': 10, 'season-multiplier': 1.5, 'season-player-coins': 100000, 'season-cross': false },
+    token: { 'token-mint': 100, 'token-burn': 80, 'token-demand': 1, 'token-new-share': 40, 'token-play-minutes': 60 },
+  };
+  function apply(values, mode) {
+    Object.entries(values).forEach(([id, value]) => { if ($(id).type === 'checkbox') $(id).checked = value; else $(id).value = value; });
+    updaters[mode]();
+  }
+  function showMode(mode, updateHash = true) {
+    if (!modes.includes(mode)) mode = 'value';
+    modes.forEach((candidate) => {
+      const selected = candidate === mode;
+      const tab = document.querySelector(`[role="tab"][data-mode="${candidate}"]`);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      $(candidate).hidden = !selected;
+    });
+    if (updateHash && location.hash !== `#${mode}`) history.replaceState(null, '', `#${mode}`);
+    updaters[mode](); reportHeight();
+  }
+  const tabs = [...document.querySelectorAll('[role="tab"][data-mode]')];
+  tabs.forEach((button, index) => {
+    button.addEventListener('click', () => showMode(button.dataset.mode));
+    button.addEventListener('keydown', (event) => {
+      let next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault(); showMode(tabs[next].dataset.mode); tabs[next].focus();
+    });
+  });
+  document.querySelectorAll('input').forEach((input) => input.addEventListener('input', () => updaters[input.closest('[data-mode]').dataset.mode]()));
+  document.querySelectorAll('input').forEach((input) => input.addEventListener('change', () => { const mode = input.closest('[data-mode]').dataset.mode; $('lab-announcer').textContent = $(`${mode}-status`).textContent; }));
+  document.querySelectorAll('[data-preset]').forEach((button) => button.addEventListener('click', () => { const mode = button.dataset.preset.replace('-feasible', ''); apply(feasible[mode], mode); $('lab-announcer').textContent = $(`${mode}-status`).textContent; }));
+  document.querySelectorAll('[data-reset]').forEach((button) => button.addEventListener('click', () => { const mode = button.dataset.reset; apply(defaults[mode], mode); $('lab-announcer').textContent = $(`${mode}-status`).textContent; }));
+  window.addEventListener('hashchange', () => showMode(location.hash.slice(1), false));
+  function reportHeight() { requestAnimationFrame(() => parent.postMessage({ type: 'curve-tuning-lab-height', height: document.documentElement.scrollHeight }, '*')); }
+  if ('ResizeObserver' in window) new ResizeObserver(reportHeight).observe(document.body);
+  modes.forEach((mode) => updaters[mode]());
+  showMode(location.hash.slice(1) || 'value', false);
+})();
+</script>
+</body>
+</html>

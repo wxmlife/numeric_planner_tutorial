@@ -1,0 +1,21 @@
+{
+  "generated": [
+    "build-diversity.svg",
+    "build-floor.svg",
+    "build-score.svg",
+    "combo-benefit.svg",
+    "combo-depth-tradeoff.svg",
+    "combo-score.svg",
+    "cooldown-reduction.svg",
+    "damage-growth-models.svg",
+    "efficiency-models.svg",
+    "resource-stack-damage.svg",
+    "rotation-dps.svg",
+    "rotation-utilization.svg",
+    "skill-damage-model.svg",
+    "skill-level-growth.svg",
+    "stacking-diminishing-bonus.svg",
+    "talent-effect.svg",
+    "talent-point-curve.svg"
+  ]
+}

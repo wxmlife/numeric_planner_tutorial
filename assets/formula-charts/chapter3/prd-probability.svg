@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="8,9" data-interactive-tooltips="true">
+  <title id="title">PRD把连续未中变成逐次加码</title>
+  <desc id="desc">PRD概率随失败次数递增及步长近似。参数：P0=5%，目标E[P]=5%，由公式9得到C约0.238个百分点；同时显示原式超过100%的区间。。公式8·PRD递增概率：Pn=P0+nC，连续未中后线性增加；原式没有写100%钳制；公式9·PRD步长近似：C≈E[P]^2/(1+E[P])，用目标平均概率估算每次增加的步长。怎么看：横轴是已经连续失败的次数；蓝线是原式，红线是加上100%上限后的可用概率。。关键点：失败399次后原式超过100%。一句话结论：PRD能压缩长脸黑尾巴，但公式8必须再钳到100%，公式9也只是近似步长。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 03</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">PRD把连续未中变成逐次加码</text>
+  <rect x="802" y="28" width="116" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="860" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 8 · 9</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">P0=5%，目标E[P]=5%，由公式9得到C约0.238个百分点；同时显示原式超过100%的区间。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="8" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 8 · PRD递增概率 ：Pn=P0+nC</text>
+  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">连续未中后线性增加；原式没有写100%钳制</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="9" data-series="point">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <circle cx="512" cy="158" r="5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 9 · PRD步长近似 ：C≈E[P]^2/(1+E[P])</text>
+  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">用目标平均概率估算每次增加的步长</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="776" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">P0=5%，公式9给C=0.238个百分点</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">65</text>
+  <line x1="134" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">130</text>
+  <line x1="134" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式8原式">
+  <polyline points="134,461.385 141.3,459.81 148.6,458.234 155.9,456.659 163.2,455.084 170.5,453.509 177.8,451.934 185.1,450.359 192.4,448.784 199.7,447.209 207,445.634 214.3,444.059 221.6,442.484 228.9,440.908 236.2,439.333 243.5,437.758 250.8,436.183 258.1,434.608 265.4,433.033 272.7,431.458 280,429.883 287.3,428.308 294.6,426.733 301.9,425.158 309.2,423.582 316.5,422.007 323.8,420.432 331.1,418.857 338.4,417.282 345.7,415.707 353,414.132 360.3,412.557 367.6,410.982 374.9,409.407 382.2,407.832 389.5,406.256 396.8,404.681 404.1,403.106 411.4,401.531 418.7,399.956 426,398.381 433.3,396.806 440.6,395.231 447.9,393.656 455.2,392.081 462.5,390.505 469.8,388.93 477.1,387.355 484.4,385.78 491.7,384.205 499,382.63 506.3,381.055 513.6,379.48 520.9,377.905 528.2,376.33 535.5,374.755 542.8,373.179 550.1,371.604 557.4,370.029 564.7,368.454 572,366.879 579.3,365.304 586.6,363.729 593.9,362.154 601.2,360.579 608.5,359.004 615.8,357.429 623.1,355.853 630.4,354.278 637.7,352.703 645,351.128 652.3,349.553 659.6,347.978 666.9,346.403 674.2,344.828 681.5,343.253 688.8,341.678 696.1,340.103 703.4,338.527 710.7,336.952 718,335.377 725.3,333.802 732.6,332.227 739.9,330.652 747.2,329.077 754.5,327.502 761.8,325.927 769.1,324.352 776.4,322.777 783.7,321.201 791,319.626 798.3,318.051 805.6,316.476 812.9,314.901 820.2,313.326 827.5,311.751 834.8,310.176 842.1,308.601 849.4,307.026 856.7,305.451 864,303.875" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="10 6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">公式8原式</text>
+  <g data-role="line-series" data-series-name="加100%钳制">
+  <polyline points="134,461.385 141.3,459.81 148.6,458.234 155.9,456.659 163.2,455.084 170.5,453.509 177.8,451.934 185.1,450.359 192.4,448.784 199.7,447.209 207,445.634 214.3,444.059 221.6,442.484 228.9,440.908 236.2,439.333 243.5,437.758 250.8,436.183 258.1,434.608 265.4,433.033 272.7,431.458 280,429.883 287.3,428.308 294.6,426.733 301.9,425.158 309.2,423.582 316.5,422.007 323.8,420.432 331.1,418.857 338.4,417.282 345.7,415.707 353,414.132 360.3,412.557 367.6,410.982 374.9,409.407 382.2,407.832 389.5,406.256 396.8,404.681 404.1,403.106 411.4,401.531 418.7,399.956 426,398.381 433.3,396.806 440.6,395.231 447.9,393.656 455.2,392.081 462.5,390.505 469.8,388.93 477.1,387.355 484.4,385.78 491.7,384.205 499,382.63 506.3,381.055 513.6,379.48 520.9,377.905 528.2,376.33 535.5,374.755 542.8,373.179 550.1,371.604 557.4,370.029 564.7,368.454 572,366.879 579.3,365.304 586.6,363.729 593.9,362.154 601.2,360.579 608.5,359.004 615.8,357.429 623.1,355.853 630.4,354.278 637.7,352.703 645,351.128 652.3,349.553 659.6,347.978 666.9,346.403 674.2,344.828 681.5,343.253 688.8,341.678 696.1,340.103 703.4,338.527 710.7,336.952 718,335.692 725.3,335.692 732.6,335.692 739.9,335.692 747.2,335.692 754.5,335.692 761.8,335.692 769.1,335.692 776.4,335.692 783.7,335.692 791,335.692 798.3,335.692 805.6,335.692 812.9,335.692 820.2,335.692 827.5,335.692 834.8,335.692 842.1,335.692 849.4,335.692 856.7,335.692 864,335.692" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="195" y1="280" x2="215" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="221" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">加100%钳制</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">500</text>
+  <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">连续失败次数n</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">下次成功率%</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="失败399次后原式超过100%">
+  <circle cx="716.54" cy="335.692" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="716.54" cy="335.692" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="716.54" cy="335.692" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="499" y="288.877" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="509" y="308.877" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">失败399次后原式超过100%</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">横轴是已经连续失败的次数；蓝线是原式，红线是加上100%上限后的可用概率。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">PRD能压缩长脸黑尾巴，但公式8必须再钳到100%，公式9也只是近似步长。</text>
+  </g>
+</svg>

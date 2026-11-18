@@ -62,6 +62,14 @@ $$E_n = a \cdot n^3 + b \cdot n^2 + c \cdot n + d$$
 
 $$E_n = E_{base} \cdot r^{n-1}$$
 
+<!-- formula-chart:experience-models -->
+<figure class="formula-chart" data-formulas="1,2,3,4">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/experience-models.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-experience-models" aria-label="打开大图：四种经验模型怎么越长越快">
+    <img src="assets/formula-charts/chapter2/experience-models.svg" alt="线性、二次、三次和指数经验增长形状的归一化对比" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-experience-models"><span>公式图解</span>各模型1→50级归一为0–100%；面板内写出完整教学参数，只比较形状。</figcaption>
+</figure>
+
 其中 $r$ 为增长率（通常在1.1到1.5之间）。
 
 **优点**：后期能有效拉长成长周期，符合直觉
@@ -78,6 +86,14 @@ $$E_n = \begin{cases}
 1000 \cdot 1.15^{n-30} + 20000 & 30 < n \leq 60 \text{（成熟期）} \\
 \text{const} & n > 60 \text{（满级后）}
 \end{cases}$$
+
+<!-- formula-chart:piecewise-experience -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="5">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/piecewise-experience.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-piecewise-experience" title="交互图表：分段经验原式藏着两次断层；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-piecewise-experience"><span>公式图解</span>严格按正文原式计算；60级后的const没有给值，因此只画到60级。<a class="formula-chart__open" href="assets/formula-charts/chapter2/piecewise-experience.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 **优点**：可针对不同阶段优化体验，精确控制节奏
 **缺点**：断点处可能出现体验割裂，需要平滑处理
@@ -116,6 +132,14 @@ $$E_n = \begin{cases}
 1. **周期性目标**：每5-10级设置里程碑奖励
 2. **经验值获取多样化**：引入经验药水、经验副本等特殊途径
 3. **软上限设计**：等级可以很高但收益递减
+
+<!-- formula-simulator:curve-tuning-lab -->
+<figure class="curve-tuning-lab" data-mode="experience">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/shared/curve-tuning-lab.html#experience" title="交互模拟：经验曲线参数调优实验室" loading="lazy"></iframe>
+  </div>
+  <figcaption><span>交互实验</span>拖动基础经验、增长指数和获取速度，检查四段升级时长是否命中目标。<a href="assets/formula-charts/shared/curve-tuning-lab.html#experience" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
 
 ### 2.2.3 经验获取来源设计
 
@@ -180,6 +204,14 @@ $$g_i = \begin{cases}
 \text{Growth}_{bonus} & i \in \text{Milestones}
 \end{cases}$$
 
+<!-- formula-chart:milestone-growth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="7,8">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/milestone-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-milestone-growth" title="交互图表：里程碑成长的公式与示例表不一致；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-milestone-growth"><span>公式图解</span>普通成长=10、里程碑奖励=50；同时画原公式的替代规则和示例表的相加规则。<a class="formula-chart__open" href="assets/formula-charts/chapter2/milestone-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 **里程碑设计示例**：
 ```
 等级     普通成长    里程碑加成    总属性提升
@@ -206,6 +238,14 @@ $$\text{Attr}_n = \text{Base} + k \times \log(1 + \gamma \times n)$$
 **平方根成长**（递减收益）：
 $$\text{Attr}_n = \text{Base} + k \times \sqrt{n}$$
 
+<!-- formula-chart:attribute-growth -->
+<figure class="formula-chart" data-formulas="6,9,10,11">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/attribute-growth.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-attribute-growth" aria-label="打开大图：四种属性成长的手感差异">
+    <img src="assets/formula-charts/chapter2/attribute-growth.svg" alt="线性、幂次、自然对数和平方根属性成长形状的归一化对比" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-attribute-growth"><span>公式图解</span>各模型1→60级归一为0–100%；面板内写出完整教学参数与ln底数口径。</figcaption>
+</figure>
+
 ### 2.3.2 属性加成系统
 
 现代游戏普遍采用复杂的属性加成系统，理解计算顺序至关重要：
@@ -215,6 +255,14 @@ $$\text{Attr}_n = \text{Base} + k \times \sqrt{n}$$
 标准计算流程：
 
 $$\text{最终属性} = (\text{基础值} + \text{固定加成}) \times (1 + \text{百分比加成}) \times \text{特殊乘区}$$
+
+<!-- formula-chart:attribute-bonus-order -->
+<figure class="formula-chart" data-formulas="12">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/attribute-bonus-order.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-attribute-bonus-order" aria-label="打开大图：属性加成顺序是一条流水线">
+    <img src="assets/formula-charts/chapter2/attribute-bonus-order.svg" alt="基础值、固定加成、百分比和特殊乘区逐步计算最终属性" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-attribute-bonus-order"><span>公式图解</span>示例：基础100、固定20、百分比50%、特殊乘区1.2，最终为216。</figcaption>
+</figure>
 
 **详细拆解**：
 
@@ -293,6 +341,14 @@ $$\text{Cost}_n = \text{Base} \times (1.5)^{\lfloor n/5 \rfloor}$$
 - 每周重置副本
 - 赛季重置机制
 
+<!-- formula-chart:enhancement-investment -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="13,14,14A">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/enhancement-investment.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-enhancement-investment" title="交互图表：强化越深：成功率下降、成本跳涨、收益过线减半；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-enhancement-investment"><span>公式图解</span>P0=100%、lambda=0.12、基础成本100、软上限100；均为教学参数。<a class="formula-chart__open" href="assets/formula-charts/chapter2/enhancement-investment.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ## 2.4 战力评分算法与误导性
 
 战力（Battle Power/Combat Power）是将角色复杂属性简化为单一数值的评估系统。虽然广泛应用于各类游戏，但战力系统存在根本性的局限。理解其设计原理和固有缺陷，对于构建更准确的玩家实力评估体系至关重要。
@@ -304,6 +360,14 @@ $$\text{Cost}_n = \text{Base} \times (1.5)^{\lfloor n/5 \rfloor}$$
 最基础的战力计算采用属性加权求和：
 
 $$\text{CP} = \sum_{i} w_i \times \text{Attr}_i$$
+
+<!-- formula-chart:weighted-power -->
+<figure class="formula-chart" data-formulas="15">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/weighted-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-weighted-power" aria-label="打开大图：加权战力是一张贡献账单">
+    <img src="assets/formula-charts/chapter2/weighted-power.svg" alt="多项属性按权重换算后的战力贡献堆叠条" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-weighted-power"><span>公式图解</span>使用正文典型权重和示例属性；每块长度表示战力贡献而非原始属性。</figcaption>
+</figure>
 
 其中 $w_i$ 为各属性的权重系数。
 
@@ -376,6 +440,14 @@ $$\text{CP}_{bonus} = \sqrt{\text{ATK} \times \text{CritRate} \times \text{CritD
 采用期望值计算：
 $$\text{特效战力} = \text{触发概率} \times \text{效果价值} \times \text{适用频率}$$
 
+<!-- formula-chart:synergy-effect-power -->
+<figure class="formula-chart" data-formulas="16,17">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/synergy-effect-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-synergy-effect-power" aria-label="打开大图：协同和特效需要单独估值">
+    <img src="assets/formula-charts/chapter2/synergy-effect-power.svg" alt="暴击协同热力图与特效期望战力的概率频率网格" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-synergy-effect-power"><span>公式图解</span>暴击率按0–1、暴伤按总倍率输入；特效频率按每分钟次数输入。</figcaption>
+</figure>
+
 ### 2.4.2 战力的实际意义
 
 #### 战力与实战偏差分析
@@ -436,6 +508,14 @@ $$\text{实际战斗力} = \text{战力} \times \text{职业系数} \times \text
 **复合匹配算法**：
 $$\text{匹配分} = 0.4 \times \text{战力分} + 0.3 \times \text{段位分} + 0.2 \times \text{胜率分} + 0.1 \times \text{近期表现}$$
 
+<!-- formula-chart:combat-match-score -->
+<figure class="formula-chart" data-formulas="18,19">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/combat-match-score.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-combat-match-score" aria-label="打开大图：实战修正与匹配评分解决不同问题">
+    <img src="assets/formula-charts/chapter2/combat-match-score.svg" alt="战力依次乘无量纲实战系数与复合匹配分贡献的双面板" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-combat-match-score"><span>公式图解</span>实战示例100×0.9×1.2×0.8=86.4；匹配四项先统一成0–100分。</figcaption>
+</figure>
+
 ### 2.4.3 战力膨胀控制
 
 #### 膨胀机制与控制
@@ -469,6 +549,14 @@ $$\text{匹配分} = 0.4 \times \text{战力分} + 0.3 \times \text{段位分} +
    警戒线：>15%/月
    ```
 
+<!-- formula-chart:power-compression -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="20A,20">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/power-compression.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-power-compression" title="交互图表：压缩绝对大数，再看相对位置；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-power-compression"><span>公式图解</span>旧战力必须大于0；相对战力以服务器平均值为10000。<a class="formula-chart__open" href="assets/formula-charts/chapter2/power-compression.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ## 2.5 转生/突破系统的数值设计
 
 转生和突破系统是延长游戏生命周期的重要机制。它们在玩家达到常规上限后提供新的成长路径，创造循环追求的动力。合理的转生/突破设计能在保持平衡的同时给予玩家持续的成就感。
@@ -501,6 +589,14 @@ $$\text{匹配分} = 0.4 \times \text{战力分} + 0.3 \times \text{段位分} +
 突破后的成长曲线发生质变：
 
 $$\text{Attr}_{突破后} = \text{Attr}_{基础} \times (1 + 0.2 \times \text{突破次数}) \times (1 + 0.01 \times \text{超出等级})$$
+
+<!-- formula-chart:breakthrough-attribute -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="21">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/breakthrough-attribute.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-breakthrough-attribute" title="交互图表：突破次数和超出等级是两个乘区；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-breakthrough-attribute"><span>公式图解</span>基础属性归一为100；对比0–5次突破、超出0–20级。<a class="formula-chart__open" href="assets/formula-charts/chapter2/breakthrough-attribute.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 **属性解锁机制**：
 ```
@@ -575,6 +671,14 @@ $$\text{总收益}_n = \sum_{i=1}^{n} \text{基础收益} \times (1 + 0.1 \times
 
 $$\text{经验获取} = \text{基础经验} \times (1 + 0.5 \times \text{转生次数})$$
 
+<!-- formula-chart:rebirth-loop -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="22,23,24">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/rebirth-loop.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-rebirth-loop" title="交互图表：转生把阶梯点数、累积收益和经验加速串成循环；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-rebirth-loop"><span>公式图解</span>成就点设为0、基础收益100；经验倍率严格按原式且不加上限。<a class="formula-chart__open" href="assets/formula-charts/chapter2/rebirth-loop.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 **阶段目标设置**：
 ```
 转生阶段              建议周期    核心目标
@@ -602,6 +706,14 @@ $$\text{经验获取} = \text{基础经验} \times (1 + 0.5 \times \text{转生�
 
 **指数增长模型**：
 $$\text{材料需求}_n = \text{基础需求} \times 2^{(n-1)}$$
+
+<!-- formula-chart:material-demand -->
+<figure class="formula-chart" data-formulas="25">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/material-demand.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-material-demand" aria-label="打开大图：每次翻倍很快变成材料墙">
+    <img src="assets/formula-charts/chapter2/material-demand.svg" alt="第1到第8次突破的指数材料需求柱状图" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-material-demand"><span>公式图解</span>基础需求=20；每次需求是上一次的2倍。</figcaption>
+</figure>
 
 **实际消耗表**：
 ```
@@ -680,6 +792,14 @@ $$\text{属性差异} = \text{种族值差} \times 2 + \text{努力值差}/4 + \
 
 在100级时，252点努力值可提供63点属性，相当于31.5的种族值差距。
 
+<!-- formula-chart:pokemon-stats -->
+<figure class="formula-chart" data-formulas="26,27,28">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/pokemon-stats.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-pokemon-stats" aria-label="打开大图：宝可梦属性由哪些数值共同组成">
+    <img src="assets/formula-charts/chapter2/pokemon-stats.svg" alt="非HP、HP属性随等级变化及差异来源分解" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-pokemon-stats"><span>公式图解</span>示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。</figcaption>
+</figure>
+
 #### 经济系统整合
 
 **努力值药剂定价**（以剑盾为例）：
@@ -749,6 +869,14 @@ $$\text{攻击力} = \text{基础攻击} \times (1 + \text{等级系数}) + \tex
 **原石（付费货币）加速**：
 $$\text{原石投入} = \text{体力需求} \times \frac{160原石}{180体力} \times \text{刷新次数}$$
 
+<!-- formula-chart:genshin-investment -->
+<figure class="formula-chart" data-formulas="29,30">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/genshin-investment.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-genshin-investment" aria-label="打开大图：突破收益与体力成本必须用同一口径">
+    <img src="assets/formula-charts/chapter2/genshin-investment.svg" alt="等级系数和突破加成的攻击构成与原石换体力流程" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-genshin-investment"><span>公式图解</span>攻击图使用教学系数；原石图把总需求和单次刷新分开列单位。</figcaption>
+</figure>
+
 平均一个角色从1级到90级10/10/10天赋需要：
 - 纯肝路线：45天
 - 适度充值：20天（每日50原石刷体力）
@@ -789,6 +917,14 @@ $$\text{EXP}_n = 1000 \times n^{2.2} \times (1 + 0.03 \times (n-30))_{n>30}$$
 **指数膨胀公式**：
 $$\text{属性}_{版本n} = \text{属性}_{基础} \times 3^n$$
 
+<!-- formula-chart:mmo-growth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="31,32">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/mmo-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-mmo-growth" title="交互图表：MMO后段经验和版本属性都在加速；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-mmo-growth"><span>公式图解</span>经验图假设30级前条件乘区为1；版本n从0开始计算。<a class="formula-chart__open" href="assets/formula-charts/chapter2/mmo-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 每个版本属性翻3倍，导致数值失控。
 
 #### 等级压缩方案（9.0暗影国度）
@@ -806,6 +942,14 @@ DPS：10万             DPS：1万
 $$\text{新等级} = \left\lceil \frac{\text{旧等级}}{120} \times 50 \right\rceil$$
 
 $$\text{新属性} = \text{旧属性}^{0.3} \times k$$
+
+<!-- formula-chart:level-stat-squish -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="33,34">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/level-stat-squish.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-level-stat-squish" title="交互图表：压等级和压属性不是同一种映射；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-level-stat-squish"><span>公式图解</span>等级范围1–120；属性图取k=100作为可见的教学标定。<a class="formula-chart__open" href="assets/formula-charts/chapter2/level-stat-squish.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 其中k为调整系数，保证相对强度不变。
 
@@ -852,6 +996,14 @@ $$E_n = f(\text{等级}, \text{阶段}, \text{目标时长})$$
 **属性成长模型**决定了角色能力的实际提升。关键在于平衡线性成长（可预测性）与非线性要素（惊喜感）：
 
 $$\text{最终属性} = \text{基础成长} + \text{突破加成} + \text{装备贡献} + \text{系统加成}$$
+
+<!-- formula-chart:chapter-growth-map -->
+<figure class="formula-chart" data-formulas="35,36">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/chapter-growth-map.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-chapter-growth-map" aria-label="打开大图：从节奏目标到最终属性的成长地图">
+    <img src="assets/formula-charts/chapter2/chapter-growth-map.svg" alt="经验函数输入输出与最终属性来源的组合框图" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-chapter-growth-map"><span>公式图解</span>这是概念关系图，不为占位函数虚构数值曲线。</figcaption>
+</figure>
 
 多维度成长创造深度，但需要控制复杂度避免玩家困惑。
 
@@ -955,6 +1107,14 @@ if PVP_Mode:
 - 等级差6-10：需要双方确认
 - 等级差>10：禁止匹配
 
+<!-- formula-chart:level-gap-control -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="37,38">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/level-gap-control.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-level-gap-control" title="交互图表：等级碾压会放大，伤害钳制把它关进护栏；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-level-gap-control"><span>公式图解</span>无约束示例k=0.02、n=4；等级差正值代表攻击者等级更高。<a class="formula-chart__open" href="assets/formula-charts/chapter2/level-gap-control.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 2.8.2 成长断层
 
 **问题表现**：
@@ -972,6 +1132,14 @@ if PVP_Mode:
 **识别方法**：
 监控每级的平均停留时间，当：
 $$\frac{T_n}{T_{n-1}} > 1.5$$
+
+<!-- formula-chart:growth-cliff -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="39">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/growth-cliff.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-growth-cliff" title="交互图表：相邻停留时间超过1.5倍就报警；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-growth-cliff"><span>公式图解</span>示例停留时间按分钟；T使用同一玩家群体的中位数。<a class="formula-chart__open" href="assets/formula-charts/chapter2/growth-cliff.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 时，说明存在潜在断层。
 
 **预防措施**：
@@ -1026,6 +1194,14 @@ $$\text{属性} = \text{上限} \times (1 - e^{-k \times \text{等级}})$$
 - 伤害显示：造成最大生命值的15%伤害
 - 属性显示：攻击力（服务器前20%）
 
+<!-- formula-chart:inflation-control -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="40,41">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/inflation-control.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-inflation-control" title="交互图表：先量月度通胀，再用饱和曲线控制长期上限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-inflation-control"><span>公式图解</span>通胀使用同一cohort；饱和示例上限1000、半程等级10。<a class="formula-chart__open" href="assets/formula-charts/chapter2/inflation-control.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
+
 ### 2.8.4 养成线过于单一
 
 **问题表现**：
@@ -1053,6 +1229,14 @@ $$\text{属性} = \text{上限} \times (1 - e^{-k \times \text{等级}})$$
 3. **动态平衡调整**：
 $$\text{加成系数} = \frac{1}{1 + 0.1 \times \text{选择率}}$$
 热门选择自动削弱，冷门选择获得加强。
+
+<!-- formula-chart:choice-rate-suppression -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="42">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/choice-rate-suppression.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-choice-rate-suppression" title="交互图表：选择率单位会决定公式是在微调还是重锤；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-choice-rate-suppression"><span>公式图解</span>正文公式按0–100个百分点画主线，同时用0–1比例作对照。<a class="formula-chart__open" href="assets/formula-charts/chapter2/choice-rate-suppression.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ### 2.8.5 新手曲线过陡
 
@@ -1109,6 +1293,14 @@ if consecutive_success > 5:
 
 **节奏控制公式**：
 $$\text{下次奖励时间} = T_{base} \times (1 + 0.1 \times \sqrt{\text{当前等级}})$$
+
+<!-- formula-chart:reward-cadence -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="43">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/reward-cadence.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-reward-cadence" title="交互图表：等级越高，奖励间隔按根号慢慢拉长；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-reward-cadence"><span>公式图解</span>对比Tbase=5、15、30分钟；横轴等级1–100。<a class="formula-chart__open" href="assets/formula-charts/chapter2/reward-cadence.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 
 ### 2.8.7 数值黑盒
 
@@ -1193,6 +1385,14 @@ $$CP = ATK \times 1.0 + DEF \times 0.8 + HP \times 0.1 + CritRate \times 2000 + 
 - 总战力：7300
 
 该公式确保早期角色约1000-5000战力，后期可达50000-100000。
+
+<!-- formula-chart:exercise-weighted-power -->
+<figure class="formula-chart" data-formulas="44">
+  <a class="formula-chart__link" href="assets/formula-charts/chapter2/exercise-weighted-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-exercise-weighted-power" aria-label="打开大图：练习答案的7300战力从哪里来">
+    <img src="assets/formula-charts/chapter2/exercise-weighted-power.svg" alt="五维属性在练习角色战力中的贡献堆叠条" width="960" height="680" loading="lazy" decoding="async">
+  </a>
+  <figcaption id="formula-chart-caption-exercise-weighted-power"><span>公式图解</span>暴击率按0.30、暴伤按1.50代入；使用答案给出的角色数值。</figcaption>
+</figure>
 </details>
 
 #### 题目4：突破材料规划
@@ -1253,6 +1453,14 @@ $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$
 战力显示为服务器排名百分比，而非绝对数值。
 
 这种设计可以保证数值增长始终在可控范围内。
+
+<!-- formula-chart:exercise-log-growth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="45">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-log-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-log-growth" title="交互图表：对数增长很慢，但并不等于有上限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-log-growth"><span>公式图解</span>严格按答案原式计算，并用更长等级范围检验‘不会通胀’的说法。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-log-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
 
 #### 题目6：动态平衡的多路线成长
@@ -1292,6 +1500,14 @@ $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$
 $$\text{路线加成} = 1 + \frac{0.3}{\text{选择率} + 0.5}$$
 
 当某路线选择率过高时，自动降低其加成。每周根据数据更新一次。
+
+<!-- formula-chart:exercise-route-balance -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="46">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-route-balance.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-route-balance" title="交互图表：冷门路线加成高，热门路线却没有被削弱；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-route-balance"><span>公式图解</span>选择率按0–1输入；0%时1.6倍，100%时仍为1.2倍。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-route-balance.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
 
 #### 题目7：转生系统收益模型
@@ -1334,6 +1550,14 @@ PVP中转生差距压缩：
 $$\text{实际差距} = \sqrt{\text{转生差}} \times 10\%$$
 
 这样10转vs新手，属性差距控制在31.6%以内。
+
+<!-- formula-chart:exercise-rebirth -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="47,48,49">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-rebirth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-rebirth" title="交互图表：转生收益的追求、衰减与差距控制；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-rebirth"><span>公式图解</span>转生次数画到80以暴露负继承；转生差只接受非负值。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-rebirth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
 
 #### 题目8：成长系统问题诊断

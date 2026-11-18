@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="2,3,4,5" data-interactive-tooltips="true">
+  <title id="title">伤害成长与属性配比</title>
+  <desc id="desc">伤害成长与属性配比；前三式比较攻击成长；多属性式独立展示。参数：前三式比较攻击成长；多属性式独立展示。公式2·线性伤害：100+0.8×攻击，攻击每增加100，伤害增加80；公式3·对数伤害：100+50ln(1+攻击/100)，边际收益递减；攻击必须大于−100；公式4·复合伤害：100+0.6攻击+30√攻击，攻击2500时两项成长各1500；此前根号项主导，此后线性项主导；公式5·多属性伤害：基础×(1+主/250)(1+副/500)×暴击，暴击期望=1+暴率×(暴伤−1)。怎么看：前三式比较攻击成长；多属性式独立展示。关键点：攻击2500：线性项=根号项=1500；主250、副500 → 伤害500。一句话结论：攻击每增加100，伤害增加80；边际收益递减；攻击必须大于−100；攻击2500时两项成长各1500；此前根号项主导，此后线性项主导；暴击期望=1+暴率×(暴伤−1)</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 04</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">伤害成长与属性配比</text>
+  <rect x="714" y="28" width="204" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="816" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 2 · 3 · 4 · 5</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">前三式比较攻击成长；多属性式独立展示</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="2" data-series="line">
+  <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 2 · 线性伤害 ：100+0.8×攻击</text>
+  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">攻击每增加100，伤害增加80</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="3" data-series="line">
+  <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="154" x2="529" y2="154" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="7 4"/>
+  <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 3 · 对数伤害 ：100+50ln(1+攻击/100)</text>
+  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">边际收益递减；攻击必须大于−100</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="4" data-series="line">
+  <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="192" x2="102" y2="192" stroke="#00A6A6" stroke-width="3.5"/>
+  <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 4 · 复合伤害 ：100+0.6攻击+30√攻击</text>
+  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">攻击2500时两项成长各1500；此前根号项主导，此后线性项主导</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="5" data-series="heatmap">
+  <rect x="485" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <rect x="497" y="184" width="30" height="16" rx="4" fill="#E6A817" opacity="0.9"/>
+  <text x="537" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 5 · 多属性伤害 ：基础×(1+主/250)(1+副/500)×暴击</text>
+  <text x="537" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">暴击期望=1+暴率×(暴伤−1)</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">同攻击范围比较三种成长</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1670</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">3340</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="公式2">
+  <polyline points="134,462.85 142.4,460.275 150.8,457.701 159.2,455.126 167.6,452.551 176,449.976 184.4,447.401 192.8,444.826 201.2,442.251 209.6,439.677 218,437.102 226.4,434.527 234.8,431.952 243.2,429.377 251.6,426.802 260,424.228 268.4,421.653 276.8,419.078 285.2,416.503 293.6,413.928 302,411.353 310.4,408.778 318.8,406.204 327.2,403.629 335.6,401.054 344,398.479 352.4,395.904 360.8,393.329 369.2,390.754 377.6,388.18 386,385.605 394.4,383.03 402.8,380.455 411.2,377.88 419.6,375.305 428,372.731 436.4,370.156 444.8,367.581 453.2,365.006 461.6,362.431 470,359.856" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式2</text>
+  <g data-role="line-series" data-series-name="公式3">
+  <polyline points="134,462.85 142.4,461.6 150.8,460.762 159.2,460.131 167.6,459.625 176,459.202 184.4,458.838 192.8,458.52 201.2,458.237 209.6,457.982 218,457.75 226.4,457.537 234.8,457.34 243.2,457.157 251.6,456.987 260,456.827 268.4,456.676 276.8,456.534 285.2,456.399 293.6,456.271 302,456.149 310.4,456.032 318.8,455.921 327.2,455.814 335.6,455.711 344,455.613 352.4,455.518 360.8,455.426 369.2,455.337 377.6,455.252 386,455.169 394.4,455.089 402.8,455.011 411.2,454.936 419.6,454.862 428,454.791 436.4,454.721 444.8,454.654 453.2,454.588 461.6,454.524 470,454.461" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+  </g>
+  <line x1="178" y1="280" x2="198" y2="280" stroke="#F16B5B" stroke-width="2.6" stroke-dasharray="7 4"/>
+  <text x="204" y="284" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">公式3</text>
+  <g data-role="line-series" data-series-name="公式4">
+  <polyline points="134,462.85 142.4,448.706 150.8,441.715 159.2,435.902 167.6,430.699 176,425.884 184.4,421.346 192.8,417.018 201.2,412.856 209.6,408.829 218,404.916 226.4,401.1 234.8,397.368 243.2,393.709 251.6,390.115 260,386.58 268.4,383.098 276.8,379.663 285.2,376.272 293.6,372.921 302,369.607 310.4,366.327 318.8,363.078 327.2,359.86 335.6,356.669 344,353.504 352.4,350.363 360.8,347.246 369.2,344.15 377.6,341.075 386,338.02 394.4,334.983 402.8,331.963 411.2,328.961 419.6,325.975 428,323.004 436.4,320.048 444.8,317.106 453.2,314.177 461.6,311.262 470,308.359" fill="none" stroke="#00A6A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="246" y1="280" x2="266" y2="280" stroke="#00A6A6" stroke-width="2.6"/>
+  <text x="272" y="284" font-size="10" font-weight="700" fill="#006B6B" text-anchor="start" data-role="series-label">公式4</text>
+  <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="470" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">2500</text>
+  <text x="470" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">攻击力</text>
+  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">伤害</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="攻击2500：线性项=根号项=1500">
+  <circle cx="470" cy="308.359" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="470" cy="308.359" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="470" cy="308.359" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="116" y="317" width="202" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="126" y="337" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">攻击2500：线性项=根号项=</text>
+  <text x="126" y="353" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">1500</text>
+  </g>
+  </g>
+  <g data-section="heatmap-panel" data-formula-number="5" data-series-color="#E6A817">
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="266" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式5 · 基础100；暴率25%；暴伤2倍</text>
+  <text x="504" y="285" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start">副属性</text>
+  <rect x="548" y="290" width="103.333" height="57.333" rx="3" fill="#EFF7FC"/>
+  <text x="600.667" y="322.667" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">125</text>
+  <rect x="653.333" y="290" width="103.333" height="57.333" rx="3" fill="#EDE7CE"/>
+  <text x="706" y="322.667" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">250</text>
+  <rect x="758.667" y="290" width="103.333" height="57.333" rx="3" fill="#EBD7A0"/>
+  <text x="811.333" y="322.667" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">375</text>
+  <rect x="548" y="349.333" width="103.333" height="57.333" rx="3" fill="#EEEFE5"/>
+  <text x="600.667" y="382" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">188</text>
+  <rect x="653.333" y="349.333" width="103.333" height="57.333" rx="3" fill="#EBD7A0"/>
+  <text x="706" y="382" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">375</text>
+  <rect x="758.667" y="349.333" width="103.333" height="57.333" rx="3" fill="#E9C05C"/>
+  <text x="811.333" y="382" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">562</text>
+  <rect x="548" y="408.667" width="103.333" height="57.333" rx="3" fill="#EDE7CE"/>
+  <text x="600.667" y="441.333" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">250</text>
+  <rect x="653.333" y="408.667" width="103.333" height="57.333" rx="3" fill="#EAC873"/>
+  <text x="706" y="441.333" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">500</text>
+  <rect x="758.667" y="408.667" width="103.333" height="57.333" rx="3" fill="#E6A817"/>
+  <text x="811.333" y="441.333" font-size="10" font-weight="700" fill="#07111F" text-anchor="middle">750</text>
+  <text x="600.667" y="478" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">0</text>
+  <text x="706" y="478" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">250</text>
+  <text x="811.333" y="478" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">500</text>
+  <text x="543" y="322.667" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end">0</text>
+  <text x="543" y="382" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end">250</text>
+  <text x="543" y="441.333" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end">500</text>
+  <text x="866" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">主属性</text>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="主250、副500 → 伤害500">
+  <circle cx="733" cy="454.333" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="733" cy="454.333" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="733" cy="454.333" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="660" y="325" width="190" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="670" y="345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">主250、副500 → 伤害</text>
+  <text x="670" y="361" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">500</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">前三式比较攻击成长；多属性式独立展示</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">攻击每增加100，伤害增加80；边际收益递减；攻击必须大于−100；攻击2500时两项成长各1500；此前根号项主导</text>
+  <text x="58" y="661" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">，此后线性项主导；暴击期望=1+暴率×(暴伤−1)</text>
+  </g>
+</svg>

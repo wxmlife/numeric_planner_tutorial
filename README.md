@@ -1,0 +1,41 @@
+# 游戏数值策划完全教程
+
+覆盖战斗、成长、装备、技能、经济、商业化及数值工具链的 17 章中文教程，包含练习题、折叠答案、公式图解与参数调控实验。
+
+- [在线阅读](https://wxmlife.github.io/numeric_planner_tutorial/)
+- [教程目录](index.md)
+- [第五章：游戏经济系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter5.html)
+
+本项目基于 [zsc/numeric_planner_tutorial](https://github.com/zsc/numeric_planner_tutorial)，保留原项目历史，并加入第一至第五章的公式图解与交互学习内容。
+
+## 本地阅读
+
+在项目根目录运行：
+
+```bash
+python3 -m http.server 8000 --directory html
+```
+
+然后打开 <http://localhost:8000/>。公式渲染使用 jsDelivr 上的 MathJax，需要网络连接；图表与调参实验使用项目内的资源。
+
+## 项目结构
+
+- `index.md`、`chapter*.md`：教程源稿。
+- `html/`：可直接发布的网站，入口为 `html/index.html`。
+- `assets/formula-charts/`：供 Markdown 引用的图表。
+- `tools/`：图表与实验室生成工具。
+- `tests/`：数值、资源同步及浏览器交互检查。
+
+## 发布与更新
+
+GitHub Pages 由 [发布工作流](.github/workflows/pages.yml) 部署。每次推送到 `main`，先运行 Python 检查，再发布 `html/`；也可在 GitHub 的 Actions 页面手动运行。
+
+在仓库的 **Settings → Pages → Build and deployment** 中选择 **GitHub Actions**。只修改 Markdown 不会自动转换网页，更新教程时需要同时更新相应 HTML；修改图表生成器后需要重新生成资源并提交。
+
+本地运行检查：
+
+```bash
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+浏览器检查还需要安装 Playwright 与 Chromium，之后可运行 `tests/` 下的 `*_browser.cjs` 脚本。

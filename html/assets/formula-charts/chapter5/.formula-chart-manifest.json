@@ -1,0 +1,22 @@
+{
+  "generated": [
+    "adaptive-tax-controller.svg",
+    "adaptive-tax-inputs.svg",
+    "auction-fee.svg",
+    "consumption-balance.svg",
+    "currency-value-anchors.svg",
+    "economy-control.svg",
+    "equipment-trade-binding.svg",
+    "inflation-monitoring.svg",
+    "merit-cap.svg",
+    "production-growth.svg",
+    "recycling-reward.svg",
+    "rmt-risk-score.svg",
+    "season-conversion.svg",
+    "season-rewards.svg",
+    "token-price-supply.svg",
+    "token-sustainability.svg",
+    "token-value-return.svg",
+    "transaction-tax.svg"
+  ]
+}
