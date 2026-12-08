@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="" data-interactive-tooltips="true">
+  <title id="title">练习6.1：平均与长尾一起看</title>
+  <desc id="desc">独立抽取p=2%，无保底；核对50抽均值、100抽成功率和200抽未成功率。；平均50抽；100抽内成功86.74%；200抽仍未成功1.76%。。参数：独立抽取p=2%，无保底；核对50抽均值、100抽成功率和200抽未成功率。。。怎么看：左图沿横轴读累计成功率；右图把仍未成功的人单独放大看。。关键点：100人中平均仍约13人没出SSR。一句话结论：平均50抽；100抽内成功86.74%；200抽仍未成功1.76%。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 06</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">练习6.1：平均与长尾一起看</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">习题 6.1</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">独立抽取p=2%，无保底；核对50抽均值、100抽成功率和200抽未成功率。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="132" font-size="12" font-weight="750" fill="#14213D" text-anchor="start">先看题目：参数、规则和答案在同一张图里</text>
+  <text x="902" y="132" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <rect x="58" y="146" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#DDE5EE"/>
+  <text x="72" y="177" font-size="13" font-weight="700" fill="#14213D" text-anchor="start">答案核对 ：E=50；F(100)=86.74%；S(200)=1.76%</text>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">100抽不是人人都会成功</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">100</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="累计成功率">
+  <polyline points="134,468 135.68,464.56 137.36,461.189 139.04,457.885 140.72,454.647 142.4,451.474 144.08,448.365 145.76,445.318 147.44,442.331 149.12,439.405 150.8,436.537 152.48,433.726 154.16,430.971 155.84,428.272 157.52,425.626 159.2,423.034 160.88,420.493 162.56,418.003 164.24,415.563 165.92,413.172 167.6,410.829 169.28,408.532 170.96,406.281 172.64,404.076 174.32,401.914 176,399.796 177.68,397.72 179.36,395.686 181.04,393.692 182.72,391.738 184.4,389.823 186.08,387.947 187.76,386.108 189.44,384.306 191.12,382.54 192.8,380.809 194.48,379.113 196.16,377.45 197.84,375.821 199.52,374.225 201.2,372.66 202.88,371.127 204.56,369.625 206.24,368.152 207.92,366.709 209.6,365.295 211.28,363.909 212.96,362.551 214.64,361.22 216.32,359.915 218,358.637 219.68,357.384 221.36,356.157 223.04,354.954 224.72,353.775 226.4,352.619 228.08,351.487 229.76,350.377 231.44,349.289 233.12,348.224 234.8,347.179 236.48,346.156 238.16,345.152 239.84,344.169 241.52,343.206 243.2,342.262 244.88,341.337 246.56,340.43 248.24,339.541 249.92,338.67 251.6,337.817 253.28,336.981 254.96,336.161 256.64,335.358 258.32,334.571 260,333.799 261.68,333.043 263.36,332.302 265.04,331.576 266.72,330.865 268.4,330.168 270.08,329.484 271.76,328.815 273.44,328.158 275.12,327.515 276.8,326.885 278.48,326.267 280.16,325.662 281.84,325.069 283.52,324.487 285.2,323.917 286.88,323.359 288.56,322.812 290.24,322.276 291.92,321.75 293.6,321.235 295.28,320.73 296.96,320.236 298.64,319.751 300.32,319.276 302,318.811 303.68,318.354 305.36,317.907 307.04,317.469 308.72,317.04 310.4,316.619 312.08,316.207 313.76,315.802 315.44,315.406 317.12,315.018 318.8,314.638 320.48,314.265 322.16,313.9 323.84,313.542 325.52,313.191 327.2,312.847 328.88,312.51 330.56,312.18 332.24,311.856 333.92,311.539 335.6,311.229 337.28,310.924 338.96,310.625 340.64,310.333 342.32,310.046 344,309.765 345.68,309.49 347.36,309.22 349.04,308.956 350.72,308.697 352.4,308.443 354.08,308.194 355.76,307.95 357.44,307.711 359.12,307.477 360.8,307.247 362.48,307.022 364.16,306.802 365.84,306.586 367.52,306.374 369.2,306.167 370.88,305.963 372.56,305.764 374.24,305.569 375.92,305.377 377.6,305.19 379.28,305.006 380.96,304.826 382.64,304.649 384.32,304.476 386,304.307 387.68,304.141 389.36,303.978 391.04,303.818 392.72,303.662 394.4,303.509 396.08,303.359 397.76,303.211 399.44,303.067 401.12,302.926 402.8,302.787 404.48,302.652 406.16,302.519 407.84,302.388 409.52,302.26 411.2,302.135 412.88,302.013 414.56,301.892 416.24,301.774 417.92,301.659 419.6,301.546 421.28,301.435 422.96,301.326 424.64,301.22 426.32,301.115 428,301.013 429.68,300.913 431.36,300.814 433.04,300.718 434.72,300.624 436.4,300.531 438.08,300.441 439.76,300.352 441.44,300.265 443.12,300.18 444.8,300.096 446.48,300.014 448.16,299.934 449.84,299.855 451.52,299.778 453.2,299.702 454.88,299.628 456.56,299.556 458.24,299.485 459.92,299.415 461.6,299.347 463.28,299.28 464.96,299.214 466.64,299.15 468.32,299.087 470,299.025" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="11" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">累计成功率</text>
+  <text x="134" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="470" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">200</text>
+  <text x="470" y="499" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">累计抽数n</text>
+  <text x="138" y="308" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">成功概率%</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">仍未成功的玩家占比%</text>
+  <line x1="524" y1="474" x2="866" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <g data-role="bar-mark" data-label="100抽后" data-value="13.26">
+  <rect x="556.49" y="299" width="106.02" height="175" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="13.26">
+  <rect x="588" y="284" width="43" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="609.5" y="295" font-size="11" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">13.26</text>
+  </g>
+  <text x="609.5" y="486" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">100抽后</text>
+  </g>
+  <g data-role="bar-mark" data-label="200抽后" data-value="1.76">
+  <rect x="727.49" y="450.772" width="106.02" height="23.228" rx="3" fill="#F16B5B"/>
+  <g data-role="bar-value-label" data-value="1.76">
+  <rect x="762.5" y="435.772" width="36" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="780.5" y="446.772" font-size="11" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">1.76</text>
+  </g>
+  <text x="780.5" y="486" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">200抽后</text>
+  </g>
+  <text x="866" y="498" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">对照方案</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="100人中平均仍约13人没出SSR">
+  <circle cx="302" cy="318.811" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="302" cy="318.811" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="302" cy="318.811" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="155" y="320" width="190" height="46" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="165" y="340" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">100人中平均仍约13人没出</text>
+  <text x="165" y="356" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">SSR</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图沿横轴读累计成功率；右图把仍未成功的人单独放大看。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">平均50抽；100抽内成功86.74%；200抽仍未成功1.76%。</text>
+  </g>
+</svg>

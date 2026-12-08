@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="1" data-interactive-tooltips="true">
+  <title id="title">每次2%，为什么有人很久不中</title>
+  <desc id="desc">独立抽取，p=2%；左图看第一次，右图看累计。；100抽内成功率约86.74%；平均50抽，仍有约13.26%的人100抽全失败。。参数：独立抽取，p=2%；左图看第一次，右图看累计。。公式1·首次成功概率：P(X=k)=(1−p)^(k−1)p，先失败k−1次，再在第k次成功；不是累计概率。怎么看：左图横轴是第一次成功的抽数；右图向上读截至该抽已有多少人成功。。关键点：100抽：约86.74%已成功。一句话结论：100抽内成功率约86.74%；平均50抽，仍有约13.26%的人100抽全失败。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 06</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">每次2%，为什么有人很久不中</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 1</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">独立抽取，p=2%；左图看第一次，右图看累计。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="1" data-series="line">
+  <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 1 · 首次成功概率 ：P(X=k)=(1−p)^(k−1)p</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">先失败k−1次，再在第k次成功；不是累计概率</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式1 · 第k抽才首次成功</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">1.2</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">2.4</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="首次成功">
+  <polyline points="134,324.667 135.688,327.533 137.377,330.343 139.065,333.096 140.754,335.794 142.442,338.438 144.131,341.029 145.819,343.569 147.508,346.057 149.196,348.496 150.884,350.886 152.573,353.229 154.261,355.524 155.95,357.773 157.638,359.978 159.327,362.138 161.015,364.256 162.704,366.331 164.392,368.364 166.08,370.357 167.769,372.31 169.457,374.223 171.146,376.099 172.834,377.937 174.523,379.738 176.211,381.503 177.899,383.233 179.588,384.929 181.276,386.59 182.965,388.218 184.653,389.814 186.342,391.378 188.03,392.91 189.719,394.412 191.407,395.884 193.095,397.326 194.784,398.739 196.472,400.125 198.161,401.482 199.849,402.813 201.538,404.116 203.226,405.394 204.915,406.646 206.603,407.873 208.291,409.076 209.98,410.254 211.668,411.409 213.357,412.541 215.045,413.65 216.734,414.737 218.422,415.802 220.111,416.846 221.799,417.869 223.487,418.872 225.176,419.855 226.864,420.817 228.553,421.761 230.241,422.686 231.93,423.592 233.618,424.48 235.307,425.351 236.995,426.204 238.683,427.04 240.372,427.859 242.06,428.662 243.749,429.448 245.437,430.219 247.126,430.975 248.814,431.716 250.503,432.441 252.191,433.152 253.879,433.849 255.568,434.532 257.256,435.202 258.945,435.858 260.633,436.501 262.322,437.131 264.01,437.748 265.698,438.353 267.387,438.946 269.075,439.527 270.764,440.096 272.452,440.655 274.141,441.201 275.829,441.737 277.518,442.263 279.206,442.777 280.894,443.282 282.583,443.776 284.271,444.261 285.96,444.735 287.648,445.201 289.337,445.657 291.025,446.104 292.714,446.542 294.402,446.971 296.09,447.391 297.779,447.803 299.467,448.207 301.156,448.603 302.844,448.991 304.533,449.371 306.221,449.744 307.91,450.109 309.598,450.467 311.286,450.818 312.975,451.161 314.663,451.498 316.352,451.828 318.04,452.151 319.729,452.468 321.417,452.779 323.106,453.083 324.794,453.382 326.482,453.674 328.171,453.961 329.859,454.241 331.548,454.517 333.236,454.786 334.925,455.051 336.613,455.31 338.302,455.563 339.99,455.812 341.678,456.056 343.367,456.295 345.055,456.529 346.744,456.758 348.432,456.983 350.121,457.203 351.809,457.419 353.497,457.631 355.186,457.838 356.874,458.042 358.563,458.241 360.251,458.436 361.94,458.627 363.628,458.815 365.317,458.998 367.005,459.178 368.693,459.355 370.382,459.528 372.07,459.697 373.759,459.863 375.447,460.026 377.136,460.185 378.824,460.342 380.513,460.495 382.201,460.645 383.889,460.792 385.578,460.936 387.266,461.078 388.955,461.216 390.643,461.352 392.332,461.485 394.02,461.615 395.709,461.743 397.397,461.868 399.085,461.99 400.774,462.111 402.462,462.228 404.151,462.344 405.839,462.457 407.528,462.568 409.216,462.676 410.905,462.783 412.593,462.887 414.281,462.99 415.97,463.09 417.658,463.188 419.347,463.284 421.035,463.379 422.724,463.471 424.412,463.562 426.101,463.65 427.789,463.737 429.477,463.823 431.166,463.906 432.854,463.988 434.543,464.068 436.231,464.147 437.92,464.224 439.608,464.299 441.296,464.373 442.985,464.446 444.673,464.517 446.362,464.587 448.05,464.655 449.739,464.722 451.427,464.787 453.116,464.852 454.804,464.915 456.492,464.976 458.181,465.037 459.869,465.096 461.558,465.154 463.246,465.211 464.935,465.267 466.623,465.322 468.312,465.375 470,465.428" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="11" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">首次成功</text>
+  <text x="134" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">200</text>
+  <text x="470" y="499" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">第k抽</text>
+  <text x="138" y="308" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">概率%</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">由公式1累加 · 截至n抽已成功</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">100</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="累计成功">
+  <polyline points="528,468 529.68,464.56 531.36,461.189 533.04,457.885 534.72,454.647 536.4,451.474 538.08,448.365 539.76,445.318 541.44,442.331 543.12,439.405 544.8,436.537 546.48,433.726 548.16,430.971 549.84,428.272 551.52,425.626 553.2,423.034 554.88,420.493 556.56,418.003 558.24,415.563 559.92,413.172 561.6,410.829 563.28,408.532 564.96,406.281 566.64,404.076 568.32,401.914 570,399.796 571.68,397.72 573.36,395.686 575.04,393.692 576.72,391.738 578.4,389.823 580.08,387.947 581.76,386.108 583.44,384.306 585.12,382.54 586.8,380.809 588.48,379.113 590.16,377.45 591.84,375.821 593.52,374.225 595.2,372.66 596.88,371.127 598.56,369.625 600.24,368.152 601.92,366.709 603.6,365.295 605.28,363.909 606.96,362.551 608.64,361.22 610.32,359.915 612,358.637 613.68,357.384 615.36,356.157 617.04,354.954 618.72,353.775 620.4,352.619 622.08,351.487 623.76,350.377 625.44,349.289 627.12,348.224 628.8,347.179 630.48,346.156 632.16,345.152 633.84,344.169 635.52,343.206 637.2,342.262 638.88,341.337 640.56,340.43 642.24,339.541 643.92,338.67 645.6,337.817 647.28,336.981 648.96,336.161 650.64,335.358 652.32,334.571 654,333.799 655.68,333.043 657.36,332.302 659.04,331.576 660.72,330.865 662.4,330.168 664.08,329.484 665.76,328.815 667.44,328.158 669.12,327.515 670.8,326.885 672.48,326.267 674.16,325.662 675.84,325.069 677.52,324.487 679.2,323.917 680.88,323.359 682.56,322.812 684.24,322.276 685.92,321.75 687.6,321.235 689.28,320.73 690.96,320.236 692.64,319.751 694.32,319.276 696,318.811 697.68,318.354 699.36,317.907 701.04,317.469 702.72,317.04 704.4,316.619 706.08,316.207 707.76,315.802 709.44,315.406 711.12,315.018 712.8,314.638 714.48,314.265 716.16,313.9 717.84,313.542 719.52,313.191 721.2,312.847 722.88,312.51 724.56,312.18 726.24,311.856 727.92,311.539 729.6,311.229 731.28,310.924 732.96,310.625 734.64,310.333 736.32,310.046 738,309.765 739.68,309.49 741.36,309.22 743.04,308.956 744.72,308.697 746.4,308.443 748.08,308.194 749.76,307.95 751.44,307.711 753.12,307.477 754.8,307.247 756.48,307.022 758.16,306.802 759.84,306.586 761.52,306.374 763.2,306.167 764.88,305.963 766.56,305.764 768.24,305.569 769.92,305.377 771.6,305.19 773.28,305.006 774.96,304.826 776.64,304.649 778.32,304.476 780,304.307 781.68,304.141 783.36,303.978 785.04,303.818 786.72,303.662 788.4,303.509 790.08,303.359 791.76,303.211 793.44,303.067 795.12,302.926 796.8,302.787 798.48,302.652 800.16,302.519 801.84,302.388 803.52,302.26 805.2,302.135 806.88,302.013 808.56,301.892 810.24,301.774 811.92,301.659 813.6,301.546 815.28,301.435 816.96,301.326 818.64,301.22 820.32,301.115 822,301.013 823.68,300.913 825.36,300.814 827.04,300.718 828.72,300.624 830.4,300.531 832.08,300.441 833.76,300.352 835.44,300.265 837.12,300.18 838.8,300.096 840.48,300.014 842.16,299.934 843.84,299.855 845.52,299.778 847.2,299.702 848.88,299.628 850.56,299.556 852.24,299.485 853.92,299.415 855.6,299.347 857.28,299.28 858.96,299.214 860.64,299.15 862.32,299.087 864,299.025" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="11" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">累计成功</text>
+  <text x="528" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">0</text>
+  <text x="864" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">200</text>
+  <text x="864" y="499" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">累计抽数n</text>
+  <text x="532" y="308" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">累计概率%</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="100抽：约86.74%已成功">
+  <circle cx="696" cy="318.811" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="696" cy="318.811" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="696" cy="318.811" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="549" y="320" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="559" y="340" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">100抽：约86.74%已成功</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">左图横轴是第一次成功的抽数；右图向上读截至该抽已有多少人成功。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">100抽内成功率约86.74%；平均50抽，仍有约13.26%的人100抽全失败。</text>
+  </g>
+</svg>

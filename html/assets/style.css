@@ -975,6 +975,12 @@ blockquote {
     height: 1150px;
 }
 
+/* Chapter 6 keeps a readable static lesson when scripts are unavailable.
+   Its content measurement replaces this fallback after the lab loads. */
+.probability-tuning-lab .curve-tuning-lab__frame {
+    height: 1200px;
+}
+
 .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
     height: 990px;
 }
@@ -1026,6 +1032,10 @@ blockquote {
         height: 1900px;
     }
 
+    .probability-tuning-lab .curve-tuning-lab__frame {
+        height: 2300px;
+    }
+
     .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
         height: 1900px;
     }
@@ -1048,6 +1058,10 @@ blockquote {
 
     .economy-tuning-lab .curve-tuning-lab__frame {
         height: 1900px;
+    }
+
+    .probability-tuning-lab .curve-tuning-lab__frame {
+        height: 2300px;
     }
 
     .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {

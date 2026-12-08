@@ -79,7 +79,7 @@ function assert(condition, message) {
 
 async function inspectViewport(page, chapterUrl, width, height, expectedFigureCount) {
     await page.setViewportSize({ width, height });
-    await page.goto(chapterUrl, { waitUntil: 'domcontentloaded' });
+    await openChapterForChartChecks(page, chapterUrl);
     await page.waitForSelector('.formula-chart');
     await page.waitForFunction((figureCount) => {
         const figures = [...document.querySelectorAll('.formula-chart')];
@@ -190,6 +190,17 @@ async function inspectViewport(page, chapterUrl, width, height, expectedFigureCo
             scrollWidth: document.documentElement.scrollWidth,
         };
     });
+}
+
+async function openChapterForChartChecks(page, chapterUrl) {
+    await page.goto(chapterUrl, { waitUntil: 'domcontentloaded' });
+    if (new URL(chapterUrl).pathname.endsWith('/chapter6.html')) {
+        // Answer figures are intentionally collapsed in the lesson. Open
+        // them for the geometry pass; integration tests protect the default.
+        await page.locator('article details').evaluateAll((answers) => {
+            answers.forEach((answer) => { answer.open = true; });
+        });
+    }
 }
 
 async function inspectStandaloneSvg(page, svgUrl) {
@@ -836,6 +847,31 @@ const chapterScenarios = [
             'transaction-tax.svg': 1,
         },
     },
+    {
+        key: 'chapter6',
+        pageName: 'chapter6.html',
+        assetSubdir: 'chapter6',
+        figureCount: 22,
+        frameCount: 22,
+        imageCount: 0,
+        firstGraphic: 'iframe',
+        noXAxis: null,
+        xAxisCounts: null,
+        touchSvg: 'soft-pity-hazard.svg',
+        checkAllEmbeddedGeometry: true,
+        strictTooltipTextCollisions: true,
+        strictMarkerTextCollisions: true,
+        minimumFontSize: 11,
+        interactiveCounts: Object.fromEntries([
+            'geometric-first-success', 'prd-hazard-reset', 'hard-pity-effective-rate',
+            'soft-pity-hazard', 'carryover-future-choice', 'weighted-drop-pool',
+            'rarity-power-law', 'smart-loot-normalization', 'expected-wait-comparison',
+            'spread-and-quantiles', 'luck-score-proxy', 'summary-geometric',
+            'summary-prd', 'summary-hard-pity', 'target-up-guarantee',
+            'exercise-6-1', 'exercise-6-2', 'exercise-6-3', 'exercise-6-4',
+            'exercise-6-5', 'exercise-6-6', 'exercise-6-7',
+        ].map((slug) => [`${slug}.svg`, 1])),
+    },
 ];
 
 async function verifyChapterScenario(browser, baseUrl, scenario) {
@@ -907,7 +943,7 @@ async function verifyChapterScenario(browser, baseUrl, scenario) {
         assert(result.viewBox === '0 0 960 680', `${prefix}/${svgName} has viewBox ${result.viewBox}`);
         assert(result.role === 'img', `${prefix}/${svgName} has role ${result.role}`);
         assert(result.textCount >= 12, `${prefix}/${svgName} has too little standalone explanation`);
-        assert(result.minFontSize >= 10, `${prefix}/${svgName} uses ${result.minFontSize}px text`);
+        assert(result.minFontSize >= (scenario.minimumFontSize || 10), `${prefix}/${svgName} uses ${result.minFontSize}px text`);
         assert(result.outOfBounds.length === 0, `${prefix}/${svgName} has out-of-bounds text: ${JSON.stringify(result.outOfBounds)}`);
         if (scenario.xAxisCounts !== null) {
             assert(

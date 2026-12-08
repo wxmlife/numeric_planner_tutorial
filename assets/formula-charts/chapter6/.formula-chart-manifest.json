@@ -1,0 +1,26 @@
+{
+  "generated": [
+    "carryover-future-choice.svg",
+    "exercise-6-1.svg",
+    "exercise-6-2.svg",
+    "exercise-6-3.svg",
+    "exercise-6-4.svg",
+    "exercise-6-5.svg",
+    "exercise-6-6.svg",
+    "exercise-6-7.svg",
+    "expected-wait-comparison.svg",
+    "geometric-first-success.svg",
+    "hard-pity-effective-rate.svg",
+    "luck-score-proxy.svg",
+    "prd-hazard-reset.svg",
+    "rarity-power-law.svg",
+    "smart-loot-normalization.svg",
+    "soft-pity-hazard.svg",
+    "spread-and-quantiles.svg",
+    "summary-geometric.svg",
+    "summary-hard-pity.svg",
+    "summary-prd.svg",
+    "target-up-guarantee.svg",
+    "weighted-drop-pool.svg"
+  ]
+}

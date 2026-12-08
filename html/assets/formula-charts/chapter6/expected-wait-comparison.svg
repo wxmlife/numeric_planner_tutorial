@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="11,12" data-interactive-tooltips="true">
+  <title id="title">平均等待与保底上限是两回事</title>
+  <desc id="desc">左图无保底；右图固定p=1%，比较20到160抽硬保底。；p=1%、N=90时平均59.53抽；无保底平均100抽，且没有确定的最大等待。。参数：左图无保底；右图固定p=1%，比较20到160抽硬保底。。公式11·无保底平均等待：E[X]=1/p，平均50抽不代表每个人在第50抽前都能获得；公式12·硬保底平均等待：E=Σk·P(X=k)，第N抽的概率质量包含此前全部失败的玩家。怎么看：纵轴都是平均抽数；硬保底线只限制最坏情况，不要求所有人抽满。。关键点：90是最多，59.53才是平均。一句话结论：p=1%、N=90时平均59.53抽；无保底平均100抽，且没有确定的最大等待。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 06</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">平均等待与保底上限是两回事</text>
+  <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 11 · 12</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">左图无保底；右图固定p=1%，比较20到160抽硬保底。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <g data-section="formula-guide" data-formula-number="11" data-series="line">
+  <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 11 · 无保底平均等待 ：E[X]=1/p</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">平均50抽不代表每个人在第50抽前都能获得</text>
+  </g>
+  <g data-section="formula-guide" data-formula-number="12" data-series="line">
+  <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <line x1="495" y1="158" x2="529" y2="158" stroke="#F16B5B" stroke-width="3.5"/>
+  <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 12 · 硬保底平均等待 ：E=Σk·P(X=k)</text>
+  <text x="537" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">第N抽的概率质量包含此前全部失败的玩家</text>
+  </g>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="110" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式11 · 独立抽取，没有保底</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="471" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="134" y1="382" x2="470" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="385" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">60</text>
+  <line x1="134" y1="296" x2="470" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="129" y="299" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">120</text>
+  <line x1="134" y1="468" x2="470" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="无保底平均等待">
+  <polyline points="134,324.667 142.4,350.993 150.8,369.149 159.2,382.428 167.6,392.561 176,400.549 184.4,407.007 192.8,412.337 201.2,416.81 209.6,420.617 218,423.897 226.4,426.753 234.8,429.261 243.2,431.482 251.6,433.462 260,435.238 268.4,436.841 276.8,438.294 285.2,439.617 293.6,440.828 302,441.939 310.4,442.964 318.8,443.91 327.2,444.788 335.6,445.604 344,446.365 352.4,447.075 360.8,447.741 369.2,448.365 377.6,448.952 386,449.505 394.4,450.027 402.8,450.52 411.2,450.987 419.6,451.43 428,451.85 436.4,452.249 444.8,452.629 453.2,452.991 461.6,453.337 470,453.667" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
+  <text x="136" y="284" font-size="11" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">无保底平均等待</text>
+  <text x="134" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
+  <text x="470" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">10</text>
+  <text x="470" y="499" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">基础概率 / %</text>
+  <text x="138" y="308" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">平均抽数</text>
+  <rect x="494" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
+  <text x="504" y="264" font-size="11" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">公式12 · 基础概率固定1%</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="471" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
+  <line x1="528" y1="382" x2="864" y2="382" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="385" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">47.98</text>
+  <line x1="528" y1="296" x2="864" y2="296" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="523" y="299" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">95.97</text>
+  <line x1="528" y1="468" x2="864" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <line x1="528" y1="296" x2="528" y2="468" stroke="#14213D" stroke-width="1.2"/>
+  <g data-role="line-series" data-series-name="含保底平均等待">
+  <polyline points="528,435.364 530.4,433.898 532.8,432.447 535.2,431.01 537.6,429.587 540,428.179 542.4,426.785 544.8,425.405 547.2,424.039 549.6,422.686 552,421.347 554.4,420.021 556.8,418.709 559.2,417.409 561.6,416.123 564,414.849 566.4,413.589 568.8,412.34 571.2,411.105 573.6,409.881 576,408.67 578.4,407.471 580.8,406.284 583.2,405.109 585.6,403.946 588,402.794 590.4,401.654 592.8,400.525 595.2,399.407 597.6,398.301 600,397.206 602.4,396.121 604.8,395.048 607.2,393.985 609.6,392.933 612,391.891 614.4,390.86 616.8,389.839 619.2,388.829 621.6,387.828 624,386.837 626.4,385.857 628.8,384.886 631.2,383.925 633.6,382.973 636,382.031 638.4,381.099 640.8,380.175 643.2,379.261 645.6,378.356 648,377.461 650.4,376.574 652.8,375.696 655.2,374.826 657.6,373.966 660,373.114 662.4,372.27 664.8,371.435 667.2,370.609 669.6,369.79 672,368.98 674.4,368.178 676.8,367.384 679.2,366.598 681.6,365.82 684,365.049 686.4,364.286 688.8,363.531 691.2,362.784 693.6,362.044 696,361.311 698.4,360.585 700.8,359.867 703.2,359.156 705.6,358.453 708,357.756 710.4,357.066 712.8,356.383 715.2,355.707 717.6,355.037 720,354.375 722.4,353.719 724.8,353.069 727.2,352.426 729.6,351.79 732,351.16 734.4,350.536 736.8,349.918 739.2,349.307 741.6,348.701 744,348.102 746.4,347.509 748.8,346.921 751.2,346.34 753.6,345.764 756,345.194 758.4,344.63 760.8,344.071 763.2,343.518 765.6,342.971 768,342.429 770.4,341.892 772.8,341.361 775.2,340.835 777.6,340.315 780,339.799 782.4,339.289 784.8,338.784 787.2,338.284 789.6,337.788 792,337.298 794.4,336.813 796.8,336.333 799.2,335.857 801.6,335.386 804,334.92 806.4,334.458 808.8,334.002 811.2,333.549 813.6,333.101 816,332.658 818.4,332.219 820.8,331.785 823.2,331.355 825.6,330.929 828,330.507 830.4,330.09 832.8,329.677 835.2,329.268 837.6,328.863 840,328.462 842.4,328.065 844.8,327.672 847.2,327.283 849.6,326.898 852,326.517 854.4,326.139 856.8,325.765 859.2,325.395 861.6,325.029 864,324.667" fill="none" stroke="#F16B5B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <line x1="504" y1="280" x2="524" y2="280" stroke="#F16B5B" stroke-width="2.6"/>
+  <text x="530" y="284" font-size="11" font-weight="700" fill="#A9362B" text-anchor="start" data-role="series-label">含保底平均等待</text>
+  <text x="528" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">20</text>
+  <text x="864" y="481" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">160</text>
+  <text x="864" y="499" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">硬保底N / 抽</text>
+  <text x="532" y="308" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">平均抽数</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="90是最多，59.53才是平均">
+  <circle cx="696" cy="361.311" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="696" cy="361.311" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="696" cy="361.311" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="549" y="320" width="202" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="559" y="340" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">90是最多，59.53才是平均</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">纵轴都是平均抽数；硬保底线只限制最坏情况，不要求所有人抽满。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">p=1%、N=90时平均59.53抽；无保底平均100抽，且没有确定的最大等待。</text>
+  </g>
+</svg>
