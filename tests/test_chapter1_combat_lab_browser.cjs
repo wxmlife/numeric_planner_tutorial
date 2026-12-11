@@ -61,26 +61,27 @@ async function main() {
             for (const mode of modes) {
                 await page.goto(url + '#' + mode);
                 await page.locator(`[data-preset="${mode}"]`).click();
-                assert((await page.locator(`#${mode}-status`).textContent()).startsWith('双重通过'), mode + ' preset');
+                assert((await page.locator(`#${mode}-status`).textContent()).startsWith(mode === 'armor' ? '原题条件通过' : '双重通过'), mode + ' preset');
                 await page.locator(`[data-step="${mode}"]`).click();
                 assert(await page.locator(`#${mode}-history li`).count() === 1, mode + ' first step');
                 await page.locator(`[data-play="${mode}"]`).click();
-                await page.locator(`#${mode} details`).evaluate(element => element.open = true);
+                await page.locator(`#${mode} .history`).evaluate(element => element.open = true);
+                if (mode === 'armor') await page.locator('#armor-math').evaluate(element => element.open = true);
                 const geometry = await page.evaluate(mode => {
                     const section = document.getElementById(mode);
                     return {
                         width:innerWidth, scroll:document.documentElement.scrollWidth,
                         height:document.querySelector('.lab').getBoundingClientRect().height,
                         small:[...section.querySelectorAll('button,input,select')].filter(e => e.getBoundingClientRect().height < 44).length,
-                        font:Math.min(...[...section.querySelectorAll('svg text')].map(e => parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a)),
+                        font:Math.min(...[...section.querySelectorAll('svg text')].filter(e => e.getBoundingClientRect().width > 0).map(e => parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a)),
                         history:section.querySelector('.history ol').clientHeight,
                         meters:section.querySelectorAll('[role="progressbar"]').length
                     };
                 }, mode);
                 assert(geometry.scroll <= width, `${mode}/${width} horizontal overflow: ${JSON.stringify(geometry)}`);
-                assert(geometry.height < 2350, `${mode}/${width} too tall: ${JSON.stringify(geometry)}`);
+                assert(geometry.height < (mode === 'armor' ? 3500 : 2350), `${mode}/${width} too tall: ${JSON.stringify(geometry)}`);
                 assert(geometry.small === 0 && geometry.font >= 11 && geometry.history <= 170 && geometry.meters === 2, `${mode}/${width} readability: ${JSON.stringify(geometry)}`);
-                if (['rotation','diagnosis','equipment'].includes(mode) && [375,1280].includes(width)) await page.screenshot({path:`/tmp/chapter1-lab-${mode}-${width}.png`, fullPage:true});
+                if (['rotation','diagnosis','equipment','armor'].includes(mode) && [320,375,1280].includes(width)) await page.screenshot({path:`/tmp/chapter1-lab-${mode}-${width}.png`, fullPage:true});
             }
         }
 
@@ -93,6 +94,71 @@ async function main() {
         assert((await page.locator('#damage-design-guard').getAttribute('class')).includes('pass'), '8% damage design passes');
         assert((await page.locator('#damage-player-guard').getAttribute('class')).includes('fail'), '8% damage hit count fails');
         assert(await page.locator('#damage-history li').textContent() === '尚无记录', 'parameter change must reset');
+
+        await page.goto(url + '#armor');
+        const setArmor = async (key, value) => page.locator('#armor-' + key).evaluate((element, next) => {
+            element.value = next;
+            element.dispatchEvent(new Event('input', {bubbles:true}));
+        }, value);
+        const duelSnapshot = async () => page.evaluate(() => ({
+            time:CombatLab.state.armor.journey.time,
+            done:CombatLab.state.armor.journey.done,
+            records:CombatLab.state.armor.journey.records.length,
+            player:Number(document.querySelector('#armor-player-health [role="progressbar"]').getAttribute('aria-valuenow')),
+            opponent:Number(document.querySelector('#armor-opponent-health [role="progressbar"]').getAttribute('aria-valuenow')),
+            theory:CombatLab.evaluate('armor', CombatLab.state.armor.values)
+        }));
+        await page.locator('[data-reset="armor"]').click();
+        await page.locator('[data-step="armor"]').click();
+        let duel = await duelSnapshot();
+        assert(duel.time === 1 && duel.player === 2400 && duel.opponent === 2400, 'armor first second must damage both heroes simultaneously');
+        assert((await page.locator('#armor-player-hit').textContent()).includes('600') &&
+            (await page.locator('#armor-opponent-hit').textContent()).includes('600'), 'both heroes expose their damage taken');
+        await page.locator('[data-play="armor"]').click();
+        duel = await duelSnapshot();
+        assert(duel.done && duel.time === 5 && duel.player === 0 && duel.opponent === 0 && duel.theory.winner === 'draw', 'equal armor ends in simultaneous defeat at five seconds');
+
+        for (const [defense, ttk] of [[300, 9], [500, 13]]) {
+            await setArmor('defense', defense);
+            duel = await duelSnapshot();
+            assert(duel.time === 0 && duel.player === 3000 && duel.opponent === 3000, 'armor change resets both heroes');
+            assert(duel.theory.ttk === ttk && duel.theory.enemy_ttk === 5, 'higher defense changes theoretical kill time while enemy attack is fixed');
+            const comparison = await page.locator('#armor-comparison').textContent();
+            assert(comparison.includes('5') && comparison.includes(String(ttk)), 'comparison connects original and increased-defense kill times');
+            await page.locator('[data-play="armor"]').click();
+            duel = await duelSnapshot();
+            assert(duel.done && duel.time === 5 && duel.records === 5 && duel.player === 0 && duel.opponent > 0,
+                'actual duel must stop at player death, before theoretical kill time');
+            compare(duel.opponent, Math.max(0, 3000 - 5 * duel.theory.damage), 'remaining opponent health after player dies');
+            await page.evaluate(() => { const s=CombatLab.state.armor; CombatLab.advance('armor',s.values,s.journey); });
+            assert((await duelSnapshot()).records === 5, 'dead player cannot keep attacking');
+        }
+        await setArmor('defense', 50);
+        await page.locator('[data-play="armor"]').click();
+        duel = await duelSnapshot();
+        assert(duel.time === 4 && duel.player === 600 && duel.opponent === 0 && duel.theory.winner === 'player', 'lower enemy armor permits an actual four-second win');
+        await setArmor('k', 125);
+        await setArmor('defense', 500);
+        duel = await duelSnapshot();
+        assert(duel.theory.ttk === 15 && duel.theory.passed, 'valid K=125 must not be rejected by a hidden 14-hit target');
+        assert((await page.locator('#armor-status').textContent()).startsWith('原题条件通过'), 'original curve constraints, not duel outcome, decide correctness');
+
+        await page.locator('[data-reset="armor"]').click();
+        await page.locator('#armor-animate').click();
+        await page.waitForFunction(() => CombatLab.state.armor.journey.time >= 1);
+        await page.locator('#armor-animate').click();
+        const paused = (await duelSnapshot()).time;
+        await page.waitForTimeout(1200); // More than one full automatic playback interval.
+        assert((await duelSnapshot()).time === paused, 'pause stops automatic duel playback');
+        await page.locator('#armor-animate').click();
+        await setArmor('defense', 300);
+        await page.waitForTimeout(1200);
+        duel = await duelSnapshot();
+        assert(duel.time === 0 && duel.player === 3000 && duel.opponent === 3000, 'changing parameters cancels old playback and resets the duel');
+        await page.locator('[data-step="armor"]').click();
+        await page.locator('#armor-restart').click();
+        duel = await duelSnapshot();
+        assert(duel.time === 0 && await page.locator('#armor-defense').inputValue() === '300', 'restart preserves the selected defense');
 
         await page.goto(url + '#rotation');
         await page.locator('[data-clear]').click();
@@ -175,13 +241,20 @@ async function main() {
                 const frames = p.locator('.combat-tuning-lab iframe');
                 assert(await frames.count() === 8, 'eight embedded labs');
                 for (let i=0;i<8;i++) { await frames.nth(i).scrollIntoViewIfNeeded(); await frames.nth(i).contentFrame().locator('.lab').waitFor(); }
-                if (js) await p.waitForTimeout(200);
+                if (js) {
+                    const armor = p.locator('.combat-tuning-lab[data-mode="armor"] iframe').contentFrame();
+                    await armor.locator('#armor-defense').evaluate(element => { element.value = 500; element.dispatchEvent(new Event('input', {bubbles:true})); });
+                    await armor.locator('[data-play="armor"]').click();
+                    await armor.locator('#armor-math').evaluate(element => element.open = true);
+                    await armor.locator('#armor .history').evaluate(element => element.open = true);
+                    await p.waitForTimeout(200);
+                }
                 const geometry = await p.evaluate(() => [...document.querySelectorAll('.combat-tuning-lab iframe')].map(frame => {
                     const doc=frame.contentDocument,win=frame.contentWindow,style=win.getComputedStyle(doc.body);
                     const mode=doc.getElementById(win.location.hash.slice(1));
-                    return {height:frame.clientHeight,content:doc.querySelector('.lab').getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),
+                    return {mode:mode.id,height:frame.clientHeight,content:doc.querySelector('.lab').getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),
                         width:doc.documentElement.clientWidth,scroll:doc.documentElement.scrollWidth,
-                        font:Math.min(...[...mode.querySelectorAll('svg text')].map(e=>parseFloat(win.getComputedStyle(e).fontSize)*e.getScreenCTM().a))};
+                        font:Math.min(...[...mode.querySelectorAll('svg text')].filter(e=>e.getBoundingClientRect().width>0).map(e=>parseFloat(win.getComputedStyle(e).fontSize)*e.getScreenCTM().a))};
                 }));
                 for (const g of geometry) {
                     assert(g.height+2 >= g.content && g.scroll <= g.width && g.font >= 11, `${width}/${js} embedded clipping/font ${JSON.stringify(g)}`);
@@ -192,7 +265,7 @@ async function main() {
             }
         }
         assert(errors.length === 0, errors.join('\n'));
-        console.log(`Chapter 1 combat lab: ${cases.length} Python/JS cases, eight tasks, keyboard, seeds, PRD reset, rotation replay, 320/375/1280 and no-script checks passed. ` + (process.env.CHAPTER1_LAB_SKIP_EMBEDDED === '1' ? 'Embedded explicitly skipped.' : 'Embedded passed.'));
+        console.log(`Chapter 1 combat lab: ${cases.length} Python/JS cases, eight tasks, two-hero armor duel, theoretical/actual kill time, playback pause/reset, keyboard, seeds, PRD reset, rotation replay, 320/375/1280 and no-script checks passed. ` + (process.env.CHAPTER1_LAB_SKIP_EMBEDDED === '1' ? 'Embedded explicitly skipped.' : 'Embedded passed.'));
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));

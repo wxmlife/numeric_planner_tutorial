@@ -20,7 +20,7 @@ class CombatModelTests(unittest.TestCase):
         self.assertIsNotNone(self.lab, 'Chapter 1 combat lab has not been implemented')
         return self.lab
 
-    def test_every_preset_meets_both_independent_constraints(self):
+    def test_every_preset_meets_its_question_requirements(self):
         lab = self.model()
         self.assertEqual(len(lab.MODES), 8)
         for mode, cfg in lab.CONFIG.items():
@@ -64,14 +64,61 @@ class CombatModelTests(unittest.TestCase):
         self.assertAlmostEqual(r['expected'], 1425.6)
         self.assertEqual(lab.evaluate_mode('weights', {'attack_points': 100})['expected'], 1430)
 
-    def test_armor_range_and_boundary_hit_counts(self):
+    def test_armor_acceptance_uses_only_the_question_constraints(self):
         lab = self.model()
-        r = lab.evaluate_mode('armor', {'k': 125})
-        self.assertTrue(r['design_guard'])
-        self.assertEqual(r['hits'], 15)
-        self.assertFalse(r['player_guard'])
-        self.assertEqual(lab.evaluate_mode('armor', {'k': 150})['hits'], 13)
-        self.assertFalse(lab.evaluate_mode('armor', {'k': 205})['design_guard'])
+        for k in (125, 150, 200):
+            r = lab.evaluate_mode('armor', {'k': k, 'defense': 500})
+            self.assertTrue(r['design_guard'])
+            self.assertTrue(r['passed'])
+        self.assertEqual(lab.evaluate_mode('armor', {'k': 125, 'defense': 500})['hits'], 15)
+        for k in (120, 205, 300):
+            self.assertFalse(lab.evaluate_mode('armor', {'k': k})['passed'])
+
+    def test_armor_equal_heroes_strike_simultaneously_and_draw(self):
+        lab = self.model()
+        r = lab.evaluate_mode('armor', {'k': 150})
+        self.assertEqual(r['defense'], 100)
+        self.assertEqual((r['damage'], r['return_damage']), (600, 600))
+        self.assertEqual((r['ttk'], r['enemy_ttk'], r['duration']), (5, 5, 5))
+        self.assertEqual(r['winner'], 'draw')
+        self.assertEqual([e['time'] for e in r['events']], [1, 2, 3, 4, 5])
+        self.assertEqual((r['events'][-1]['player_hp'], r['events'][-1]['opponent_hp']), (0, 0))
+
+    def test_armor_theoretical_ttk_does_not_continue_after_player_death(self):
+        lab = self.model()
+        for defense, ttk in ((300, 9), (500, 13)):
+            r = lab.evaluate_mode('armor', {'k': 150, 'defense': defense})
+            self.assertEqual(r['ttk'], ttk)
+            self.assertEqual(r['baseline_ttk'], 5)
+            self.assertEqual(r['duration'], 5)
+            self.assertEqual(r['winner'], 'opponent')
+            self.assertEqual(len(r['events']), 5)
+            self.assertEqual(r['events'][-1]['player_hp'], 0)
+            self.assertGreater(r['events'][-1]['opponent_hp'], 0)
+        self.assertEqual([entry['ttk'] for entry in r['comparison']], [5, 9, 13])
+
+    def test_armor_negative_defense_is_vulnerability_and_can_win_earlier(self):
+        lab = self.model()
+        r = lab.evaluate_mode('armor', {'k': 150, 'defense': -100})
+        self.assertAlmostEqual(r['reduction'], -.4)
+        self.assertEqual(r['damage'], 1400)
+        self.assertEqual((r['ttk'], r['enemy_ttk'], r['duration']), (3, 5, 3))
+        self.assertEqual(r['winner'], 'player')
+        self.assertEqual((r['events'][-1]['player_hp'], r['events'][-1]['opponent_hp']), (1200, 0))
+
+    def test_armor_replay_never_leaves_dead_heroes_alive_due_to_rounding(self):
+        lab = self.model()
+        for k in (50, 125, 150, 200, 300):
+            for defense in range(-100, 501, 10):
+                r = lab.evaluate_mode('armor', {'k': k, 'defense': defense})
+                self.assertEqual(len(r['events']), r['duration'])
+                for e in r['events'][:-1]:
+                    self.assertGreater(e['player_hp'], 0)
+                    self.assertGreater(e['opponent_hp'], 0)
+                final = r['events'][-1]
+                self.assertGreaterEqual(final['player_hp'], 0)
+                self.assertGreaterEqual(final['opponent_hp'], 0)
+                self.assertEqual(min(final['player_hp'], final['opponent_hp']), 0)
 
     def test_prd_is_hard_capped_and_calibrated_by_reciprocal_cycle_mean(self):
         lab = self.model()
@@ -137,7 +184,8 @@ class CombatModelTests(unittest.TestCase):
     def test_invalid_parameters_are_rejected(self):
         lab = self.model()
         for mode, values in [('prd', {'c': math.nan, 'rate': 1}), ('damage', {'model': 2, 'floor': 10}),
-                             ('armor', {'k': 0}), ('rotation', {'sequence': ['unknown']})]:
+                             ('armor', {'k': 0}), ('armor', {'k': 150, 'defense': 501}),
+                             ('armor', {'k': 150, 'defense': math.nan}), ('rotation', {'sequence': ['unknown']})]:
             with self.assertRaises(ValueError):
                 lab.evaluate_mode(mode, values)
 

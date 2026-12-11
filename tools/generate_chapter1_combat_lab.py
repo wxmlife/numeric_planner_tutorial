@@ -19,7 +19,9 @@ TEMPLATE_PATH = Path(__file__).with_name('chapter1_combat_lab_template.html')
 
 
 def snapshot(mode: str, r: dict) -> tuple[str, str, str, str]:
-    if mode in ('damage', 'armor'):
+    if mode == 'armor':
+        return '我击败对方的理论时间', f'{r["ttk"]} 秒', '对方击败我的理论时间', f'{r["enemy_ttk"]} 秒'
+    if mode == 'damage':
         return '每击伤害', f'{r["damage"]:.2f}', '理论击杀次数', f'{r["hits"]} 次'
     if mode == 'equipment':
         return '装备A期望伤害', f'{r["expected_a"]:.0f}', '装备B期望伤害', f'{r["expected_b"]:.0f}'
@@ -58,10 +60,15 @@ def plot_data(mode: str, v: dict, r: dict) -> dict:
             dict(label='分配后的期望', points=[[x, (1000 + x) * (1.4 - x * .001)] for x in range(0, 101, 10)]),
             dict(label='原值1300', points=[[0, 1300], [100, 1300]])])
     if mode == 'armor':
-        return dict(x='护甲 A', y='减伤 / %（负数为易伤）', series=[
-            dict(label='当前K的护甲曲线', points=[[a, 100 * a / (v['k'] + abs(a))] for a in range(-100, 501, 10)]),
-            dict(label='50–500护甲下限20%', points=[[50, 20], [500, 20]]),
-            dict(label='50–500护甲上限80%', points=[[50, 80], [500, 80]])])
+        import math
+        points, previous = [], None
+        for armor in range(-100, 501):
+            time = math.ceil(3000 / (1000 * (1 - armor / (v['k'] + abs(armor)))) - 1e-10)
+            if previous is not None:
+                points.append([armor, previous])
+            points.append([armor, time])
+            previous = time
+        return dict(x='对方护甲 A', y='理论击败时间 / 秒', series=[dict(label='我能持续攻击时，需要的时间', points=points)])
     if mode == 'prd':
         return dict(x='本轮尝试次数', y='累计首次触发 / %', series=[
             dict(label='当前PRD＋第8次保底', points=[[0, 0]] + [[n + 1, x * 100] for n, x in enumerate(r['cdf'])]),
@@ -107,7 +114,59 @@ def chart_markup(mode: str, data: dict) -> str:
 {''.join(marks)}<text x="282" y="193" text-anchor="end">{html.escape(data['x'])}</text></svg>'''
 
 
+def armor_reduction_data(k: float) -> dict:
+    return dict(x='护甲 A', y='减伤 / %（负数为易伤）', series=[
+        dict(label='参考答案的减伤曲线', points=[[a, 100 * a / (k + abs(a))] for a in range(-100, 501, 10)]),
+        dict(label='50–500护甲下限20%', points=[[50, 20], [500, 20]]),
+        dict(label='50–500护甲上限80%', points=[[50, 80], [500, 80]])])
+
+
+def _armor_section() -> str:
+    cfg = CONFIG['armor']
+    result = evaluate_mode('armor', cfg['defaults'])
+    data = plot_data('armor', cfg['defaults'], result)
+    controls = []
+    initial_health = '<div class="meter"><div class="meter-label"><span>剩余生命</span><strong>3000 / 3000</strong></div><div class="meter-track" role="progressbar" aria-label="剩余生命" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="3000"><div class="meter-fill" style="width:100%"></div></div></div>'
+    for key, label, low, high, step, unit in cfg['controls']:
+        value = cfg['defaults'][key]
+        controls.append(f'''<div class="control"><label for="armor-{key}">{label}</label><output id="armor-{key}-value" for="armor-{key}">{value} {unit}</output><input disabled id="armor-{key}" type="range" min="{low}" max="{high}" step="{step}" value="{value}"></div>''')
+    return f'''<section class="mode armor-duel" id="armor" aria-labelledby="armor-heading">
+<h2 id="armor-heading">对方防御提高，我还能在倒下前击败他吗？</h2>
+<p class="task">练习5 · 使用参考答案的防御模型，把护甲变化变成一场双英雄对决。</p>
+<div class="duel-controls view"><div class="duel-control-grid">{''.join(controls)}</div>
+<p class="note">先保持 K=150，把对方护甲从100调到300、500；再改K，观察同样护甲在不同设计下能挡多少伤害。K同时作用于双方。</p>
+<div class="duel-presets"><span>对方护甲：</span><button disabled data-defense="100">100 · 原来</button><button disabled data-defense="300">300 · 提高</button><button disabled data-defense="500">500 · 更高</button></div></div>
+<article class="view duel-arena"><h3>两位玩家的英雄，使用同一套战斗规则</h3>
+<p class="note">双方均为生命3000、攻击1000、每秒1次攻击；首次在第1秒同时命中。无暴击、闪避、技能或回血。</p>
+<div class="duel-fighters">
+<div class="duel-hero" id="armor-player"><h3>我的英雄</h3><div class="duel-avatar" aria-hidden="true">我</div><p>护甲 <strong>100</strong> · 固定</p><div id="armor-player-health">{initial_health}</div><p id="armor-player-hit" class="duel-hit">等待交锋</p></div>
+<div class="duel-hero opponent" id="armor-opponent"><h3>对方英雄</h3><div class="duel-avatar" aria-hidden="true">敌</div><p>护甲 <strong id="armor-opponent-defense">100</strong> · 可调</p><div id="armor-opponent-health">{initial_health}</div><p id="armor-opponent-hit" class="duel-hit">等待交锋</p></div>
+</div>
+<p id="armor-journey" class="journey" aria-live="polite">第0秒，双方生命均为3000。启用脚本后可播放对决。</p>
+<div class="duel-playback"><button disabled id="armor-animate">播放对决</button><button disabled data-step="armor">前进1秒</button><button disabled data-play="armor">直接看结果</button><button disabled id="armor-restart">重新对决</button></div>
+<p id="armor-sample-note" class="note">每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。</p>
+<details class="history"><summary>逐秒战斗记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></article>
+<article class="view duel-results"><h3>防御提高，究竟多撑了多久？</h3>
+<p id="armor-comparison" class="duel-comparison">对方护甲100时，我需要5秒；当前护甲100，仍需5秒。</p>
+<div class="stats"><div><span>我击败对方 · 理论所需</span><strong id="armor-primary">{result['ttk']} 秒</strong></div><div><span>对方击败我 · 理论所需</span><strong id="armor-secondary">{result['enemy_ttk']} 秒</strong></div></div>
+<p id="armor-outcome" class="duel-outcome">预计第5秒双方同时倒下，平局。</p>
+<p id="armor-damage-explanation" class="note">K=150、对方护甲100 → 减伤40% → 我的每击伤害600 → 3000÷600=5次，即5秒。</p>
+{chart_markup('armor', data)}<div id="armor-legend" class="legend">━━ 我能持续攻击时，需要的时间</div>
+<p class="note">图里的时间假设我能一直攻击。真实对决中，自己先倒下就无法完成击败。台阶表示必须打完整次数，不能打半次。</p></article>
+<details id="armor-math" class="view duel-math"><summary>对照原题与参考答案：这条曲线怎样才算合格？</summary>
+<p class="formula">公式35 · 护甲减伤 ：R=A/(K+|A|)<br>每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉×1秒。</p>
+{chart_markup('armor-reduction', armor_reduction_data(cfg['defaults']['k']))}<div id="armor-reduction-legend" class="legend"></div>
+<p id="armor-design-guard" class="guard pass">正护甲50–500的减伤在20%–80%内。</p>
+<p class="note">K&gt;0时，该公式支持负护甲易伤；零点减伤为0，左右斜率均为1/K。</p>
+<p class="note">原题只要求曲线条件，125≤K≤200都正确。对决用于观察体验，胜负和击败时间不额外计分。</p>
+</details><p id="armor-status" class="status">原题条件通过：K=150符合125≤K≤200。对决结果不影响本题判断。</p>
+<div class="actions"><button disabled data-preset="armor">载入参考答案 K=150</button><button disabled data-reset="armor">恢复初始对决</button></div>
+<p class="note assumptions">{cfg['note']} 修改参数会重新开始对决。</p></section>'''
+
+
 def _section(mode: str) -> str:
+    if mode == 'armor':
+        return _armor_section()
     cfg = CONFIG[mode]
     result = evaluate_mode(mode, cfg['defaults'])
     a, b, c, d = snapshot(mode, result)
@@ -167,12 +226,13 @@ def simulator_markup(mode: str, *, html_mode: bool = False) -> str:
     if mode not in MODES:
         raise ValueError('unknown mode')
     source = f'assets/formula-charts/chapter1/{ASSET_NAME}#{mode}'
+    caption = '使用题目5的参考公式，观察对方护甲提高后，理论击败时间与实际对决结果怎样变化。' if mode == 'armor' else '先达到题目目标，再逐步体验同一规则下的战斗。'
     return f'''<!-- combat-lab:{mode} -->
 <figure class="curve-tuning-lab combat-tuning-lab" data-mode="{mode}">
   <div class="curve-tuning-lab__viewport">
     <iframe class="curve-tuning-lab__frame" src="{source}" title="第一章互动练习 · {CONFIG[mode]['name']}" loading="lazy"></iframe>
   </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="{source}" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>{caption}<a href="{source}" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
 </figure>
 <!-- /combat-lab:{mode} -->'''
 

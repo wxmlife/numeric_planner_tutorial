@@ -8,6 +8,8 @@
 :root{color-scheme:light;--ink:#14213d;--muted:#536680;--blue:#216bd6;--orange:#a85a00;--teal:#087c76;--line:#d7e2ef;--paper:#fff;--wash:#f4f7fb;--soft:#eaf3ff;--fail:#a6372d;--pass:#086b58}
 *{box-sizing:border-box}html,body{margin:0;min-width:0;background:var(--wash);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}body{padding:16px}.lab{max-width:1120px;margin:auto}h1{font-size:26px;line-height:1.2;margin:4px 0 8px}h2{font-size:20px;margin:12px 0 6px}h3{font-size:16px;margin:0 0 8px}p{line-height:1.55}.eyebrow{color:var(--blue);letter-spacing:.09em;font-size:12px;font-weight:700;margin:0}.lead{font-size:13px;color:var(--muted);margin:0 0 12px}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.tabs a{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--muted);background:var(--paper);font-size:12px;font-weight:700;padding:4px}.tabs a[aria-current="true"]{color:var(--blue);background:var(--soft);border-color:var(--blue)}.mode{display:none}.mode:target{display:block}body:not(:has(.mode:target)) #damage{display:block}.js .mode[hidden]{display:none!important}.js .mode:not([hidden]){display:block}.task{font-size:13px;margin:0 0 12px;color:var(--blue)}.workspace{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:12px;align-items:start}.controls,.view{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;min-width:0}.views{display:grid;gap:12px;min-width:0}.controls{border-top:4px solid var(--blue)}.player{border-top:4px solid var(--teal)}.formula{font-size:12px;line-height:1.6;background:var(--wash);padding:8px;border-radius:8px;margin:4px 0 10px;overflow-wrap:anywhere}.control{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;margin:8px 0}.control label,.control output{font-size:12px;line-height:1.5}.control label{font-weight:650}.control output{color:var(--blue);font-variant-numeric:tabular-nums;text-align:right}.control input,.control select{grid-column:1/-1;display:block;width:100%;min-width:0;min-height:44px;margin:0;accent-color:var(--blue)}.control select{font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:6px;border-radius:6px}button{font:inherit;font-size:12px;font-weight:650;min-height:44px;padding:7px;border:1px solid var(--line);background:var(--soft);color:var(--blue);border-radius:8px;cursor:pointer}button:disabled{color:var(--muted);background:var(--wash);cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #795bd1;outline-offset:2px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.player-actions:has([data-sample]){grid-template-columns:repeat(3,minmax(0,1fr))}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:7px 0 8px}.stats span{display:block;font-size:12px;color:var(--muted)}.stats strong{display:block;font-size:21px;margin-top:3px;font-variant-numeric:tabular-nums}.chart{display:block;width:100%;height:198px}.chart text{font-size:16px;fill:var(--muted)}.chart .axis{stroke:#77869b;stroke-width:1}.chart .grid{stroke:var(--line);stroke-width:1}.series{fill:none;stroke-width:2.5}.series-0{stroke:var(--blue)}.series-1{stroke:var(--orange);stroke-dasharray:6 4}.series-2{stroke:var(--teal);stroke-dasharray:3 3}.legend{display:flex;flex-wrap:wrap;gap:4px 12px}.legend,.note{font-size:12px;color:var(--muted);margin:8px 0;overflow-wrap:anywhere}.legend-0{color:var(--blue)}.legend-1{color:var(--orange)}.legend-2{color:var(--teal)}.guard{font-size:12px;padding:7px 9px;margin:6px 0;border-radius:7px}.guard.pass{background:#e6f5ef;color:var(--pass)}.guard.fail{background:#fff0ed;color:var(--fail)}.guard.pass:before{content:'✓ ';font-weight:800}.guard.fail:before{content:'× ';font-weight:800}.status{font-size:12px;font-weight:700;margin:8px 0 0}.journey{font-size:13px;line-height:1.65;min-height:42px;margin:6px 0 10px}.meters{display:grid;gap:7px}.meter-label{display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:1.45;font-variant-numeric:tabular-nums}.meter-track{height:9px;background:#e7edf4;border-radius:5px;overflow:hidden;margin-top:3px}.meter-fill{height:100%;background:var(--blue)}.meter:nth-child(2) .meter-fill{background:var(--teal)}.history{font-size:12px;color:var(--muted);margin:8px 0}.history summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.history ol{max-height:170px;overflow-y:auto;padding-left:25px;margin:0}.history li{padding:3px 0;line-height:1.45}.assumptions{margin-bottom:0}.sequence{font-size:12px;line-height:1.7;overflow-wrap:anywhere;margin:8px 0}.error{font-size:12px;color:var(--fail);margin:4px 0;min-height:0}.error:empty{display:none}.nojs{font-size:13px;color:var(--muted);padding:8px 0}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 #equipment .meter:nth-child(2) .meter-fill{background:var(--orange)}
+.armor-duel{max-width:960px;margin:auto}.armor-duel>.view{margin-top:12px}.duel-control-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.duel-presets{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px}.duel-presets button[aria-pressed="true"]{background:var(--blue);color:white}.duel-fighters{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:16px}.duel-hero{text-align:center;padding:12px;background:#eff5ff;border-radius:12px;min-width:0}.duel-hero.opponent{background:#fff2ed}.duel-hero p{font-size:12px;margin:7px 0}.duel-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:white;font-size:25px;font-weight:700;margin:12px auto;transition:transform .2s}.opponent .duel-avatar{background:#c15937}.duel-hero.opponent .meter-fill{background:#c15937}.duel-hero .meter-label{display:block;text-align:left}.duel-hero .meter-label strong{display:block;text-align:right}.duel-hero .meter-track{height:13px}.duel-hero .meter-fill{transition:width .25s ease}.duel-hero.is-hit .duel-avatar{transform:translateY(-5px)}.duel-hero.is-dead .duel-avatar{background:#718096}.duel-hit{min-height:20px;color:var(--fail);font-weight:650}.duel-playback{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.duel-playback #armor-animate{background:var(--blue);color:white}.duel-comparison{font-size:16px;font-weight:650;line-height:1.7;margin:8px 0}.duel-outcome{font-size:13px;padding:10px;background:var(--wash);border-left:3px solid var(--orange)}.duel-math summary{font-size:14px;font-weight:650;min-height:44px;cursor:pointer;padding:10px 0;line-height:1.6}.duel-math .formula{margin-top:12px}.armor-duel .stats strong{font-size:26px}.armor-duel .history ol{max-height:130px}.armor-duel .journey{min-height:42px}.armor-duel .assumptions{font-size:11px}
+@media(max-width:600px){.duel-control-grid{grid-template-columns:1fr;gap:0}.duel-fighters{gap:8px}.duel-hero{padding:10px 8px}.duel-playback{grid-template-columns:1fr 1fr}.duel-comparison{font-size:14px}.duel-avatar{width:50px;height:50px}.armor-duel .stats strong{font-size:23px}}
 @media(max-width:760px){body{padding:10px}.workspace{grid-template-columns:1fr}h1{font-size:23px}.controls,.view{padding:12px}.stats strong{font-size:19px}}
 @media(max-width:390px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
@@ -15,8 +17,8 @@
 </head>
 <body>
 <main class="lab">
-<header><p class="eyebrow">COMBAT LAB · CHAPTER 01</p><h1>调好一套规则，亲自打一场</h1><p class="lead">先让数值和玩家要求都通过，再观察同一规则下的伤害、等待与资源。一次幸运结果不代表设计合格。</p></header>
-<nav class="tabs" aria-label="选择战斗练习"><a href="#damage" data-mode="damage">1 伤害与击杀</a><a href="#equipment" data-mode="equipment">2 装备与暴击</a><a href="#cooldown" data-mode="cooldown">3 冷却与DPS</a><a href="#weights" data-mode="weights">4 属性预算</a><a href="#armor" data-mode="armor">5 护甲曲线</a><a href="#prd" data-mode="prd">6 PRD与重置</a><a href="#rotation" data-mode="rotation">7 编排技能循环</a><a href="#diagnosis" data-mode="diagnosis">8 诊断战斗瓶颈</a></nav>
+<header><p class="eyebrow">COMBAT LAB · CHAPTER 01</p><h1>调好一套规则，亲自打一场</h1><p class="lead">从题目里的公式出发，观察参数怎样改变伤害、等待与战斗结果。</p></header>
+<nav class="tabs" aria-label="选择战斗练习"><a href="#damage" data-mode="damage">1 伤害与击杀</a><a href="#equipment" data-mode="equipment">2 装备与暴击</a><a href="#cooldown" data-mode="cooldown">3 冷却与DPS</a><a href="#weights" data-mode="weights">4 属性预算</a><a href="#armor" data-mode="armor">5 护甲曲线与英雄对决</a><a href="#prd" data-mode="prd">6 PRD与重置</a><a href="#rotation" data-mode="rotation">7 编排技能循环</a><a href="#diagnosis" data-mode="diagnosis">8 诊断战斗瓶颈</a></nav>
 <noscript><p class="nojs">当前显示题目原值的静态快照。上方链接可切换练习；调参和回放需要启用JavaScript。</p></noscript>
 <section class="mode" id="damage" aria-labelledby="damage-heading">
 <h2 id="damage-heading">伤害大于零，还要看打几次才能赢</h2><p class="task"><strong>本题目标：</strong>教学挑战：ATK=1000，对手DEF=2000、HP=1000。把每击伤害调到80–120，并在12次命中内击败。</p>
@@ -90,24 +92,42 @@
 <p id="weights-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
 <details class="history"><summary>查看本次完整记录</summary><ol id="weights-history"><li>尚无记录</li></ol></details></article></div></div>
 <p class="note assumptions">每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。 修改参数会清空回放。题目目标均为教学约束。</p></section>
-<section class="mode" id="armor" aria-labelledby="armor-heading">
-<h2 id="armor-heading">调一条平滑曲线，同时检查战斗时长</h2><p class="task"><strong>本题目标：</strong>教学挑战：护甲50–500时减伤保持20%–80%；ATK1000打HP3000、DEF500的对手，最多14次命中。</p>
-<div class="workspace"><aside class="controls"><h3>① 数值策划 · 调参数</h3><p class="formula">减伤 R=A/(K+|A|)；每击伤害=1000×(1−R)；击杀次数=⌈3000/每击伤害⌉</p><div class="control"><label for="armor-k">护甲曲线常数 K</label><output id="armor-k-value" for="armor-k">150 点</output><input disabled id="armor-k" type="range" min="50" max="300" step="5" value="150"></div>
-<div class="actions"><button disabled data-preset="armor">查看可行方案</button><button disabled data-reset="armor">恢复题目原值</button></div></aside>
-<div class="views"><article class="view"><h3>② 看曲线，检查两项要求</h3>
-<div class="stats"><div><span>每击伤害</span><strong id="armor-primary">230.77</strong></div><div><span>理论击杀次数</span><strong id="armor-secondary">13 次</strong></div></div>
-<svg id="armor-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="减伤 / %（负数为易伤）随护甲 A变化">
+<section class="mode armor-duel" id="armor" aria-labelledby="armor-heading">
+<h2 id="armor-heading">对方防御提高，我还能在倒下前击败他吗？</h2>
+<p class="task">练习5 · 使用参考答案的防御模型，把护甲变化变成一场双英雄对决。</p>
+<div class="duel-controls view"><div class="duel-control-grid"><div class="control"><label for="armor-k">护甲曲线常数 K</label><output id="armor-k-value" for="armor-k">150 点</output><input disabled id="armor-k" type="range" min="50" max="300" step="5" value="150"></div><div class="control"><label for="armor-defense">对方英雄护甲</label><output id="armor-defense-value" for="armor-defense">100 点</output><input disabled id="armor-defense" type="range" min="-100" max="500" step="10" value="100"></div></div>
+<p class="note">先保持 K=150，把对方护甲从100调到300、500；再改K，观察同样护甲在不同设计下能挡多少伤害。K同时作用于双方。</p>
+<div class="duel-presets"><span>对方护甲：</span><button disabled data-defense="100">100 · 原来</button><button disabled data-defense="300">300 · 提高</button><button disabled data-defense="500">500 · 更高</button></div></div>
+<article class="view duel-arena"><h3>两位玩家的英雄，使用同一套战斗规则</h3>
+<p class="note">双方均为生命3000、攻击1000、每秒1次攻击；首次在第1秒同时命中。无暴击、闪避、技能或回血。</p>
+<div class="duel-fighters">
+<div class="duel-hero" id="armor-player"><h3>我的英雄</h3><div class="duel-avatar" aria-hidden="true">我</div><p>护甲 <strong>100</strong> · 固定</p><div id="armor-player-health"><div class="meter"><div class="meter-label"><span>剩余生命</span><strong>3000 / 3000</strong></div><div class="meter-track" role="progressbar" aria-label="剩余生命" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="3000"><div class="meter-fill" style="width:100%"></div></div></div></div><p id="armor-player-hit" class="duel-hit">等待交锋</p></div>
+<div class="duel-hero opponent" id="armor-opponent"><h3>对方英雄</h3><div class="duel-avatar" aria-hidden="true">敌</div><p>护甲 <strong id="armor-opponent-defense">100</strong> · 可调</p><div id="armor-opponent-health"><div class="meter"><div class="meter-label"><span>剩余生命</span><strong>3000 / 3000</strong></div><div class="meter-track" role="progressbar" aria-label="剩余生命" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="3000"><div class="meter-fill" style="width:100%"></div></div></div></div><p id="armor-opponent-hit" class="duel-hit">等待交锋</p></div>
+</div>
+<p id="armor-journey" class="journey" aria-live="polite">第0秒，双方生命均为3000。启用脚本后可播放对决。</p>
+<div class="duel-playback"><button disabled id="armor-animate">播放对决</button><button disabled data-step="armor">前进1秒</button><button disabled data-play="armor">直接看结果</button><button disabled id="armor-restart">重新对决</button></div>
+<p id="armor-sample-note" class="note">每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。</p>
+<details class="history"><summary>逐秒战斗记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></article>
+<article class="view duel-results"><h3>防御提高，究竟多撑了多久？</h3>
+<p id="armor-comparison" class="duel-comparison">对方护甲100时，我需要5秒；当前护甲100，仍需5秒。</p>
+<div class="stats"><div><span>我击败对方 · 理论所需</span><strong id="armor-primary">5 秒</strong></div><div><span>对方击败我 · 理论所需</span><strong id="armor-secondary">5 秒</strong></div></div>
+<p id="armor-outcome" class="duel-outcome">预计第5秒双方同时倒下，平局。</p>
+<p id="armor-damage-explanation" class="note">K=150、对方护甲100 → 减伤40% → 我的每击伤害600 → 3000÷600=5次，即5秒。</p>
+<svg id="armor-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="理论击败时间 / 秒随对方护甲 A变化">
+<text x="3" y="19">理论击败时间 / 秒</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,123.23 47.39,123.23 47.39,123.23 47.78,123.23 47.78,123.23 48.17,123.23 48.17,123.23 48.57,123.23 48.57,123.23 48.96,123.23 48.96,123.23 49.35,123.23 49.35,123.23 49.74,123.23 49.74,123.23 50.13,123.23 50.13,123.23 50.52,123.23 50.52,123.23 50.92,123.23 50.92,123.23 51.31,123.23 51.31,123.23 51.70,123.23 51.70,123.23 52.09,123.23 52.09,123.23 52.48,123.23 52.48,123.23 52.88,123.23 52.88,123.23 53.27,123.23 53.27,123.23 53.66,123.23 53.66,123.23 54.05,123.23 54.05,123.23 54.44,123.23 54.44,123.23 54.83,123.23 54.83,123.23 55.23,123.23 55.23,123.23 55.62,123.23 55.62,123.23 56.01,123.23 56.01,123.23 56.40,123.23 56.40,123.23 56.79,123.23 56.79,123.23 57.18,123.23 57.18,123.23 57.58,123.23 57.58,123.23 57.97,123.23 57.97,123.23 58.36,123.23 58.36,123.23 58.75,123.23 58.75,123.23 59.14,123.23 59.14,123.23 59.53,123.23 59.53,123.23 59.92,123.23 59.92,123.23 60.32,123.23 60.32,123.23 60.71,123.23 60.71,123.23 61.10,123.23 61.10,123.23 61.49,123.23 61.49,123.23 61.88,123.23 61.88,123.23 62.27,123.23 62.27,123.23 62.67,123.23 62.67,123.23 63.06,123.23 63.06,123.23 63.45,123.23 63.45,123.23 63.84,123.23 63.84,123.23 64.23,123.23 64.23,123.23 64.62,123.23 64.62,123.23 65.02,123.23 65.02,123.23 65.41,123.23 65.41,123.23 65.80,123.23 65.80,123.23 66.19,123.23 66.19,123.23 66.58,123.23 66.58,123.23 66.97,123.23 66.97,123.23 67.37,123.23 67.37,123.23 67.76,123.23 67.76,123.23 68.15,123.23 68.15,123.23 68.54,123.23 68.54,123.23 68.93,123.23 68.93,123.23 69.33,123.23 69.33,123.23 69.72,123.23 69.72,123.23 70.11,123.23 70.11,123.23 70.50,123.23 70.50,123.23 70.89,123.23 70.89,123.23 71.28,123.23 71.28,123.23 71.67,123.23 71.67,123.23 72.07,123.23 72.07,123.23 72.46,123.23 72.46,123.23 72.85,123.23 72.85,123.23 73.24,123.23 73.24,123.23 73.63,123.23 73.63,123.23 74.03,123.23 74.03,123.23 74.42,123.23 74.42,123.23 74.81,123.23 74.81,123.23 75.20,123.23 75.20,123.23 75.59,123.23 75.59,123.23 75.98,123.23 75.98,123.23 76.38,123.23 76.38,123.23 76.77,123.23 76.77,123.23 77.16,123.23 77.16,123.23 77.55,123.23 77.55,123.23 77.94,123.23 77.94,123.23 78.33,123.23 78.33,123.23 78.72,123.23 78.72,123.23 79.12,123.23 79.12,123.23 79.51,123.23 79.51,123.23 79.90,123.23 79.90,123.23 80.29,123.23 80.29,123.23 80.68,123.23 80.68,123.23 81.08,123.23 81.08,123.23 81.47,123.23 81.47,123.23 81.86,123.23 81.86,123.23 82.25,123.23 82.25,123.23 82.64,123.23 82.64,123.23 83.03,123.23 83.03,123.23 83.42,123.23 83.42,123.23 83.82,123.23 83.82,123.23 84.21,123.23 84.21,123.23 84.60,123.23 84.60,123.23 84.99,123.23 84.99,123.23 85.38,123.23 85.38,123.23 85.78,123.23 85.78,123.23 86.17,123.23 86.17,123.23 86.56,123.23 86.56,114.31 86.95,114.31 86.95,114.31 87.34,114.31 87.34,114.31 87.73,114.31 87.73,114.31 88.12,114.31 88.12,114.31 88.52,114.31 88.52,114.31 88.91,114.31 88.91,114.31 89.30,114.31 89.30,114.31 89.69,114.31 89.69,114.31 90.08,114.31 90.08,114.31 90.47,114.31 90.47,114.31 90.87,114.31 90.87,114.31 91.26,114.31 91.26,114.31 91.65,114.31 91.65,114.31 92.04,114.31 92.04,114.31 92.43,114.31 92.43,114.31 92.83,114.31 92.83,114.31 93.22,114.31 93.22,114.31 93.61,114.31 93.61,114.31 94.00,114.31 94.00,114.31 94.39,114.31 94.39,114.31 94.78,114.31 94.78,114.31 95.17,114.31 95.17,114.31 95.57,114.31 95.57,114.31 95.96,114.31 95.96,114.31 96.35,114.31 96.35,114.31 96.74,114.31 96.74,114.31 97.13,114.31 97.13,114.31 97.53,114.31 97.53,114.31 97.92,114.31 97.92,114.31 98.31,114.31 98.31,114.31 98.70,114.31 98.70,114.31 99.09,114.31 99.09,114.31 99.48,114.31 99.48,114.31 99.88,114.31 99.88,114.31 100.27,114.31 100.27,114.31 100.66,114.31 100.66,114.31 101.05,114.31 101.05,114.31 101.44,114.31 101.44,114.31 101.83,114.31 101.83,114.31 102.22,114.31 102.22,114.31 102.62,114.31 102.62,114.31 103.01,114.31 103.01,114.31 103.40,114.31 103.40,114.31 103.79,114.31 103.79,114.31 104.18,114.31 104.18,114.31 104.58,114.31 104.58,114.31 104.97,114.31 104.97,114.31 105.36,114.31 105.36,114.31 105.75,114.31 105.75,114.31 106.14,114.31 106.14,105.38 106.53,105.38 106.53,105.38 106.92,105.38 106.92,105.38 107.32,105.38 107.32,105.38 107.71,105.38 107.71,105.38 108.10,105.38 108.10,105.38 108.49,105.38 108.49,105.38 108.88,105.38 108.88,105.38 109.28,105.38 109.28,105.38 109.67,105.38 109.67,105.38 110.06,105.38 110.06,105.38 110.45,105.38 110.45,105.38 110.84,105.38 110.84,105.38 111.23,105.38 111.23,105.38 111.62,105.38 111.62,105.38 112.02,105.38 112.02,105.38 112.41,105.38 112.41,105.38 112.80,105.38 112.80,105.38 113.19,105.38 113.19,105.38 113.58,105.38 113.58,105.38 113.97,105.38 113.97,105.38 114.37,105.38 114.37,105.38 114.76,105.38 114.76,105.38 115.15,105.38 115.15,105.38 115.54,105.38 115.54,105.38 115.93,105.38 115.93,105.38 116.33,105.38 116.33,105.38 116.72,105.38 116.72,105.38 117.11,105.38 117.11,105.38 117.50,105.38 117.50,105.38 117.89,105.38 117.89,105.38 118.28,105.38 118.28,105.38 118.67,105.38 118.67,105.38 119.07,105.38 119.07,105.38 119.46,105.38 119.46,105.38 119.85,105.38 119.85,105.38 120.24,105.38 120.24,105.38 120.63,105.38 120.63,105.38 121.03,105.38 121.03,105.38 121.42,105.38 121.42,105.38 121.81,105.38 121.81,105.38 122.20,105.38 122.20,105.38 122.59,105.38 122.59,105.38 122.98,105.38 122.98,105.38 123.38,105.38 123.38,105.38 123.77,105.38 123.77,105.38 124.16,105.38 124.16,105.38 124.55,105.38 124.55,105.38 124.94,105.38 124.94,105.38 125.33,105.38 125.33,105.38 125.72,105.38 125.72,96.46 126.12,96.46 126.12,96.46 126.51,96.46 126.51,96.46 126.90,96.46 126.90,96.46 127.29,96.46 127.29,96.46 127.68,96.46 127.68,96.46 128.07,96.46 128.07,96.46 128.47,96.46 128.47,96.46 128.86,96.46 128.86,96.46 129.25,96.46 129.25,96.46 129.64,96.46 129.64,96.46 130.03,96.46 130.03,96.46 130.43,96.46 130.43,96.46 130.82,96.46 130.82,96.46 131.21,96.46 131.21,96.46 131.60,96.46 131.60,96.46 131.99,96.46 131.99,96.46 132.38,96.46 132.38,96.46 132.78,96.46 132.78,96.46 133.17,96.46 133.17,96.46 133.56,96.46 133.56,96.46 133.95,96.46 133.95,96.46 134.34,96.46 134.34,96.46 134.73,96.46 134.73,96.46 135.12,96.46 135.12,96.46 135.52,96.46 135.52,96.46 135.91,96.46 135.91,96.46 136.30,96.46 136.30,96.46 136.69,96.46 136.69,96.46 137.08,96.46 137.08,96.46 137.47,96.46 137.47,96.46 137.87,96.46 137.87,96.46 138.26,96.46 138.26,96.46 138.65,96.46 138.65,96.46 139.04,96.46 139.04,96.46 139.43,96.46 139.43,96.46 139.82,96.46 139.82,96.46 140.22,96.46 140.22,96.46 140.61,96.46 140.61,96.46 141.00,96.46 141.00,96.46 141.39,96.46 141.39,96.46 141.78,96.46 141.78,96.46 142.18,96.46 142.18,96.46 142.57,96.46 142.57,96.46 142.96,96.46 142.96,96.46 143.35,96.46 143.35,96.46 143.74,96.46 143.74,96.46 144.13,96.46 144.13,96.46 144.53,96.46 144.53,96.46 144.92,96.46 144.92,96.46 145.31,96.46 145.31,87.54 145.70,87.54 145.70,87.54 146.09,87.54 146.09,87.54 146.48,87.54 146.48,87.54 146.88,87.54 146.88,87.54 147.27,87.54 147.27,87.54 147.66,87.54 147.66,87.54 148.05,87.54 148.05,87.54 148.44,87.54 148.44,87.54 148.83,87.54 148.83,87.54 149.22,87.54 149.22,87.54 149.62,87.54 149.62,87.54 150.01,87.54 150.01,87.54 150.40,87.54 150.40,87.54 150.79,87.54 150.79,87.54 151.18,87.54 151.18,87.54 151.57,87.54 151.57,87.54 151.97,87.54 151.97,87.54 152.36,87.54 152.36,87.54 152.75,87.54 152.75,87.54 153.14,87.54 153.14,87.54 153.53,87.54 153.53,87.54 153.93,87.54 153.93,87.54 154.32,87.54 154.32,87.54 154.71,87.54 154.71,87.54 155.10,87.54 155.10,87.54 155.49,87.54 155.49,87.54 155.88,87.54 155.88,87.54 156.28,87.54 156.28,87.54 156.67,87.54 156.67,87.54 157.06,87.54 157.06,87.54 157.45,87.54 157.45,87.54 157.84,87.54 157.84,87.54 158.23,87.54 158.23,87.54 158.62,87.54 158.62,87.54 159.02,87.54 159.02,87.54 159.41,87.54 159.41,87.54 159.80,87.54 159.80,87.54 160.19,87.54 160.19,87.54 160.58,87.54 160.58,87.54 160.97,87.54 160.97,87.54 161.37,87.54 161.37,87.54 161.76,87.54 161.76,87.54 162.15,87.54 162.15,87.54 162.54,87.54 162.54,87.54 162.93,87.54 162.93,87.54 163.32,87.54 163.32,87.54 163.72,87.54 163.72,87.54 164.11,87.54 164.11,87.54 164.50,87.54 164.50,87.54 164.89,87.54 164.89,78.62 165.28,78.62 165.28,78.62 165.68,78.62 165.68,78.62 166.07,78.62 166.07,78.62 166.46,78.62 166.46,78.62 166.85,78.62 166.85,78.62 167.24,78.62 167.24,78.62 167.63,78.62 167.63,78.62 168.03,78.62 168.03,78.62 168.42,78.62 168.42,78.62 168.81,78.62 168.81,78.62 169.20,78.62 169.20,78.62 169.59,78.62 169.59,78.62 169.98,78.62 169.98,78.62 170.38,78.62 170.38,78.62 170.77,78.62 170.77,78.62 171.16,78.62 171.16,78.62 171.55,78.62 171.55,78.62 171.94,78.62 171.94,78.62 172.33,78.62 172.33,78.62 172.72,78.62 172.72,78.62 173.12,78.62 173.12,78.62 173.51,78.62 173.51,78.62 173.90,78.62 173.90,78.62 174.29,78.62 174.29,78.62 174.68,78.62 174.68,78.62 175.07,78.62 175.07,78.62 175.47,78.62 175.47,78.62 175.86,78.62 175.86,78.62 176.25,78.62 176.25,78.62 176.64,78.62 176.64,78.62 177.03,78.62 177.03,78.62 177.43,78.62 177.43,78.62 177.82,78.62 177.82,78.62 178.21,78.62 178.21,78.62 178.60,78.62 178.60,78.62 178.99,78.62 178.99,78.62 179.38,78.62 179.38,78.62 179.78,78.62 179.78,78.62 180.17,78.62 180.17,78.62 180.56,78.62 180.56,78.62 180.95,78.62 180.95,78.62 181.34,78.62 181.34,78.62 181.73,78.62 181.73,78.62 182.12,78.62 182.12,78.62 182.52,78.62 182.52,78.62 182.91,78.62 182.91,78.62 183.30,78.62 183.30,78.62 183.69,78.62 183.69,78.62 184.08,78.62 184.08,78.62 184.47,78.62 184.47,69.69 184.87,69.69 184.87,69.69 185.26,69.69 185.26,69.69 185.65,69.69 185.65,69.69 186.04,69.69 186.04,69.69 186.43,69.69 186.43,69.69 186.82,69.69 186.82,69.69 187.22,69.69 187.22,69.69 187.61,69.69 187.61,69.69 188.00,69.69 188.00,69.69 188.39,69.69 188.39,69.69 188.78,69.69 188.78,69.69 189.18,69.69 189.18,69.69 189.57,69.69 189.57,69.69 189.96,69.69 189.96,69.69 190.35,69.69 190.35,69.69 190.74,69.69 190.74,69.69 191.13,69.69 191.13,69.69 191.53,69.69 191.53,69.69 191.92,69.69 191.92,69.69 192.31,69.69 192.31,69.69 192.70,69.69 192.70,69.69 193.09,69.69 193.09,69.69 193.48,69.69 193.48,69.69 193.88,69.69 193.88,69.69 194.27,69.69 194.27,69.69 194.66,69.69 194.66,69.69 195.05,69.69 195.05,69.69 195.44,69.69 195.44,69.69 195.83,69.69 195.83,69.69 196.22,69.69 196.22,69.69 196.62,69.69 196.62,69.69 197.01,69.69 197.01,69.69 197.40,69.69 197.40,69.69 197.79,69.69 197.79,69.69 198.18,69.69 198.18,69.69 198.57,69.69 198.57,69.69 198.97,69.69 198.97,69.69 199.36,69.69 199.36,69.69 199.75,69.69 199.75,69.69 200.14,69.69 200.14,69.69 200.53,69.69 200.53,69.69 200.93,69.69 200.93,69.69 201.32,69.69 201.32,69.69 201.71,69.69 201.71,69.69 202.10,69.69 202.10,69.69 202.49,69.69 202.49,69.69 202.88,69.69 202.88,69.69 203.28,69.69 203.28,69.69 203.67,69.69 203.67,69.69 204.06,69.69 204.06,60.77 204.45,60.77 204.45,60.77 204.84,60.77 204.84,60.77 205.23,60.77 205.23,60.77 205.62,60.77 205.62,60.77 206.02,60.77 206.02,60.77 206.41,60.77 206.41,60.77 206.80,60.77 206.80,60.77 207.19,60.77 207.19,60.77 207.58,60.77 207.58,60.77 207.97,60.77 207.97,60.77 208.37,60.77 208.37,60.77 208.76,60.77 208.76,60.77 209.15,60.77 209.15,60.77 209.54,60.77 209.54,60.77 209.93,60.77 209.93,60.77 210.32,60.77 210.32,60.77 210.72,60.77 210.72,60.77 211.11,60.77 211.11,60.77 211.50,60.77 211.50,60.77 211.89,60.77 211.89,60.77 212.28,60.77 212.28,60.77 212.68,60.77 212.68,60.77 213.07,60.77 213.07,60.77 213.46,60.77 213.46,60.77 213.85,60.77 213.85,60.77 214.24,60.77 214.24,60.77 214.63,60.77 214.63,60.77 215.03,60.77 215.03,60.77 215.42,60.77 215.42,60.77 215.81,60.77 215.81,60.77 216.20,60.77 216.20,60.77 216.59,60.77 216.59,60.77 216.98,60.77 216.98,60.77 217.38,60.77 217.38,60.77 217.77,60.77 217.77,60.77 218.16,60.77 218.16,60.77 218.55,60.77 218.55,60.77 218.94,60.77 218.94,60.77 219.33,60.77 219.33,60.77 219.72,60.77 219.72,60.77 220.12,60.77 220.12,60.77 220.51,60.77 220.51,60.77 220.90,60.77 220.90,60.77 221.29,60.77 221.29,60.77 221.68,60.77 221.68,60.77 222.07,60.77 222.07,60.77 222.47,60.77 222.47,60.77 222.86,60.77 222.86,60.77 223.25,60.77 223.25,60.77 223.64,60.77 223.64,51.85 224.03,51.85 224.03,51.85 224.43,51.85 224.43,51.85 224.82,51.85 224.82,51.85 225.21,51.85 225.21,51.85 225.60,51.85 225.60,51.85 225.99,51.85 225.99,51.85 226.38,51.85 226.38,51.85 226.78,51.85 226.78,51.85 227.17,51.85 227.17,51.85 227.56,51.85 227.56,51.85 227.95,51.85 227.95,51.85 228.34,51.85 228.34,51.85 228.73,51.85 228.73,51.85 229.12,51.85 229.12,51.85 229.52,51.85 229.52,51.85 229.91,51.85 229.91,51.85 230.30,51.85 230.30,51.85 230.69,51.85 230.69,51.85 231.08,51.85 231.08,51.85 231.47,51.85 231.47,51.85 231.87,51.85 231.87,51.85 232.26,51.85 232.26,51.85 232.65,51.85 232.65,51.85 233.04,51.85 233.04,51.85 233.43,51.85 233.43,51.85 233.82,51.85 233.82,51.85 234.22,51.85 234.22,51.85 234.61,51.85 234.61,51.85 235.00,51.85 235.00,51.85 235.39,51.85 235.39,51.85 235.78,51.85 235.78,51.85 236.18,51.85 236.18,51.85 236.57,51.85 236.57,51.85 236.96,51.85 236.96,51.85 237.35,51.85 237.35,51.85 237.74,51.85 237.74,51.85 238.13,51.85 238.13,51.85 238.53,51.85 238.53,51.85 238.92,51.85 238.92,51.85 239.31,51.85 239.31,51.85 239.70,51.85 239.70,51.85 240.09,51.85 240.09,51.85 240.48,51.85 240.48,51.85 240.88,51.85 240.88,51.85 241.27,51.85 241.27,51.85 241.66,51.85 241.66,51.85 242.05,51.85 242.05,51.85 242.44,51.85 242.44,51.85 242.83,51.85 242.83,51.85 243.22,51.85 243.22,42.92 243.62,42.92 243.62,42.92 244.01,42.92 244.01,42.92 244.40,42.92 244.40,42.92 244.79,42.92 244.79,42.92 245.18,42.92 245.18,42.92 245.57,42.92 245.57,42.92 245.97,42.92 245.97,42.92 246.36,42.92 246.36,42.92 246.75,42.92 246.75,42.92 247.14,42.92 247.14,42.92 247.53,42.92 247.53,42.92 247.93,42.92 247.93,42.92 248.32,42.92 248.32,42.92 248.71,42.92 248.71,42.92 249.10,42.92 249.10,42.92 249.49,42.92 249.49,42.92 249.88,42.92 249.88,42.92 250.28,42.92 250.28,42.92 250.67,42.92 250.67,42.92 251.06,42.92 251.06,42.92 251.45,42.92 251.45,42.92 251.84,42.92 251.84,42.92 252.23,42.92 252.23,42.92 252.62,42.92 252.62,42.92 253.02,42.92 253.02,42.92 253.41,42.92 253.41,42.92 253.80,42.92 253.80,42.92 254.19,42.92 254.19,42.92 254.58,42.92 254.58,42.92 254.97,42.92 254.97,42.92 255.37,42.92 255.37,42.92 255.76,42.92 255.76,42.92 256.15,42.92 256.15,42.92 256.54,42.92 256.54,42.92 256.93,42.92 256.93,42.92 257.32,42.92 257.32,42.92 257.72,42.92 257.72,42.92 258.11,42.92 258.11,42.92 258.50,42.92 258.50,42.92 258.89,42.92 258.89,42.92 259.28,42.92 259.28,42.92 259.68,42.92 259.68,42.92 260.07,42.92 260.07,42.92 260.46,42.92 260.46,42.92 260.85,42.92 260.85,42.92 261.24,42.92 261.24,42.92 261.63,42.92 261.63,42.92 262.02,42.92 262.02,42.92 262.42,42.92 262.42,42.92 262.81,42.92 262.81,34.00 263.20,34.00 263.20,34.00 263.59,34.00 263.59,34.00 263.98,34.00 263.98,34.00 264.38,34.00 264.38,34.00 264.77,34.00 264.77,34.00 265.16,34.00 265.16,34.00 265.55,34.00 265.55,34.00 265.94,34.00 265.94,34.00 266.33,34.00 266.33,34.00 266.73,34.00 266.73,34.00 267.12,34.00 267.12,34.00 267.51,34.00 267.51,34.00 267.90,34.00 267.90,34.00 268.29,34.00 268.29,34.00 268.68,34.00 268.68,34.00 269.07,34.00 269.07,34.00 269.47,34.00 269.47,34.00 269.86,34.00 269.86,34.00 270.25,34.00 270.25,34.00 270.64,34.00 270.64,34.00 271.03,34.00 271.03,34.00 271.43,34.00 271.43,34.00 271.82,34.00 271.82,34.00 272.21,34.00 272.21,34.00 272.60,34.00 272.60,34.00 272.99,34.00 272.99,34.00 273.38,34.00 273.38,34.00 273.77,34.00 273.77,34.00 274.17,34.00 274.17,34.00 274.56,34.00 274.56,34.00 274.95,34.00 274.95,34.00 275.34,34.00 275.34,34.00 275.73,34.00 275.73,34.00 276.12,34.00 276.12,34.00 276.52,34.00 276.52,34.00 276.91,34.00 276.91,34.00 277.30,34.00 277.30,34.00 277.69,34.00 277.69,34.00 278.08,34.00 278.08,34.00 278.48,34.00 278.48,34.00 278.87,34.00 278.87,34.00 279.26,34.00 279.26,34.00 279.65,34.00 279.65,34.00 280.04,34.00 280.04,34.00 280.43,34.00 280.43,34.00 280.82,34.00 280.82,34.00 281.22,34.00 281.22,34.00 281.61,34.00 281.61,34.00 282.00,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">6.5</text><text x="42" y="39.00" text-anchor="end">13</text><text x="47.00" y="170" text-anchor="start">-100</text><text x="282.00" y="170" text-anchor="end">500</text><text x="282" y="193" text-anchor="end">对方护甲 A</text></svg><div id="armor-legend" class="legend">━━ 我能持续攻击时，需要的时间</div>
+<p class="note">图里的时间假设我能一直攻击。真实对决中，自己先倒下就无法完成击败。台阶表示必须打完整次数，不能打半次。</p></article>
+<details id="armor-math" class="view duel-math"><summary>对照原题与参考答案：这条曲线怎样才算合格？</summary>
+<p class="formula">公式35 · 护甲减伤 ：R=A/(K+|A|)<br>每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉×1秒。</p>
+<svg id="armor-reduction-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="减伤 / %（负数为易伤）随护甲 A变化">
 <text x="3" y="19">减伤 / %（负数为易伤）</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
-<polyline class="series series-0" points="47.00,150.00 50.92,147.58 54.83,144.96 58.75,142.09 62.67,138.95 66.58,135.50 70.50,131.68 74.42,127.44 78.33,122.71 82.25,117.38 86.17,111.33 90.08,105.29 94.00,99.96 97.92,95.22 101.83,90.98 105.75,87.17 109.67,83.71 113.58,80.58 117.50,77.71 121.42,75.08 125.33,72.67 129.25,70.44 133.17,68.37 137.08,66.45 141.00,64.67 144.92,63.00 148.83,61.44 152.75,59.98 156.67,58.61 160.58,57.31 164.50,56.10 168.42,54.94 172.33,53.86 176.25,52.82 180.17,51.85 184.08,50.92 188.00,50.03 191.92,49.19 195.83,48.39 199.75,47.62 203.67,46.89 207.58,46.19 211.50,45.52 215.42,44.88 219.33,44.26 223.25,43.67 227.17,43.10 231.08,42.55 235.00,42.03 238.92,41.52 242.83,41.03 246.75,40.56 250.67,40.11 254.58,39.67 258.50,39.24 262.42,38.83 266.33,38.44 270.25,38.05 274.17,37.68 278.08,37.32 282.00,36.97" fill="none"/><polyline class="series series-1" points="105.75,92.00 282.00,92.00" fill="none"/><polyline class="series series-2" points="105.75,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">-40</text><text x="42" y="97.00" text-anchor="end">20</text><text x="42" y="39.00" text-anchor="end">80</text><text x="47.00" y="170" text-anchor="start">-100</text><text x="282.00" y="170" text-anchor="end">500</text><text x="282" y="193" text-anchor="end">护甲 A</text></svg><div id="armor-legend" class="legend"><span class="legend-0">━━ 当前K的护甲曲线</span><span class="legend-1">┄┄ 50–500护甲下限20%</span><span class="legend-2">┄┄ 50–500护甲上限80%</span></div>
-<p id="armor-design-guard" class="guard pass">数值目标：通过</p>
-<p id="armor-player-guard" class="guard pass">玩家要求：通过</p>
-<p id="armor-status" class="status">双重通过：按理论规则验收，不靠一次幸运结果。</p></article>
-<article class="view player"><h3>③ 自己当一次玩家</h3><p id="armor-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
-<div id="armor-meters" class="meters"></div>
-<div class="actions player-actions"><button disabled data-step="armor">前进一步</button><button disabled data-play="armor">体验完整过程</button></div>
-<p id="armor-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
-<details class="history"><summary>查看本次完整记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></article></div></div>
-<p class="note assumptions">K必须大于0；正护甲减伤，负护甲易伤，零点一阶导数连续。每秒命中一次，首次在第1秒。图上20%–80%要求只针对50–500正护甲。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<polyline class="series series-0" points="47.00,150.00 50.92,147.58 54.83,144.96 58.75,142.09 62.67,138.95 66.58,135.50 70.50,131.68 74.42,127.44 78.33,122.71 82.25,117.38 86.17,111.33 90.08,105.29 94.00,99.96 97.92,95.22 101.83,90.98 105.75,87.17 109.67,83.71 113.58,80.58 117.50,77.71 121.42,75.08 125.33,72.67 129.25,70.44 133.17,68.37 137.08,66.45 141.00,64.67 144.92,63.00 148.83,61.44 152.75,59.98 156.67,58.61 160.58,57.31 164.50,56.10 168.42,54.94 172.33,53.86 176.25,52.82 180.17,51.85 184.08,50.92 188.00,50.03 191.92,49.19 195.83,48.39 199.75,47.62 203.67,46.89 207.58,46.19 211.50,45.52 215.42,44.88 219.33,44.26 223.25,43.67 227.17,43.10 231.08,42.55 235.00,42.03 238.92,41.52 242.83,41.03 246.75,40.56 250.67,40.11 254.58,39.67 258.50,39.24 262.42,38.83 266.33,38.44 270.25,38.05 274.17,37.68 278.08,37.32 282.00,36.97" fill="none"/><polyline class="series series-1" points="105.75,92.00 282.00,92.00" fill="none"/><polyline class="series series-2" points="105.75,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">-40</text><text x="42" y="97.00" text-anchor="end">20</text><text x="42" y="39.00" text-anchor="end">80</text><text x="47.00" y="170" text-anchor="start">-100</text><text x="282.00" y="170" text-anchor="end">500</text><text x="282" y="193" text-anchor="end">护甲 A</text></svg><div id="armor-reduction-legend" class="legend"></div>
+<p id="armor-design-guard" class="guard pass">正护甲50–500的减伤在20%–80%内。</p>
+<p class="note">K&gt;0时，该公式支持负护甲易伤；零点减伤为0，左右斜率均为1/K。</p>
+<p class="note">原题只要求曲线条件，125≤K≤200都正确。对决用于观察体验，胜负和击败时间不额外计分。</p>
+</details><p id="armor-status" class="status">原题条件通过：K=150符合125≤K≤200。对决结果不影响本题判断。</p>
+<div class="actions"><button disabled data-preset="armor">载入参考答案 K=150</button><button disabled data-reset="armor">恢复初始对决</button></div>
+<p class="note assumptions">双方HP3000、ATK1000，我方护甲固定100，对方护甲可调；两人每秒同时命中一次，首次在第1秒，无暴击、闪避、技能或回血。K对双方共用。理论击败时间假设能一直攻击；实际有人倒下就停止，同秒互杀为平局。原题验收只看曲线条件，不额外限制击杀次数。 修改参数会重新开始对决。</p></section>
 <section class="mode" id="prd" aria-labelledby="prd-heading">
 <h2 id="prd-heading">保留30%长期触发率，限制连续失败</h2><p class="task"><strong>本题目标：</strong>教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。</p>
 <div class="workspace"><aside class="controls"><h3>① 数值策划 · 调参数</h3><p class="formula">前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次</p><div class="control"><label for="prd-c">首次触发概率 C</label><output id="prd-c-value" for="prd-c">11.89 %</output><input disabled id="prd-c" type="range" min="5" max="20" step="0.01" value="11.89"></div><div class="control"><label for="prd-rate">每秒尝试次数</label><output id="prd-rate-value" for="prd-rate">1 次/秒</output><input disabled id="prd-rate" type="range" min="0.5" max="2" step="0.1" value="1"></div>
@@ -168,7 +188,7 @@
 </main>
 <script>
 'use strict';
-const CONFIG = {"damage":{"name":"1 伤害与击杀","title":"伤害大于零，还要看打几次才能赢","task":"教学挑战：ATK=1000，对手DEF=2000、HP=1000。把每击伤害调到80–120，并在12次命中内击败。","formula":"最低伤害减法：max(ATK−DEF, ATK×保底比例)；乘法：ATK×100/(100+DEF)","note":"固定每秒命中一次，首次命中在第1秒。中间伤害不取整；击杀次数向上取整。原题四档防御的两模型结果在图中同时保留。","controls":[["model","使用的伤害模型",0,1,1,""],["floor","最低伤害比例",5,20,1,"%"]],"defaults":{"model":0,"floor":10},"preset":{"model":0,"floor":10}},"equipment":{"name":"2 装备与暴击","title":"均值更高，不代表每一场都打得更多","task":"教学挑战：让装备B的期望伤害≥A且≤1800；B在3击内至少暴击一次的概率≥90%。","formula":"E_A=(1000+攻击加成)×1.3；E_B=1000×(1+0.3+暴击加成)；3击至少一暴=1−(1−p)³","note":"原题基础暴击30%、暴击总倍率2。暴击加成单位是百分点。A/B的10击使用相同随机数作公平对照，单场结果不用于理论验收。","controls":[["attack","装备A增加攻击",0,400,10,"点"],["crit","装备B增加暴击率",0,40,1,"个百分点"]],"defaults":{"attack":200,"crit":20},"preset":{"attack":200,"crit":30}},"cooldown":{"name":"3 冷却与DPS","title":"持续输出与开场多打一发，要分开看","task":"教学挑战：技能持续DPS达到70–90，相邻两次技能的等待不超过7秒。","formula":"CD=10×(1−CDR)；技能持续DPS=500/CD；总持续DPS=100+500/CD","note":"每击100、普攻间隔1秒；技能500伤害，不占普攻且资源充足。回放[0,30)秒，t=0同时普攻和放技能，t=30不再攻击。首发爆发使窗口DPS不同于持续DPS。","controls":[["cdr","冷却缩减",0,60,1,"%"]],"defaults":{"cdr":30},"preset":{"cdr":30}},"weights":{"name":"4 属性预算","title":"同样100点预算，分给攻击还是暴击","task":"教学挑战：相对原期望1300提升至少9.5%；不暴击时也要打出至少1090伤害。","formula":"攻击=1000+x；暴击率=30%+(100−x)×0.1个百分点；期望=攻击×(1+暴击率)","note":"每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。","controls":[["attack_points","分配给攻击的预算",0,100,10,"点"]],"defaults":{"attack_points":100},"preset":{"attack_points":100}},"armor":{"name":"5 护甲曲线","title":"调一条平滑曲线，同时检查战斗时长","task":"教学挑战：护甲50–500时减伤保持20%–80%；ATK1000打HP3000、DEF500的对手，最多14次命中。","formula":"减伤 R=A/(K+|A|)；每击伤害=1000×(1−R)；击杀次数=⌈3000/每击伤害⌉","note":"K必须大于0；正护甲减伤，负护甲易伤，零点一阶导数连续。每秒命中一次，首次在第1秒。图上20%–80%要求只针对50–500正护甲。","controls":[["k","护甲曲线常数 K",50,300,5,"点"]],"defaults":{"k":150},"preset":{"k":150}},"prd":{"name":"6 PRD与重置","title":"保留30%长期触发率，限制连续失败","task":"教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。","formula":"前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次","note":"C是首次概率。精确C约11.89351008%，界面11.89%有取整误差。独立30%作为累计触发概率对照；每次尝试时间为1÷每秒尝试次数。","controls":[["c","首次触发概率 C",5,20,0.01,"%"],["rate","每秒尝试次数",0.5,2,0.1,"次/秒"]],"defaults":{"c":11.89,"rate":1},"preset":{"c":11.89,"rate":1.6}},"rotation":{"name":"7 编排技能循环","title":"把10秒排满，但别透支资源或冷却","task":"教学挑战：10秒内至少1800%伤害，结束资源为0；所有动作合法，下一轮也能按同样次序重复。","formula":"G：2秒/200%/+3资源/CD4秒；S：1秒/500%/−3资源/CD5秒；F：1秒/100%/无CD","note":"初始资源0、上限5。CD从动作开始计；S开始扣资源，G结束产资源，所有伤害在动作结束结算。等待W占1秒。最优性仅针对这组固定规则。","controls":[],"defaults":{"sequence":[]},"preset":{"sequence":["G","S","F","G","F","S","F","F"]}},"diagnosis":{"name":"8 诊断战斗瓶颈","title":"冷却变短了，为什么技能仍然放不出来","task":"教学挑战：持续DPS调到95–105，持续两次技能间隔不超过12秒。先只改CD，再试资源回复。","formula":"间隔=max(CD,30/回资源速度)；持续DPS=50+技能伤害/间隔","note":"教学模型：普攻50/秒，技能500、CD10秒、耗30、回2.1/秒。战斗初始资源30/上限60，HP840、每秒承伤60，回放[0,14)秒；技能不占普攻。原题42%胜率须实测，不能由本模型推算。","controls":[["cdr","技能CD降低",0,30,1,"%"],["regen","资源回复提高",0,60,5,"%"],["skill","技能伤害提高",0,30,1,"%"]],"defaults":{"cdr":0,"regen":0,"skill":0},"preset":{"cdr":20,"regen":30,"skill":0}}};
+const CONFIG = {"damage":{"name":"1 伤害与击杀","title":"伤害大于零，还要看打几次才能赢","task":"教学挑战：ATK=1000，对手DEF=2000、HP=1000。把每击伤害调到80–120，并在12次命中内击败。","formula":"最低伤害减法：max(ATK−DEF, ATK×保底比例)；乘法：ATK×100/(100+DEF)","note":"固定每秒命中一次，首次命中在第1秒。中间伤害不取整；击杀次数向上取整。原题四档防御的两模型结果在图中同时保留。","controls":[["model","使用的伤害模型",0,1,1,""],["floor","最低伤害比例",5,20,1,"%"]],"defaults":{"model":0,"floor":10},"preset":{"model":0,"floor":10}},"equipment":{"name":"2 装备与暴击","title":"均值更高，不代表每一场都打得更多","task":"教学挑战：让装备B的期望伤害≥A且≤1800；B在3击内至少暴击一次的概率≥90%。","formula":"E_A=(1000+攻击加成)×1.3；E_B=1000×(1+0.3+暴击加成)；3击至少一暴=1−(1−p)³","note":"原题基础暴击30%、暴击总倍率2。暴击加成单位是百分点。A/B的10击使用相同随机数作公平对照，单场结果不用于理论验收。","controls":[["attack","装备A增加攻击",0,400,10,"点"],["crit","装备B增加暴击率",0,40,1,"个百分点"]],"defaults":{"attack":200,"crit":20},"preset":{"attack":200,"crit":30}},"cooldown":{"name":"3 冷却与DPS","title":"持续输出与开场多打一发，要分开看","task":"教学挑战：技能持续DPS达到70–90，相邻两次技能的等待不超过7秒。","formula":"CD=10×(1−CDR)；技能持续DPS=500/CD；总持续DPS=100+500/CD","note":"每击100、普攻间隔1秒；技能500伤害，不占普攻且资源充足。回放[0,30)秒，t=0同时普攻和放技能，t=30不再攻击。首发爆发使窗口DPS不同于持续DPS。","controls":[["cdr","冷却缩减",0,60,1,"%"]],"defaults":{"cdr":30},"preset":{"cdr":30}},"weights":{"name":"4 属性预算","title":"同样100点预算，分给攻击还是暴击","task":"教学挑战：相对原期望1300提升至少9.5%；不暴击时也要打出至少1090伤害。","formula":"攻击=1000+x；暴击率=30%+(100−x)×0.1个百分点；期望=攻击×(1+暴击率)","note":"每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。","controls":[["attack_points","分配给攻击的预算",0,100,10,"点"]],"defaults":{"attack_points":100},"preset":{"attack_points":100}},"armor":{"name":"5 护甲曲线与英雄对决","title":"对手加了防御，我要多打多久？","task":"原题要求：护甲50–500时减伤保持20%–80%，支持负护甲，零护甲处减伤为0且一阶导数连续。对决用于观察这条公式带来的体验，胜负不作为答题条件。","formula":"减伤 R=A/(K+|A|)；每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉ 秒","note":"双方HP3000、ATK1000，我方护甲固定100，对方护甲可调；两人每秒同时命中一次，首次在第1秒，无暴击、闪避、技能或回血。K对双方共用。理论击败时间假设能一直攻击；实际有人倒下就停止，同秒互杀为平局。原题验收只看曲线条件，不额外限制击杀次数。","controls":[["k","护甲曲线常数 K",50,300,5,"点"],["defense","对方英雄护甲",-100,500,10,"点"]],"defaults":{"k":150,"defense":100},"preset":{"k":150,"defense":100}},"prd":{"name":"6 PRD与重置","title":"保留30%长期触发率，限制连续失败","task":"教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。","formula":"前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次","note":"C是首次概率。精确C约11.89351008%，界面11.89%有取整误差。独立30%作为累计触发概率对照；每次尝试时间为1÷每秒尝试次数。","controls":[["c","首次触发概率 C",5,20,0.01,"%"],["rate","每秒尝试次数",0.5,2,0.1,"次/秒"]],"defaults":{"c":11.89,"rate":1},"preset":{"c":11.89,"rate":1.6}},"rotation":{"name":"7 编排技能循环","title":"把10秒排满，但别透支资源或冷却","task":"教学挑战：10秒内至少1800%伤害，结束资源为0；所有动作合法，下一轮也能按同样次序重复。","formula":"G：2秒/200%/+3资源/CD4秒；S：1秒/500%/−3资源/CD5秒；F：1秒/100%/无CD","note":"初始资源0、上限5。CD从动作开始计；S开始扣资源，G结束产资源，所有伤害在动作结束结算。等待W占1秒。最优性仅针对这组固定规则。","controls":[],"defaults":{"sequence":[]},"preset":{"sequence":["G","S","F","G","F","S","F","F"]}},"diagnosis":{"name":"8 诊断战斗瓶颈","title":"冷却变短了，为什么技能仍然放不出来","task":"教学挑战：持续DPS调到95–105，持续两次技能间隔不超过12秒。先只改CD，再试资源回复。","formula":"间隔=max(CD,30/回资源速度)；持续DPS=50+技能伤害/间隔","note":"教学模型：普攻50/秒，技能500、CD10秒、耗30、回2.1/秒。战斗初始资源30/上限60，HP840、每秒承伤60，回放[0,14)秒；技能不占普攻。原题42%胜率须实测，不能由本模型推算。","controls":[["cdr","技能CD降低",0,30,1,"%"],["regen","资源回复提高",0,60,5,"%"],["skill","技能伤害提高",0,30,1,"%"]],"defaults":{"cdr":0,"regen":0,"skill":0},"preset":{"cdr":20,"regen":30,"skill":0}}};
 const MODES = Object.keys(CONFIG);
 const $ = id => document.getElementById(id);
 const copy = value => JSON.parse(JSON.stringify(value));
@@ -176,6 +196,7 @@ const state = Object.fromEntries(MODES.map((mode, index) => [mode, {
     values: copy(CONFIG[mode].defaults), seed: 1823 + 197 * index, journey: null
 }]));
 let active = 'damage';
+let armorTimer = null;
 
 function validate(mode, values) {
     if (!CONFIG[mode]) throw Error('unknown mode');
@@ -244,6 +265,7 @@ function timedEvents(cd, skillDamage, diagnosis = false, regen = 0) {
 }
 
 function evaluate(mode, v) {
+    if(mode==='armor')v={...CONFIG.armor.defaults,...v};
     validate(mode, v);
     let r, design, player;
     if (mode === 'damage') {
@@ -266,9 +288,20 @@ function evaluate(mode, v) {
         r = {atk, crit, expected, gain: expected/1300-1, base_hit: atk};
         design = r.gain >= .095-1e-12; player = atk >= 1090;
     } else if (mode === 'armor') {
-        const hit = 1000*v.k/(v.k+500);
-        r = {reduction50: 50/(50+v.k), reduction500: 500/(500+v.k), damage: hit, hits: Math.ceil(3000/hit-1e-10)};
-        design = r.reduction50 >= .2 && r.reduction500 <= .8; player = r.hits <= 14;
+        const k=v.k,defense=v.defense,reduction=defense/(k+Math.abs(defense)),hit=1000*(1-reduction),returnHit=1000*k/(k+100);
+        const hits=Math.ceil(3000/hit-1e-10),enemyHits=Math.ceil(3000/returnHit-1e-10),duration=Math.min(hits,enemyHits);
+        const winner=hits===enemyHits?'draw':hits<enemyHits?'player':'opponent',events=[];
+        let playerHP=3000,opponentHP=3000;
+        for(let time=1;time<=duration;time++){
+            const nextPlayer=time>=enemyHits?0:Math.max(0,3000-time*returnHit),nextOpponent=time>=hits?0:Math.max(0,3000-time*hit);
+            events.push({time,player_hp:nextPlayer,opponent_hp:nextOpponent,damage_to_player:returnHit,damage_to_opponent:hit,
+                hp_loss_to_player:playerHP-nextPlayer,hp_loss_to_opponent:opponentHP-nextOpponent,winner:time===duration?winner:null});
+            playerHP=nextPlayer;opponentHP=nextOpponent;
+        }
+        r={reduction50:50/(50+k),reduction500:500/(500+k),defense,reduction,damage:hit,hits,ttk:hits,
+            return_damage:returnHit,enemy_hits:enemyHits,enemy_ttk:enemyHits,baseline_damage:returnHit,baseline_ttk:enemyHits,
+            winner,duration,events,comparison:[100,300,500].map(a=>({defense:a,damage:1000*k/(k+a),ttk:Math.ceil(3000/(1000*k/(k+a))-1e-10)}))};
+        design=k>=125&&k<=200;player=true;
     } else if (mode === 'prd') {
         const hazards = Array.from({length: 8}, (_, i) => i < 7 ? Math.min((i+1)*v.c/100,1) : 1);
         let survival = 1;
@@ -304,10 +337,14 @@ function plotData(mode, v, r) {
     if (mode === 'weights') return {x:'分给攻击的预算',y:'单击期望伤害',series:[
         {label:'分配后的期望',points:Array.from({length:11},(_,n)=>{const x=n*10;return[x,(1000+x)*(1.4-x*.001)];})},
         {label:'原值1300',points:[[0,1300],[100,1300]]}]};
-    if (mode === 'armor') return {x:'护甲 A',y:'减伤 / %（负数为易伤）',series:[
-        {label:'当前K的护甲曲线',points:Array.from({length:61},(_,i)=>{const a=i*10-100;return[a,100*a/(v.k+Math.abs(a))];})},
-        {label:'50–500护甲下限20%',points:[[50,20],[500,20]]},
-        {label:'50–500护甲上限80%',points:[[50,80],[500,80]]}]};
+    if (mode === 'armor') {
+        const points=[];let previous=null;
+        for(let a=-100;a<=500;a++){
+            const time=Math.ceil(3000/(1000*(1-a/(v.k+Math.abs(a))))-1e-10);
+            if(previous!==null)points.push([a,previous]);points.push([a,time]);previous=time;
+        }
+        return {x:'对方护甲 A',y:'理论击败时间 / 秒',series:[{label:'我能持续攻击时，需要的时间',points}]};
+    }
     if (mode === 'prd') return {x:'本轮尝试次数',y:'累计首次触发 / %',series:[
         {label:'当前PRD＋第8次保底',points:[[0,0],...r.cdf.map((x,n)=>[n+1,x*100])]},
         {label:'独立30%（无保底）',points:Array.from({length:9},(_,n)=>[n,(1-.7**n)*100])}]};
@@ -335,8 +372,8 @@ function svgNode(tag, attrs={}, text) {
     return element;
 }
 
-function drawChart(mode, values, result) {
-    const data=plotData(mode,values,result), svg=$(mode+'-chart');
+function drawChart(mode, values, result, override=null) {
+    const data=override||plotData(mode,values,result), svg=$(mode+'-chart');
     const width=Math.max(200,Math.round(svg.getBoundingClientRect().width));
     const points=data.series.flatMap(s=>s.points), xmin=Math.min(...points.map(p=>p[0])), xmax=Math.max(...points.map(p=>p[0]));
     const ymin=Math.min(0,...points.map(p=>p[1])), ymax=Math.max(1,...points.map(p=>p[1]));
@@ -353,6 +390,10 @@ function drawChart(mode, values, result) {
     svg.append(svgNode('line',{class:'axis',x1:left,y1:top,x2:left,y2:bottom}),svgNode('line',{class:'axis',x1:left,y1:bottom,x2:right,y2:bottom}));
     for(const v of [xmin,(xmin+xmax)/2,xmax]) svg.append(svgNode('text',{x:x(v),y:170,'text-anchor':v===xmin?'start':v===xmax?'end':'middle',style:'font-size:12px'},number(v)));
     data.series.forEach((s,i)=>svg.append(svgNode('polyline',{class:`series series-${i}`,fill:'none',points:s.points.map(p=>`${x(p[0]).toFixed(2)},${y(p[1]).toFixed(2)}`).join(' ')})));
+    if(mode==='armor'){
+        const marker=svgNode('circle',{cx:x(values.defense),cy:y(result.ttk),r:5,fill:'white',stroke:'var(--blue)','stroke-width':3});
+        marker.append(svgNode('title',{},`当前对方护甲${values.defense}：理论需要${result.ttk}秒`));svg.append(marker);
+    }
     svg.append(svgNode('text',{x:right,y:192,'text-anchor':'end',style:'font-size:12px'},data.x));
     const legend=$(mode+'-legend'); legend.replaceChildren();
     data.series.forEach((s,i)=>{const span=document.createElement('span');span.className='legend-'+i;span.textContent=(i?'┄┄ ':'━━ ')+s.label;legend.append(span);});
@@ -365,6 +406,7 @@ function rng(seed) {
 
 function newJourney(mode, values, seed) {
     return {index:0,time:0,hits:0,total:0,totalA:0,totalB:0,cycle:0,success:false,cycles:0,
+        player_hp:3000,opponent_hp:3000,
         hp:mode==='damage'?1000:mode==='armor'?3000:mode==='diagnosis'?840:0,resource:mode==='diagnosis'?30:0,
         records:[],random:rng(seed),done:false,lastSkill:null,events:evaluate(mode,values).events||[]};
 }
@@ -390,7 +432,14 @@ function advance(mode, values, journey) {
     if(journey.done) return;
     const j=journey,v=values,r=evaluate(mode,v);
     let record;
-    if(mode==='damage'||mode==='armor') {
+    if(mode==='armor') {
+        const event=j.events[j.index++];if(!event){j.done=true;return;}
+        j.time=event.time;j.hits=j.index;j.total+=event.damage_to_opponent;
+        j.player_hp=event.player_hp;j.opponent_hp=event.opponent_hp;j.hp=event.opponent_hp;j.lastEvent=event;
+        record=`第${j.time}秒 · 双方同时攻击：我造成${event.damage_to_opponent.toFixed(2)}伤害，对方造成${event.damage_to_player.toFixed(2)}伤害；我剩${j.player_hp.toFixed(2)}生命，对方剩${j.opponent_hp.toFixed(2)}生命`;
+        j.done=!!event.winner;
+        if(j.done)record+='。'+armorOutcome(r,false);
+    } else if(mode==='damage') {
         j.hits++;j.time=j.hits;j.total+=r.damage;
         j.hp=Math.max(0,(mode==='damage'?1000:3000)-j.total);
         record=`${j.time}秒 · 第${j.hits}击 ${r.damage.toFixed(2)}伤害，目标剩余${j.hp.toFixed(2)}生命`;
@@ -443,9 +492,10 @@ function meter(label, value, maximum, unit='') {
 }
 
 function updateJourney(mode) {
+    if(mode==='armor'){updateArmorJourney();return;}
     const s=state[mode],j=s.journey,v=s.values,r=evaluate(mode,v),bars=[];
     let text,note;
-    if(mode==='damage'||mode==='armor') {
+    if(mode==='damage') {
         text=`已命中${j.hits}次，经过${j.time}秒，累计伤害${j.total.toFixed(2)}。${j.done?'目标已被击败。':'目标还活着。'}`;
         bars.push(meter('目标剩余生命',j.hp,mode==='damage'?1000:3000),meter('命中次数',j.hits,r.hits,'次'));
         note='这一场没有随机因素。理论击杀次数与逐击回放使用同一份未取整伤害。';
@@ -487,17 +537,69 @@ function setGuard(mode, kind, pass, detail) {
     element.textContent=(pass?'通过 · ':'未通过 · ')+detail;
 }
 
+function armorOutcome(r, forecast=true){
+    const prefix=forecast?'预计':'';
+    if(r.winner==='draw')return `${prefix}第${r.duration}秒双方同时倒下，平局。`;
+    if(r.winner==='player')return `${prefix}第${r.duration}秒我击败对方，剩余${r.events.at(-1).player_hp.toFixed(2)}生命。`;
+    return `${prefix}第${r.duration}秒我先倒下，对方还剩${r.events.at(-1).opponent_hp.toFixed(2)}生命；这场没能击败对方。`;
+}
+
+function stopArmor(){
+    if(armorTimer!==null)clearInterval(armorTimer);
+    armorTimer=null;
+    $('armor-animate').textContent='播放对决';
+    $('armor-animate').setAttribute('aria-pressed','false');
+}
+
+function drawArmorMath(){
+    const v=state.armor.values;
+    if(!$('armor-math').open)return;
+    drawChart('armor-reduction',v,null,{x:'护甲 A',y:'减伤 / %（负数为易伤）',series:[
+        {label:'参考答案的减伤曲线',points:Array.from({length:61},(_,i)=>{const a=i*10-100;return[a,100*a/(v.k+Math.abs(a))];})},
+        {label:'50–500护甲下限20%',points:[[50,20],[500,20]]},
+        {label:'50–500护甲上限80%',points:[[50,80],[500,80]]}]});
+}
+
+function renderArmor(v,r){
+    $('armor-primary').textContent=r.ttk+' 秒';$('armor-secondary').textContent=r.enemy_ttk+' 秒';
+    $('armor-opponent-defense').textContent=v.defense;
+    const delta=r.ttk-r.baseline_ttk;
+    $('armor-comparison').textContent=`同一个K=${v.k}：对方护甲100时，我需要${r.baseline_ttk}秒；当前护甲${v.defense}，需要${r.ttk}秒。`+(delta?`${delta>0?'多':'少'}打${Math.abs(delta)}秒。`:'击败时间不变。');
+    $('armor-outcome').textContent=armorOutcome(r);
+    $('armor-damage-explanation').textContent=`K=${v.k}、对方护甲${v.defense} → ${r.reduction<0?'易伤':'减伤'}${Math.abs(r.reduction*100).toFixed(2)}% → 我的每击伤害${r.damage.toFixed(2)} → 3000÷${r.damage.toFixed(2)}向上取整为${r.hits}次，即${r.ttk}秒。计算使用未取整伤害。`;
+    const checks=`护甲50时减伤${(r.reduction50*100).toFixed(2)}%（要求≥20%）；护甲500时减伤${(r.reduction500*100).toFixed(2)}%（要求≤80%）`;
+    setGuard('armor','design',r.design_guard,checks);
+    $('armor-status').textContent=(r.passed?'原题条件通过':'原题条件未通过')+`：K=${v.k}${r.passed?'符合':'不符合'}125≤K≤200。对决结果不影响本题判断。`;
+    for(const button of document.querySelectorAll('[data-defense]'))button.setAttribute('aria-pressed',Number(button.dataset.defense)===v.defense?'true':'false');
+    drawChart('armor',v,r);drawArmorMath();updateArmorJourney();resize();
+}
+
+function updateArmorJourney(){
+    const s=state.armor,j=s.journey,r=evaluate('armor',s.values);
+    $('armor-player-health').replaceChildren(meter('剩余生命',j.player_hp,3000));
+    $('armor-opponent-health').replaceChildren(meter('剩余生命',j.opponent_hp,3000));
+    $('armor-player-hit').textContent=j.lastEvent?`本次受伤 −${j.lastEvent.damage_to_player.toFixed(2)}`:'等待交锋';
+    $('armor-opponent-hit').textContent=j.lastEvent?`本次受伤 −${j.lastEvent.damage_to_opponent.toFixed(2)}`:'等待交锋';
+    $('armor-player').classList.toggle('is-dead',j.player_hp===0);$('armor-opponent').classList.toggle('is-dead',j.opponent_hp===0);
+    $('armor-journey').textContent=j.done?armorOutcome(r,false):`第${j.time}秒 · `+(j.time?'双方各攻击一次，下一秒继续交锋。':'双方准备就绪。点击播放，观察谁的血条先清空。');
+    $('armor-sample-note').textContent=j.done&&r.winner==='opponent'?`理论需要${r.ttk}秒，但我在第${j.time}秒已倒下，回放停止，不会继续造成伤害。`:'每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。显示伤害可包含超过剩余生命的部分。';
+    const list=$('armor-history');list.replaceChildren(...(j.records.length?j.records:['尚无记录']).map(record=>{const li=document.createElement('li');li.textContent=record;return li;}));
+    document.querySelector('[data-step="armor"]').disabled=j.done;
+    if(j.done)stopArmor();
+}
+
 function render(mode, reset=true) {
     const s=state[mode],v=s.values,r=evaluate(mode,v);
     for(const [key,label,low,high,step,unit] of CONFIG[mode].controls){
         $(mode+'-'+key).value=v[key];$(mode+'-'+key+'-value').textContent=key==='model'?(v[key]===0?'最低伤害减法':'乘法防御'):v[key]+' '+unit;
     }
-    if(reset)s.journey=newJourney(mode,v,s.seed);
+    if(reset){if(mode==='armor')stopArmor();s.journey=newJourney(mode,v,s.seed);}
+    if(mode==='armor'){renderArmor(v,r);return r;}
     let first,second,design,player;
-    if(mode==='damage'||mode==='armor') {
+    if(mode==='damage') {
         first=r.damage.toFixed(2);second=r.hits+' 次';
-        design=mode==='damage'?`每击${r.damage.toFixed(2)}，目标80–120`:`50护甲减伤${(r.reduction50*100).toFixed(2)}%≥20%，500护甲${(r.reduction500*100).toFixed(2)}%≤80%`;
-        player=`需要${r.hits}次命中，要求≤${mode==='damage'?12:14}次`;
+        design=`每击${r.damage.toFixed(2)}，目标80–120`;
+        player=`需要${r.hits}次命中，要求≤12次`;
     } else if(mode==='equipment') {
         first=r.expected_a.toFixed(0);second=r.expected_b.toFixed(0);
         design=`B ${r.expected_b.toFixed(0)} ≥ A ${r.expected_a.toFixed(0)}，且B≤1800`;
@@ -539,6 +641,7 @@ function resize() {
 function announce(mode, player=false) {$('lab-announcer').textContent=CONFIG[mode].name+'。'+$(mode+(player?'-journey':'-status')).textContent;}
 
 function activate() {
+    stopArmor();
     active=MODES.includes(location.hash.slice(1))?location.hash.slice(1):'damage';
     for(const mode of MODES){$(mode).hidden=mode!==active;document.querySelector(`[data-mode="${mode}"]`).setAttribute('aria-current',mode===active?'true':'false');}
     render(active,false);
@@ -559,8 +662,9 @@ for(const mode of MODES) {
     document.querySelector(`[data-reset="${mode}"]`).addEventListener('click',()=>{
         s.values=copy(CONFIG[mode].defaults);if(mode==='rotation')$('rotation-error').textContent='';render(mode);announce(mode);
     });
-    document.querySelector(`[data-step="${mode}"]`).addEventListener('click',()=>{advance(mode,s.values,s.journey);updateJourney(mode);announce(mode,true);resize();});
+    document.querySelector(`[data-step="${mode}"]`).addEventListener('click',()=>{if(mode==='armor')stopArmor();advance(mode,s.values,s.journey);updateJourney(mode);announce(mode,true);resize();});
     document.querySelector(`[data-play="${mode}"]`).addEventListener('click',()=>{
+        if(mode==='armor')stopArmor();
         if(s.journey.done)s.journey=newJourney(mode,s.values,s.seed);
         if(mode==='prd') {
             advance(mode,s.values,s.journey);
@@ -571,6 +675,24 @@ for(const mode of MODES) {
     const sample=document.querySelector(`[data-sample="${mode}"]`);
     if(sample)sample.addEventListener('click',()=>{s.seed+=997;render(mode);announce(mode,true);});
 }
+for(const button of document.querySelectorAll('[data-defense]'))button.addEventListener('click',()=>{
+    state.armor.values.defense=Number(button.dataset.defense);render('armor');announce('armor');
+});
+$('armor-animate').addEventListener('click',()=>{
+    if(armorTimer!==null){stopArmor();return;}
+    const s=state.armor;
+    if(s.journey.done)s.journey=newJourney('armor',s.values,s.seed);
+    updateArmorJourney();
+    $('armor-animate').textContent='暂停对决';$('armor-animate').setAttribute('aria-pressed','true');
+    armorTimer=setInterval(()=>{
+        advance('armor',s.values,s.journey);updateArmorJourney();announce('armor',true);resize();
+        for(const id of ['armor-player','armor-opponent']){
+            $(id).classList.add('is-hit');setTimeout(()=>$(id).classList.remove('is-hit'),220);
+        }
+    },1000);
+});
+$('armor-restart').addEventListener('click',()=>{stopArmor();state.armor.journey=newJourney('armor',state.armor.values,state.armor.seed);updateArmorJourney();announce('armor',true);resize();});
+$('armor-math').addEventListener('toggle',()=>{drawArmorMath();resize();});
 for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>{
     const next=[...state.rotation.values.sequence,button.dataset.action],r=rotationResult(next);
     if(!r.valid){$('rotation-error').textContent=r.errors[0];resize();return;}
@@ -579,7 +701,7 @@ for(const button of document.querySelectorAll('[data-action]'))button.addEventLi
 document.querySelector('[data-undo]').addEventListener('click',()=>{state.rotation.values.sequence.pop();$('rotation-error').textContent='';render('rotation');});
 document.querySelector('[data-clear]').addEventListener('click',()=>{state.rotation.values.sequence=[];$('rotation-error').textContent='';render('rotation');});
 addEventListener('hashchange',activate);
-addEventListener('resize',()=>{drawChart(active,state[active].values,evaluate(active,state[active].values));resize();});
+addEventListener('resize',()=>{drawChart(active,state[active].values,evaluate(active,state[active].values));if(active==='armor')drawArmorMath();resize();});
 document.querySelectorAll('details').forEach(details=>details.addEventListener('toggle',resize));
 new ResizeObserver(()=>resize()).observe(document.querySelector('.lab'));
 window.CombatLab={CONFIG,MODES,evaluate,rotationResult,timedEvents,newJourney,advance,diagnosisWaiting,state,render};

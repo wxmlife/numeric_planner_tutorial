@@ -922,6 +922,11 @@ blockquote {
     }
 }
 
+/* 脚本关闭时也容纳练习5展开的公式与战斗记录；启用后由消息精确回缩。 */
+.combat-tuning-lab[data-mode="armor"] .curve-tuning-lab__frame {
+    height: 3500px;
+}
+
 @media print {
     .formula-chart {
         width: 100%;

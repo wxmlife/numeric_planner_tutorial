@@ -70,7 +70,9 @@ window.addEventListener('message', function(event) {
     if (!frame) {
         return;
     }
-    const height = Math.max(620, Math.min(2400, Math.ceil(data.height) + 2));
+    // 第一章的对决说明展开后会更长，仍按实际内容缩回，避免手机端截断。
+    const maximumHeight = frame.closest('.combat-tuning-lab') ? 3600 : 2400;
+    const height = Math.max(620, Math.min(maximumHeight, Math.ceil(data.height) + 2));
     frame.style.height = `${height}px`;
 });
 

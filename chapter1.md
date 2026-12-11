@@ -825,12 +825,19 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 请给出公式并画出护甲-减伤曲线（-100到500护甲）。
 
+**体验小问：对手变硬以后，这场对决会怎样？**
+两位玩家的英雄都拥有3000生命、1000攻击，每秒同时命中对方一次，首次命中在第1秒；没有暴击、闪避、技能或回血。我方护甲固定为100，对方护甲可在-100到500之间调整，初始也为100。双方使用同一防御模型和同一个K，实验室初始K=150。
+
+先保持K=150，把对方护甲依次改为100、300、500：我方每击造成多少伤害？假设我方能一直攻击，需要几秒击败对方？实际双方互相攻击时，谁先倒下？再调整K，观察同一防御模型的参数如何改变双方掉血速度。每秒先同时结算双方攻击，再判断死亡；同秒倒下记为平局，死亡后不能继续攻击。
+
+这一体验用于理解公式的战斗效果；本题是否合格仍按上面三项数学条件判断，不要求我方获胜，也不另设击杀次数上限。
+
 <!-- combat-lab:armor -->
 <figure class="curve-tuning-lab combat-tuning-lab" data-mode="armor">
   <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" title="第一章互动练习 · 5 护甲曲线" loading="lazy"></iframe>
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" title="第一章互动练习 · 5 护甲曲线与英雄对决" loading="lazy"></iframe>
   </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>使用题目5的参考公式，观察对方护甲提高后，理论击败时间与实际对决结果怎样变化。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
 </figure>
 <!-- /combat-lab:armor -->
 
@@ -864,6 +871,19 @@ $$\text{DamageReduction} = \begin{cases}
 - Armor = 500: 76.92%
 
 零点两侧都趋于0，左右一阶导数都是1/K，因此没有值或斜率突变。负减伤表示易伤，最终伤害为基础伤害×(1−R)，不能把它截成零。20%–80%的要求仅用于题设50–500区间；它不要求零护甲也减伤20%，也不保证所有更高护甲都低于80%。
+
+**把参考公式放进两位英雄的对决：**
+取K=150，我方每击伤害=1000×(1−对方减伤率)。理论击败时间=⌈3000÷每击伤害⌉秒，因为每秒命中一次，首次在第1秒。计算保留未取整的伤害，表内小数只用于显示。
+
+| 对方护甲 | 我方每击伤害 | 我方理论击败时间 | 实际对决结果 |
+| --- | --- | --- | --- |
+| 100 | 600 | 5秒 | 第5秒双方同时倒下，平局 |
+| 300 | 333.33… | 9秒 | 第5秒我方先倒下，对方还剩1333.33…生命 |
+| 500 | 230.769… | 13秒 | 第5秒我方先倒下，对方还剩1846.153…生命 |
+
+三组对决中，我方护甲始终为100，减伤40%，因此每秒受到600伤害，第5秒归零。对方护甲提高后，我方打掉它同样3000生命所需的时间变长，但我方自己的存活时间没有增加。**9秒、13秒是假设我方能持续攻击的理论时间，不是这两场实际发生的击杀时间。**实际回放在第5秒结束；最后一秒双方的攻击仍同时生效。
+
+调整K会同时改变双方的减伤和掉血速度。公式合格与对决胜负是两个问题：**125≤K≤200都符合题目的数学要求，包括K=125**；不能因为某一场我方落败或击杀较慢就判公式不合格。若游戏另有战斗时长目标，应先把目标明确写进题设，再增加验收条件。
 </details>
 
 **题目6：概率系统优化**

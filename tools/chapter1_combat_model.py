@@ -30,12 +30,12 @@ CONFIG = {
         note='每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。',
         controls=[('attack_points','分配给攻击的预算',0,100,10,'点')],
         defaults=dict(attack_points=100), preset=dict(attack_points=100)),
-    'armor': dict(name='5 护甲曲线', title='调一条平滑曲线，同时检查战斗时长',
-        task='教学挑战：护甲50–500时减伤保持20%–80%；ATK1000打HP3000、DEF500的对手，最多14次命中。',
-        formula='减伤 R=A/(K+|A|)；每击伤害=1000×(1−R)；击杀次数=⌈3000/每击伤害⌉',
-        note='K必须大于0；正护甲减伤，负护甲易伤，零点一阶导数连续。每秒命中一次，首次在第1秒。图上20%–80%要求只针对50–500正护甲。',
-        controls=[('k','护甲曲线常数 K',50,300,5,'点')],
-        defaults=dict(k=150), preset=dict(k=150)),
+    'armor': dict(name='5 护甲曲线与英雄对决', title='对手加了防御，我要多打多久？',
+        task='原题要求：护甲50–500时减伤保持20%–80%，支持负护甲，零护甲处减伤为0且一阶导数连续。对决用于观察这条公式带来的体验，胜负不作为答题条件。',
+        formula='减伤 R=A/(K+|A|)；每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉ 秒',
+        note='双方HP3000、ATK1000，我方护甲固定100，对方护甲可调；两人每秒同时命中一次，首次在第1秒，无暴击、闪避、技能或回血。K对双方共用。理论击败时间假设能一直攻击；实际有人倒下就停止，同秒互杀为平局。原题验收只看曲线条件，不额外限制击杀次数。',
+        controls=[('k','护甲曲线常数 K',50,300,5,'点'), ('defense','对方英雄护甲',-100,500,10,'点')],
+        defaults=dict(k=150,defense=100), preset=dict(k=150,defense=100)),
     'prd': dict(name='6 PRD与重置', title='保留30%长期触发率，限制连续失败',
         task='教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。',
         formula='前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次',
@@ -159,6 +159,9 @@ def timed_events(cd: float, skill_damage: float, *, diagnosis: bool = False, reg
 
 
 def evaluate_mode(mode: str, values: dict) -> dict:
+    # 旧调用只有 K 时，使用当前对决的初始护甲；显式非法值仍由 validate 拒绝。
+    if mode == 'armor':
+        values = dict(CONFIG['armor']['defaults'], **values)
     validate(mode, values)
     v = values
     if mode == 'damage':
@@ -183,11 +186,35 @@ def evaluate_mode(mode: str, values: dict) -> dict:
         result = dict(atk=atk, crit=crit, expected=expected, gain=expected / 1300 - 1, base_hit=atk)
         design, player = result['gain'] >= .095 - 1e-12, atk >= 1090
     elif mode == 'armor':
-        k = v['k']
-        hit = 1000 * k / (k + 500)
-        result = dict(reduction50=50 / (50 + k), reduction500=500 / (500 + k), damage=hit,
-                      hits=math.ceil(3000 / hit - 1e-10))
-        design, player = result['reduction50'] >= .2 and result['reduction500'] <= .8, result['hits'] <= 14
+        k, defense = v['k'], v['defense']
+        reduction = defense / (k + abs(defense))
+        hit = 1000 * (1 - reduction)
+        return_hit = 1000 * k / (k + 100)
+        hits = math.ceil(3000 / hit - 1e-10)
+        enemy_hits = math.ceil(3000 / return_hit - 1e-10)
+        duration = min(hits, enemy_hits)
+        winner = 'draw' if hits == enemy_hits else 'player' if hits < enemy_hits else 'opponent'
+        events = []
+        player_hp = opponent_hp = 3000
+        for time in range(1, duration + 1):
+            # 用理论次数判定归零，避免整除边界的浮点残血延长战斗。
+            next_player_hp = 0 if time >= enemy_hits else max(0, 3000 - time * return_hit)
+            next_opponent_hp = 0 if time >= hits else max(0, 3000 - time * hit)
+            events.append(dict(time=time, player_hp=next_player_hp, opponent_hp=next_opponent_hp,
+                               damage_to_player=return_hit, damage_to_opponent=hit,
+                               hp_loss_to_player=player_hp - next_player_hp,
+                               hp_loss_to_opponent=opponent_hp - next_opponent_hp,
+                               winner=winner if time == duration else None))
+            player_hp, opponent_hp = next_player_hp, next_opponent_hp
+        result = dict(reduction50=50 / (50 + k), reduction500=500 / (500 + k),
+                      defense=defense, reduction=reduction, damage=hit, hits=hits, ttk=hits,
+                      return_damage=return_hit, enemy_hits=enemy_hits, enemy_ttk=enemy_hits,
+                      baseline_damage=return_hit, baseline_ttk=enemy_hits,
+                      winner=winner, duration=duration, events=events,
+                      comparison=[dict(defense=a, damage=1000 * k / (k + a),
+                                       ttk=math.ceil(3000 / (1000 * k / (k + a)) - 1e-10))
+                                  for a in (100, 300, 500)])
+        design, player = 125 <= k <= 200, True
     elif mode == 'prd':
         hazards = [min(n * v['c'] / 100, 1) if n < 8 else 1 for n in range(1, 9)]
         survival = 1.
