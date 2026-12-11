@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="7">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="7" data-interactive-tooltips="true">
   <title id="title">±10% 浮动意味着什么</title>
-  <desc id="desc">基础伤害1000在正负10%均匀随机下的伤害区间和分布。参数：基础伤害=1000；把连续区间900–1100分成11个等宽示意小段，均匀分布只是本图假设。。公式7·伤害随机浮动：最终伤害 = 基础伤害 × Random(0.9, 1.1)，本图基础伤害=1000；均匀分布只是示意假设。怎么看：柱子一样高表示各小段差不多一样容易出现；红线只是很多次后的平均值，不是更高概率。。关键点：均值 = 1000。一句话结论：单次伤害会在 900–1100 之间变化，但很多次的平均仍接近 1000；红线不是更容易出现的伤害。</desc>
+  <desc id="desc">基础伤害1000在正负10%均匀随机下的伤害区间和分布。参数：基础伤害=1000；把900–1100分成10个等宽区间；均匀分布是本图假设。。公式7·伤害随机浮动：最终伤害 = 基础伤害 × Random(0.9, 1.1)，本图基础伤害=1000；均匀分布只是示意假设。怎么看：柱子一样高表示各小段差不多一样容易出现；红线只是很多次后的平均值，不是更高概率。。关键点：均值1000；每个20点宽的小区间概率都为10%。一句话结论：单次伤害会在 900–1100 之间变化，但很多次的平均仍接近 1000；红线不是更容易出现的伤害。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -12,34 +72,42 @@
   <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">±10% 浮动意味着什么</text>
   <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
   <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 7</text>
-  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础伤害=1000；把连续区间900–1100分成11个等宽示意小段，均匀分布只是本图假设。</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础伤害=1000；把900–1100分成10个等宽区间；均匀分布是本图假设。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="7" data-series="bar">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
   <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 7 · 伤害随机浮动 ：最终伤害 = 基础伤害 × Random(0.9, 1.1)</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">本图基础伤害=1000；均匀分布只是示意假设</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">本图基础伤害=1000；均匀分布只是示意假设</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
-  <rect x="138" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <text x="168" y="493" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">900</text>
-  <rect x="202" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="266" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="330" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="394" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="458" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="138" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="208.4" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="278.8" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="349.2" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="419.6" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="490" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="560.4" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="630.8" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="701.2" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <rect x="771.6" y="300" width="66.4" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
+  <text x="136" y="493" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">900</text>
   <text x="488" y="493" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1000</text>
-  <rect x="522" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="586" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="650" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="714" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <rect x="778" y="300" width="60" height="178" rx="5" fill="#2F80ED" opacity="0.88"/>
-  <text x="808" y="493" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1100</text>
+  <text x="840" y="493" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1100</text>
   <line x1="136" y1="478" x2="840" y2="478" stroke="#14213D" stroke-width="1.5"/>
   <line x1="488" y1="289" x2="488" y2="478" stroke="#F16B5B" stroke-width="2.5" stroke-dasharray="6 5"/>
-  <rect x="500" y="269" width="130" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
-  <text x="510" y="289" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">均值 = 1000</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="均值1000；每个20点宽的小区间概率都为10%">
+  <circle cx="488" cy="354" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="488" cy="354" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="488" cy="354" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="380" y="521" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="390" y="541" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">均值1000；每个20点宽的小区间概率</text>
+  <text x="390" y="557" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">都为10%</text>
+  </g>
+  </g>
   <text x="840" y="511" font-size="11" font-weight="650" fill="#14213D" text-anchor="end" data-role="x-axis-title">最终伤害（点）</text>
   <text x="136" y="284" font-size="11" font-weight="650" fill="#14213D" text-anchor="start">均匀分布（假设）</text>
   <g data-section="how-to-read">

@@ -194,7 +194,7 @@ async function inspectViewport(page, chapterUrl, width, height, expectedFigureCo
 
 async function openChapterForChartChecks(page, chapterUrl) {
     await page.goto(chapterUrl, { waitUntil: 'domcontentloaded' });
-    if (new URL(chapterUrl).pathname.endsWith('/chapter6.html')) {
+    if (/\/chapter(?:1|6)\.html$/.test(new URL(chapterUrl).pathname)) {
         // Answer figures are intentionally collapsed in the lesson. Open
         // them for the geometry pass; integration tests protect the default.
         await page.locator('article details').evaluateAll((answers) => {
@@ -623,14 +623,17 @@ const chapterScenarios = [
         key: 'chapter1',
         pageName: 'chapter1.html',
         assetSubdir: 'chapter1',
-        figureCount: 22,
-        frameCount: 12,
-        imageCount: 10,
+        figureCount: 29,
+        frameCount: 29,
+        imageCount: 0,
         firstGraphic: 'iframe',
         noXAxis: new Set(['rotation-and-stat-dps.svg', 'weighted-combat-power.svg']),
         xAxisCounts: null,
         touchSvg: 'damage-models.svg',
-        checkAllEmbeddedGeometry: false,
+        checkAllEmbeddedGeometry: true,
+        strictTooltipTextCollisions: true,
+        strictMarkerTextCollisions: true,
+        minimumFontSize: 11,
         interactiveCounts: {
             'damage-models.svg': 5,
             'negative-armor.svg': 3,
@@ -644,6 +647,23 @@ const chapterScenarios = [
             'combo-score.svg': 1,
             'attack-speed-dps.svg': 2,
             'exercise-armor-curve.svg': 3,
+            'damage-randomness.svg': 1,
+            'growth-curves.svg': 1,
+            'weighted-combat-power.svg': 1,
+            'nonlinear-combat-power.svg': 1,
+            'cooldown-budget.svg': 1,
+            'mana-regeneration.svg': 1,
+            'rage-generation.svg': 1,
+            'skill-scaling.svg': 1,
+            'frame-advantage.svg': 1,
+            'rotation-and-stat-dps.svg': 1,
+            'exercise-1-damage-models.svg': 1,
+            'exercise-2-critical-choice.svg': 1,
+            'exercise-3-cooldown-dps.svg': 1,
+            'exercise-4-marginal-gain.svg': 1,
+            'exercise-6-prd.svg': 1,
+            'exercise-7-rotation.svg': 1,
+            'exercise-8-diagnosis.svg': 1,
         },
     },
     {

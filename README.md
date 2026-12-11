@@ -4,10 +4,13 @@
 
 - [在线阅读](https://wxmlife.github.io/numeric_planner_tutorial/)
 - [教程目录](index.md)
+- [第一章：战斗数值系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html)
 - [第五章：游戏经济系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter5.html)
 - [第六章：抽卡与掉落系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter6.html)
 
 本项目基于 [zsc/numeric_planner_tutorial](https://github.com/zsc/numeric_planner_tutorial)，保留原项目历史，并加入第一至第六章的公式图解与交互学习内容。第六章包含独立抽取、PRD、软硬保底、指定 UP、掉落收益和收入假设六种调参练习，可同时观察理论结果与玩家体验。
+
+第一章的 8 道习题均配有答案图解和互动练习：对比伤害、选择装备、调节冷却、分配属性、设计护甲与 PRD、编排技能循环、诊断资源瓶颈。学习者既能验证数值目标，也能逐步观察同一规则下的实际战斗过程。
 
 ## 本地阅读
 

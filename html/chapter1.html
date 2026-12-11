@@ -182,8 +182,9 @@
         
         <main class="content">
             <article>
-                <h1 id="1">第1章：战斗数值系统</h1>
-<p>战斗系统是游戏的核心玩法载体，而战斗数值则是这个系统的灵魂。从最简单的"石头剪刀布"到复杂的MMORPG战斗，背后都有一套精密的数学模型在支撑。本章将深入探讨战斗数值系统的设计原理，从基础伤害公式到概率机制，从属性体系到技能平衡，帮助你建立完整的战斗数值设计方法论。</p>
+<h1 id="1">第1章：战斗数值系统</h1>
+<p>战斗系统是游戏的核心玩法载体，而战斗数值则是这个系统的灵魂。从最简单的&quot;石头剪刀布&quot;到复杂的MMORPG战斗，背后都有一套精密的数学模型在支撑。本章将深入探讨战斗数值系统的设计原理，从基础伤害公式到概率机制，从属性体系到技能平衡，帮助你建立完整的战斗数值设计方法论。</p>
+<p>建议按“读懂公式和坐标 → 预测结果 → 调参数或安排动作 → 体验一场战斗 → 对照折叠答案”的顺序学习。图中的教学参数会写清楚，实验室同时检查数值目标和玩家等待、伤害或资源条件；单场幸运结果不代表长期设计合格。新增调参范围属于教学挑战，不是通用的游戏平衡标准。</p>
 <h2 id="_1">学习目标</h2>
 <p>完成本章学习后，你将能够：</p>
 <ol>
@@ -196,22 +197,21 @@
 <h2 id="11">1.1 基础伤害公式设计</h2>
 <h3 id="111-vs">1.1.1 加法模型 vs 乘法模型</h3>
 <p>伤害计算是战斗系统的基石。最基础的伤害公式可以表示为：</p>
-<p>$$\text{Damage} = f(\text{ATK}, \text{DEF})$$
-其中，$f$是我们需要设计的函数。两种最常见的模型是：</p>
+<p>$$\text{Damage} = f(\text{ATK}, \text{DEF})$$</p>
+<p>其中，$f$是我们需要设计的函数。两种最常见的模型是：</p>
 <p><strong>加法模型（减法模型）：</strong>
-$$\text{Damage} = \text{ATK} - \text{DEF}$$
-这是最直观的模型，防御力直接减少受到的伤害。这种模型的特点是：</p>
+$$\text{Damage} = \text{ATK} - \text{DEF}$$</p>
+<p>这是最直观的模型，防御力直接减少受到的伤害。这种模型的特点是：</p>
 <ul>
 <li>防御力的价值是线性的，每点防御力减少1点伤害</li>
 <li>当防御力接近或超过攻击力时，战斗会变得冗长甚至无法结束</li>
 <li>适合数值区间较小的游戏，如早期的回合制RPG</li>
 </ul>
 <p>为了避免负伤害，通常会加入最小伤害保护：
-$$\text{Damage} = \max(\text{ATK} - \text{DEF}, \text{MinDamage})$$
-其中$\text{MinDamage}$通常设为1或者$\text{ATK} \times 0.1$。</p>
+$$\text{Damage} = \max(\text{ATK} - \text{DEF}, \text{MinDamage})$$</p>
+<p>其中$\text{MinDamage}$通常设为1或者$\text{ATK} \times 0.1$。</p>
 <p><strong>乘法模型（除法模型）：</strong>
-$$\text{Damage} = \text{ATK} \times \frac{100}{100 + \text{DEF}}$$
-这种模型中，防御力提供百分比减伤。特点包括：</p>
+$$\text{Damage} = \text{ATK} \times \frac{100}{100 + \text{DEF}}$$</p>
 <!-- formula-chart:damage-models -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="1,2,3,4">
   <div class="formula-chart__viewport">
@@ -220,20 +220,20 @@ $$\text{Damage} = \text{ATK} \times \frac{100}{100 + \text{DEF}}$$
   <figcaption id="formula-chart-caption-damage-models"><span>公式图解</span>ATK=100，最低伤害=10；红实线、黄虚线、蓝点线分别对应公式2、3、4。<a class="formula-chart__open" href="assets/formula-charts/chapter1/damage-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>这种模型中，防御力提供百分比减伤。特点包括：</p>
 <ul>
-<li>防御力的收益递减，符合边际效应递减规律</li>
+<li>减伤率的绝对增量递减；但在只受此类伤害的模型中，有效生命为HP×(1+DEF/100)，仍随防御线性增加，不能据此断言高防御无用</li>
 <li>不会出现零伤害的情况（除非ATK=0）</li>
 <li>更容易控制伤害的上下限</li>
 <li>适合数值跨度大的游戏</li>
 </ul>
 <h3 id="112">1.1.2 混合模型与高级公式</h3>
 <p>实际游戏中，往往使用更复杂的混合模型：</p>
-<p><strong>《英雄联盟》的护甲公式：</strong>
+<p><strong>以《英雄联盟》类护甲机制为背景的教学模型：</strong>
 $$\text{DamageMultiplier} = \begin{cases}
 \frac{100}{100 + \text{Armor}} &amp; \text{if Armor} \geq 0 \\
 2 - \frac{100}{100 - \text{Armor}} &amp; \text{if Armor} &lt; 0
-\end{cases}$$
-这个公式巧妙地处理了负护甲（护甲穿透）的情况，使其产生递增伤害而非无限伤害。</p>
+\end{cases}$$</p>
 <!-- formula-chart:negative-armor -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="5">
   <div class="formula-chart__viewport">
@@ -242,9 +242,9 @@ $$\text{DamageMultiplier} = \begin{cases}
   <figcaption id="formula-chart-caption-negative-armor"><span>公式图解</span>A=护甲，M=伤害倍率；A=0 时 M=1，最终伤害=基础伤害×M。<a class="formula-chart__open" href="assets/formula-charts/chapter1/negative-armor.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<p><strong>《魔兽世界》的护甲公式：</strong>
-$$\text{DamageReduction} = \frac{\text{Armor}}{\text{Armor} + K \times \text{AttackerLevel}}$$
-其中$K$是一个常数（通常在400-500之间），这个公式考虑了攻击者等级，使得护甲的效果会随着敌人等级提升而降低。</p>
+<p>这个教学模型处理了负护甲的情况：护甲越负，伤害倍率越接近2，但不会无限增长。护甲削减与穿透是否允许把护甲降到负数，须另写规则；这里不将其当作任何游戏当前版本的完整实现。</p>
+<p><strong>以等级差为背景的护甲教学模型：</strong>
+$$\text{DamageReduction} = \frac{\text{Armor}}{\text{Armor} + K \times \text{AttackerLevel}}$$</p>
 <!-- formula-chart:level-scaled-armor -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="6">
   <div class="formula-chart__viewport">
@@ -253,27 +253,27 @@ $$\text{DamageReduction} = \frac{\text{Armor}}{\text{Armor} + K \times \text{Att
   <figcaption id="formula-chart-caption-level-scaled-armor"><span>公式图解</span>K=450护甲/级；对比攻击者20、40、60级，纵轴是挡掉伤害的比例。<a class="formula-chart__open" href="assets/formula-charts/chapter1/level-scaled-armor.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>其中$K$的单位是护甲/级；本图取450作为教学参数，不是某个版本的官方常数。正护甲、正等级条件下，攻击者等级越高，同样护甲的减伤比例越低。</p>
 <h3 id="113">1.1.3 伤害浮动与随机性</h3>
-<p>为了避免战斗过于机械，通常会给伤害加入一定的浮动范围：
-$$\text{FinalDamage} = \text{BaseDamage} \times \text{Random}(0.9, 1.1)$$
-这个±10%的浮动是许多游戏的默认选择，既保证了一定的随机性，又不会让玩家感觉失控。</p>
+<p>为了避免战斗过于机械，通常会给伤害加入一定的浮动范围：</p>
+<p>$$\text{FinalDamage} = \text{BaseDamage} \times \text{Random}(0.9, 1.1)$$</p>
 <!-- formula-chart:damage-randomness -->
-<figure class="formula-chart" data-formulas="7">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/damage-randomness.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-damage-randomness" aria-label="打开大图：±10% 浮动意味着什么">
-    <img src="assets/formula-charts/chapter1/damage-randomness.svg" alt="基础伤害1000在正负10%均匀随机下的伤害区间和分布" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-damage-randomness"><span>公式图解</span>基础伤害=1000；把连续区间900–1100分成11个等宽示意小段，均匀分布只是本图假设。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="7">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/damage-randomness.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-damage-randomness" title="交互图表：±10% 浮动意味着什么；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-damage-randomness"><span>公式图解</span>基础伤害=1000；把900–1100分成10个等宽区间；均匀分布是本图假设。<a class="formula-chart__open" href="assets/formula-charts/chapter1/damage-randomness.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>这里把Random明确设为0.9至1.1之间的均匀分布，作为±10%浮动示例。它的平均倍率为1；浮动是否适合某种战斗，应结合击杀次数和短战斗结果验证。</p>
 <h3 id="114">1.1.4 收益递减的数学实现</h3>
 <p>收益递减是数值设计中的重要概念，可以避免单一属性的过度堆叠。常用的收益递减函数包括：</p>
 <p><strong>对数函数：</strong>
-$$\text{Effect} = a \times \ln(1 + b \times \text{Stat})$$
-<strong>双曲线函数：</strong>
-$$\text{Effect} = \frac{a \times \text{Stat}}{b + \text{Stat}}$$
-<strong>平方根函数：</strong>
-$$\text{Effect} = a \times \sqrt{\text{Stat}}$$
-这些函数都具有导数递减的特性，即每增加相同的属性点数，获得的收益会越来越少。</p>
+$$\text{Effect} = a \times \ln(1 + b \times \text{Stat})$$</p>
+<p><strong>双曲线函数：</strong>
+$$\text{Effect} = \frac{a \times \text{Stat}}{b + \text{Stat}}$$</p>
+<p><strong>平方根函数：</strong>
+$$\text{Effect} = a \times \sqrt{\text{Stat}}$$</p>
 <!-- formula-chart:diminishing-returns -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="8,9,10">
   <div class="formula-chart__viewport">
@@ -282,6 +282,7 @@ $$\text{Effect} = a \times \sqrt{\text{Stat}}$$
   <figcaption id="formula-chart-caption-diminishing-returns"><span>公式图解</span>三条曲线都除以各自在 x=1000 时的值，因此终点被人为对齐为1，只比较形状。<a class="formula-chart__open" href="assets/formula-charts/chapter1/diminishing-returns.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>这些函数都具有导数递减的特性，即每增加相同的属性点数，获得的收益会越来越少。</p>
 <h2 id="12">1.2 属性体系与克制关系</h2>
 <h3 id="121">1.2.1 基础属性设计</h3>
 <p>一个完整的属性体系通常包含以下几类：</p>
@@ -302,7 +303,7 @@ $$\text{Effect} = a \times \sqrt{\text{Stat}}$$
 <li>抗性（Resistance）：减少异常状态的概率或持续时间</li>
 </ul>
 <p>属性之间的关系可以用矩阵表示：</p>
-<div class="codehilite"><pre><span></span><code>属性影响矩阵：
+<pre><code>属性影响矩阵：
         伤害  生存  节奏  策略
 ATK      ◆     ·     ·     ◇
 DEF      ·     ◆     ·     ◇
@@ -310,15 +311,14 @@ SPD      ◇     ◇     ◆     ◇
 CRIT     ◆     ·     ◇     ◆
 
 ◆ 强相关  ◇ 中等相关  · 弱相关
-</code></pre></div>
-
+</code></pre>
 <h3 id="122">1.2.2 属性克制系统</h3>
-<p>克制系统是创造战斗深度的重要工具。最经典的是"石头剪刀布"模型：</p>
-<div class="codehilite"><pre><span></span><code>简单克制环：
+<p>克制系统是创造战斗深度的重要工具。最经典的是&quot;石头剪刀布&quot;模型：</p>
+<pre><code>简单克制环：
    火 → 风 → 土 → 水 → 火
    (1.5x伤害)
 
-复杂克制网：
+一个待诊断的克制网（行是攻击方，列是防守方）：
         火   水   风   土   光   暗
 火      1.0  0.5  1.5  1.0  1.0  1.0
 水      1.5  1.0  0.5  1.0  1.0  1.0  
@@ -326,33 +326,33 @@ CRIT     ◆     ·     ◇     ◆
 土      1.0  1.0  1.0  1.0  1.0  1.0
 光      1.0  1.0  1.0  1.0  1.0  1.5
 暗      1.0  1.0  1.0  1.0  1.5  1.0
-</code></pre></div>
-
+</code></pre>
+<p>上面两个例子不是同一套规则。第二张表刻意保留了问题：土没有克制或被克制对象，光和暗的行平均倍率均为1.083，而火、水、风、土均为1。在各属性出场率相同时，它不能直接作为平衡配置；需调整关系或明确补偿成本。</p>
 <p>克制系统的设计原则：</p>
 <ol>
 <li><strong>平衡性</strong>：每个属性都应有克制和被克制的对象</li>
 <li><strong>可记忆性</strong>：克制关系应符合直觉或有内在逻辑</li>
 <li><strong>战略深度</strong>：玩家需要根据敌人属性调整队伍配置</li>
-<li><strong>避免绝对优势</strong>：不应存在全面优于其他属性的"最强属性"</li>
+<li><strong>避免绝对优势</strong>：不应存在全面优于其他属性的&quot;最强属性&quot;</li>
 </ol>
 <h3 id="123">1.2.3 属性成长曲线</h3>
 <p>角色属性随等级的成长通常遵循以下模式：</p>
 <p><strong>线性成长：</strong>
-$$\text{Stat}_{\text{level}} = \text{Base} + \text{Growth} \times \text{Level}$$
-<strong>多项式成长：</strong>
-$$\text{Stat}_{\text{level}} = \text{Base} + a \times \text{Level} + b \times \text{Level}^2$$
-<strong>指数成长：</strong>
-$$\text{Stat}_{\text{level}} = \text{Base} \times (1 + \text{GrowthRate})^{\text{Level}}$$
-不同的成长模式会导致不同的游戏体验：</p>
+$$\text{Stat}_{\text{level}} = \text{Base} + \text{Growth} \times \text{Level}$$</p>
+<p><strong>多项式成长：</strong>
+$$\text{Stat}_{\text{level}} = \text{Base} + a \times \text{Level} + b \times \text{Level}^2$$</p>
+<p><strong>指数成长：</strong>
+$$\text{Stat}_{\text{level}} = \text{Base} \times (1 + \text{GrowthRate})^{\text{Level}}$$</p>
 <!-- formula-chart:growth-curves -->
-<figure class="formula-chart" data-formulas="11,12,13">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/growth-curves.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-growth-curves" aria-label="打开大图：成长模型决定后期膨胀速度">
-    <img src="assets/formula-charts/chapter1/growth-curves.svg" alt="线性、多项式和指数属性成长在1到100级的对比曲线" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-growth-curves"><span>公式图解</span>L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="11,12,13">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/growth-curves.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-growth-curves" title="交互图表：成长模型决定后期膨胀速度；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-growth-curves"><span>公式图解</span>L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。<a class="formula-chart__open" href="assets/formula-charts/chapter1/growth-curves.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<div class="codehilite"><pre><span></span><code>属性成长对比（严格按图中公式参数，Level 直接从1代入）：
+<p>不同的成长模式会导致不同的游戏体验：</p>
+<pre><code>属性成长对比（严格按图中公式参数，Level 直接从1代入）：
       Linear  Polynomial  Exponential
 L1    120     110.5       105
 L25   600     662.5       338.6
@@ -361,44 +361,43 @@ L75   1600    3662.5      3883.3
 L100  2100    6100        13150.1
 
 L100÷L1 ≈ 17.5x  55.2x       125.2x
-</code></pre></div>
-
+</code></pre>
 <h3 id="124">1.2.4 属性权重与战力评分</h3>
-<p>战力（Combat Power）是对角色综合实力的量化评估。一个简单的战力公式：
-$$\text{CP} = w_1 \times \text{ATK} + w_2 \times \text{DEF} + w_3 \times \text{HP} + w_4 \times \text{SPD}$$
-其中权重$w_i$的确定需要考虑：</p>
+<p>战力（Combat Power）是对角色综合实力的量化评估。一个简单的战力公式：</p>
+<p>$$\text{CP} = w_1 \times \text{ATK} + w_2 \times \text{DEF} + w_3 \times \text{HP} + w_4 \times \text{SPD}$$</p>
 <!-- formula-chart:weighted-combat-power -->
-<figure class="formula-chart" data-formulas="14">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/weighted-combat-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-weighted-combat-power" aria-label="打开大图：线性战力是一张贡献账单">
-    <img src="assets/formula-charts/chapter1/weighted-combat-power.svg" alt="攻击、防御、生命和速度在加权战力中的堆叠贡献" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-weighted-combat-power"><span>公式图解</span>ATK=1000、DEF=500、HP=5000、SPD=100；权重依次为1、0.8、0.1、4。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="14">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/weighted-combat-power.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-weighted-combat-power" title="交互图表：线性战力是一张贡献账单；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-weighted-combat-power"><span>公式图解</span>ATK=1000、DEF=500、HP=5000、SPD=100；权重依次为1、0.8、0.1、4。<a class="formula-chart__open" href="assets/formula-charts/chapter1/weighted-combat-power.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>其中权重$w_i$的确定需要考虑：</p>
 <ol>
 <li>属性在实际战斗中的重要性</li>
 <li>属性的获取难度</li>
 <li>属性之间的协同效应</li>
 </ol>
-<p>更精确的战力计算会考虑属性的非线性效果：
-$$\text{CP} = \sqrt{\text{ATK} \times \text{HP}} + \text{DEF} \times 0.8 + \text{CritScore}$$
-其中：
+<p>战力也可以考虑属性的非线性组合，但公式复杂并不等于更精确。下面是需要进一步标定的示例：</p>
+<p>$$\text{CP} = \sqrt{\text{ATK} \times \text{HP}} + \text{DEF} \times 0.8 + \text{CritScore}$$</p>
+<p>其中：
 $$\text{CritScore} = \text{CritRate} \times \text{CritMultiplier}$$</p>
 <!-- formula-chart:nonlinear-combat-power -->
-<figure class="formula-chart" data-formulas="15,16">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/nonlinear-combat-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-nonlinear-combat-power" aria-label="打开大图：非线性战力体现属性协同">
-    <img src="assets/formula-charts/chapter1/nonlinear-combat-power.svg" alt="攻击生命协同、防御和暴击分数对非线性战力的贡献分解" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-nonlinear-combat-power"><span>公式图解</span>ATK=1000、HP=5000、DEF=500、暴击率=30%、暴击总倍率=2倍。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="15,16">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/nonlinear-combat-power.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-nonlinear-combat-power" title="交互图表：非线性战力体现属性协同；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-nonlinear-combat-power"><span>公式图解</span>ATK=1000、HP=5000、DEF=500、暴击率=30%、暴击总倍率=2倍。<a class="formula-chart__open" href="assets/formula-charts/chapter1/nonlinear-combat-power.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>在图中参数下，攻击与生命项约2236.07，防御项400，暴击项只有0.6，三者尺度明显不一致。若希望战力反映实战，应先归一化并校准各项权重，再用对局结果检验；不能直接把这个总分当作胜负预测。</p>
 <h2 id="13">1.3 概率机制设计</h2>
 <h3 id="131">1.3.1 暴击系统</h3>
-<p>暴击是最常见的概率机制，基本公式为：
-$$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + \text{CritRate} \times (\text{CritMultiplier} - 1)]$$
-例如，50%暴击率和200%暴击伤害的期望伤害为：
-$$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + 0.5 \times (2 - 1)] = 1.5 \times \text{BaseDamage}$$
-暴击系统的设计要点：</p>
+<p>暴击是最常见的概率机制，基本公式为：</p>
+<p>$$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + \text{CritRate} \times (\text{CritMultiplier} - 1)]$$</p>
+<p>本章的暴击伤害均指总倍率：200%就是普通伤害的2倍，并非额外再加200%。例如，50%暴击率和200%暴击伤害的期望伤害为：
+$$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + 0.5 \times (2 - 1)] = 1.5 \times \text{BaseDamage}$$</p>
 <!-- formula-chart:critical-expectation -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="17,18">
   <div class="formula-chart__viewport">
@@ -407,62 +406,62 @@ $$\text{ExpectedDamage} = \text{BaseDamage} \times [1 + 0.5 \times (2 - 1)] = 1.
   <figcaption id="formula-chart-caption-critical-expectation"><span>公式图解</span>基础伤害归一化为1；M明确表示暴击时的总倍率：1.5倍、2倍、2.5倍。<a class="formula-chart__open" href="assets/formula-charts/chapter1/critical-expectation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>暴击系统的设计要点：</p>
 <ol>
-<li><strong>上限设置</strong>：通常暴击率上限为100%，暴击伤害上限为300-500%</li>
+<li><strong>上限设置</strong>：暴击率应限制在0%至100%；暴击总倍率的上限要按目标体验和其他乘区验证</li>
 <li><strong>收益平衡</strong>：暴击率和暴击伤害的收益应该平衡</li>
 <li><strong>反暴击机制</strong>：如韧性、暴击抵抗等</li>
 </ol>
 <h3 id="132-vs">1.3.2 真随机 vs 伪随机</h3>
-<p><strong>真随机（True Random）：</strong>
-每次判定都是独立的，符合概率论：</p>
-<div class="codehilite"><pre><span></span><code><span class="mf">30</span><span class="err">%</span><span class="n">暴击率的实际分布</span><span class="err">：</span>
-<span class="n">连续10次不暴击概率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.7</span><span class="o">^</span><span class="mf">10</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.8</span><span class="err">%</span>
-<span class="n">连续5次暴击概率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3</span><span class="o">^</span><span class="mf">5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.24</span><span class="err">%</span>
-</code></pre></div>
+<p><strong>固定概率的独立抽取（本章俗称“真随机”）：</strong>
+每次判定相互独立。它可以由合格的伪随机数生成器（PRNG）实现；PRNG不等于下文会改变事件概率的PRD：</p>
+<pre><code>30%暴击率的实际分布：
+连续10次不暴击概率 = 0.7^10 = 2.8%
+连续5次暴击概率 = 0.3^5 = 0.24%
+</code></pre>
+<p><strong>伪随机分布（PRD）：</strong>
+通过失败后逐步提高条件概率、成功后重置，缩短连续失败。初始概率C必须根据目标长期率重新标定：</p>
+<pre><code>PRD（Pseudo Random Distribution）算法：
+初始概率 C ≈ 0.1189491927（纯PRD对应长期30%）
+本轮第n次概率 h(n) = min(n×C, 1)
+触发后，下一次从n=1、概率C重新开始
 
-<p><strong>伪随机（Pseudo Random）：</strong>
-通过算法调整，使实际结果更接近期望值：</p>
-<div class="codehilite"><pre><span></span><code><span class="nv">PRD</span>（<span class="nv">Pseudo</span><span class="w"> </span><span class="k">Random</span><span class="w"> </span><span class="nv">Distribution</span>）算法：
-初始概率<span class="w"> </span><span class="nv">C</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>.<span class="mi">08474</span>（对应<span class="mi">30</span><span class="o">%</span>期望）
-每次未触发，下次概率<span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nv">C</span>
-触发后重置为<span class="nv">C</span>
-
-实际触发序列：
-次数:<span class="w">  </span><span class="mi">1</span><span class="w">     </span><span class="mi">2</span><span class="w">     </span><span class="mi">3</span><span class="w">     </span><span class="mi">4</span><span class="w">     </span><span class="mi">5</span>
-概率:<span class="w"> </span><span class="mi">8</span>.<span class="mi">5</span><span class="o">%</span><span class="w">  </span><span class="mi">16</span>.<span class="mi">9</span><span class="o">%</span><span class="w"> </span><span class="mi">25</span>.<span class="mi">4</span><span class="o">%</span><span class="w"> </span><span class="mi">33</span>.<span class="mi">9</span><span class="o">%</span><span class="w"> </span><span class="mi">42</span>.<span class="mi">4</span><span class="o">%</span>
-</code></pre></div>
-
+连续未触发时的条件概率：
+次数:  1       2       3       4       5       8       9
+概率: 11.895% 23.790% 35.685% 47.580% 59.475% 95.159% 100%
+</code></pre>
+<p>计算时令S₀=1、Sₙ=∏ᵢ₌₁ⁿ[1−h(i)]，则平均等待E[X]=Σₙ≥₀Sₙ，长期触发率为1/E[X]。上述C给出E[X]≈3.3333，因此长期率30%；它最多允许8次失败，第9次必出。题目6另加“第8次必出”，所以要重新标定，不能直接复用同一个C。</p>
 <p>PRD的优点：</p>
 <ul>
-<li>避免长时间不触发或连续触发</li>
+<li>给连续失败设置可计算的边界，但仍可能连续触发</li>
 <li>玩家体验更稳定</li>
-<li>仍保持期望值不变</li>
+<li>在常数正确标定后，长期触发率符合设计目标</li>
 </ul>
 <h3 id="133">1.3.3 闪避与命中系统</h3>
 <p>闪避系统通常有两种实现方式：</p>
-<p><strong>独立判定：</strong>
-$$\text{HitChance} = \text{Accuracy} - \text{Evasion}$$
-<strong>乘法判定：</strong>
-$$\text{HitChance} = \text{Accuracy} \times (1 - \text{Evasion})$$
-两种方式的区别：</p>
+<p><strong>差值判定：</strong>
+$$\text{HitChance} = \min(1,\max(0,\text{Accuracy} - \text{Evasion}))$$</p>
+<p><strong>两个独立阶段的乘法判定：</strong>
+$$\text{HitChance} = \text{Accuracy} \times (1 - \text{Evasion})$$</p>
 <!-- formula-chart:hit-evasion -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="19,20">
   <div class="formula-chart__viewport">
     <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/hit-evasion.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-hit-evasion" title="交互图表：两种命中判定的差距会随闪避扩大；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
   </div>
-  <figcaption id="formula-chart-caption-hit-evasion"><span>公式图解</span>准确率A=90%，闪避率E从0%增加到90%；公式19结果最低截到0。<a class="formula-chart__open" href="assets/formula-charts/chapter1/hit-evasion.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+  <figcaption id="formula-chart-caption-hit-evasion"><span>公式图解</span>准确率A=90%，闪避率E从0%增加到90%；公式19夹紧到0–100%。<a class="formula-chart__open" href="assets/formula-charts/chapter1/hit-evasion.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<div class="codehilite"><pre><span></span><code>例：90%命中 vs 20%闪避
-独立判定：命中率 = 90% - 20% = 70%
+<p>两种方式的区别：</p>
+<pre><code>例：90%命中 vs 20%闪避
+差值判定：命中率 = 90% - 20% = 70%
 乘法判定：命中率 = 90% × (1 - 20%) = 72%
-</code></pre></div>
-
+</code></pre>
+<p>两种公式不是同一概率过程的两种写法。差值模型直接得到一次命中判定的概率；乘法模型则要求先通过准确率判定，再独立通过“不闪避”判定。准确率与闪避率均按0至1输入。</p>
 <h3 id="134">1.3.4 概率上的常见误区</h3>
 <p><strong>赌徒谬误：</strong>
-玩家常认为"已经5次没暴击了，下次一定会暴击"。实际上在真随机系统中，每次判定都是独立的。</p>
+玩家常认为&quot;已经5次没暴击了，下次一定会暴击&quot;。实际上在真随机系统中，每次判定都是独立的。</p>
 <p><strong>小数定律：</strong>
-玩家会从少量样本中得出错误结论。比如"我测试了10次，暴击了6次，所以暴击率是60%"（实际可能是30%）。</p>
+玩家会从少量样本中得出错误结论。比如&quot;我测试了10次，暴击了6次，所以暴击率是60%&quot;（实际可能是30%）。</p>
 <p>为了改善玩家体验，可以采用：</p>
 <ol>
 <li>保底机制：连续N次未触发后，第N+1次必定触发</li>
@@ -471,17 +470,18 @@ $$\text{HitChance} = \text{Accuracy} \times (1 - \text{Evasion})$$
 </ol>
 <h2 id="14">1.4 技能系统与资源平衡</h2>
 <h3 id="141">1.4.1 技能冷却时间设计</h3>
-<p>技能冷却（Cooldown, CD）是控制战斗节奏的核心机制。设计原则：
-$$\text{CD} = \frac{\text{SkillPower}}{\text{DesiredFrequency}} \times \text{BalanceFactor}$$
-技能分类与典型CD：</p>
+<p>技能冷却（Cooldown, CD）是控制战斗节奏的核心机制。下面用“每秒允许多少技能强度”反推冷却：</p>
+<p>$$\text{CD} = \frac{\text{SkillPower}}{\text{BudgetPerSecond}} \times \text{BalanceFactor}$$</p>
 <!-- formula-chart:cooldown-budget -->
-<figure class="formula-chart" data-formulas="21">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/cooldown-budget.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-cooldown-budget" aria-label="打开大图：技能强度、频率与冷却预算">
-    <img src="assets/formula-charts/chapter1/cooldown-budget.svg" alt="技能强度和期望频率共同决定冷却时间的热力图" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-cooldown-budget"><span>公式图解</span>SkillPower=1–12（无量纲），预算频率=0.1–1次/秒，无量纲BalanceFactor=1；每格写冷却秒数。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="21">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/cooldown-budget.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-cooldown-budget" title="交互图表：技能强度与每秒预算决定冷却；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-cooldown-budget"><span>公式图解</span>技能强度=1–12，预算=0.1–1强度/秒，平衡系数=1；每格写冷却秒数。<a class="formula-chart__open" href="assets/formula-charts/chapter1/cooldown-budget.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>SkillPower是单次技能的教学强度，BudgetPerSecond是每秒强度预算，BalanceFactor是无量纲调整系数。若强度为6、预算为2强度/秒、调整系数为1，CD就是3秒，实际释放频率是1/3次/秒。预算不是技能的目标施放频率；若已知目标频率f且没有其他限制，CD应为1/f。</p>
+<p>技能分类与典型CD：</p>
 <ul>
 <li><strong>普攻</strong>：0-1秒，核心输出手段</li>
 <li><strong>小技能</strong>：3-6秒，战术性技能</li>
@@ -490,12 +490,11 @@ $$\text{CD} = \frac{\text{SkillPower}}{\text{DesiredFrequency}} \times \text{Bal
 </ul>
 <p>CD缩减的计算方式：</p>
 <p><strong>加法叠加（容易失衡）：</strong>
-$$\text{FinalCD} = \text{BaseCD} \times \max(0, 1 - \sum_i \text{CDR}_i)$$
-<strong>乘法叠加（推荐）：</strong>
-$$\text{FinalCD} = \text{BaseCD} \times (1 - \text{CDR}_1) \times (1 - \text{CDR}_2) \times ...$$
-<strong>混合模式（更精细的控制）：</strong>
-$$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
-这确保了CD不会低于原始值的40%。</p>
+$$\text{FinalCD} = \text{BaseCD} \times \max(0, 1 - \sum_i \text{CDR}_i)$$</p>
+<p><strong>乘法叠加（限制组合收益）：</strong>
+$$\text{FinalCD} = \text{BaseCD} \times (1 - \text{CDR}_1) \times (1 - \text{CDR}_2) \times ...$$</p>
+<p><strong>混合模式（更精细的控制）：</strong>
+$$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$</p>
 <!-- formula-chart:cooldown-reduction -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="22,23,24">
   <div class="formula-chart__viewport">
@@ -504,6 +503,7 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
   <figcaption id="formula-chart-caption-cooldown-reduction"><span>公式图解</span>基础冷却=10秒；T是总CDR，公式23假设两项来源相等、各为T÷2。<a class="formula-chart__open" href="assets/formula-charts/chapter1/cooldown-reduction.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>公式24确保CD不会低于原始值的40%；这个40%是教学下限。公式22可能达到零，应另外定义动作占用或正的冷却下限，不能由零CD推出无限次施放。</p>
 <h3 id="142">1.4.2 资源系统设计</h3>
 <p>资源系统决定了技能的使用策略。常见类型：</p>
 <p><strong>法力值（Mana）系统：</strong></p>
@@ -513,12 +513,13 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
 <li>适用：回合制、MMORPG</li>
 </ul>
 <p>$$\text{ManaRegen} = \text{Base} + \text{Level} \times 2 + \text{Spirit} \times 0.5$$</p>
+<p>本例ManaRegen与Base均以点/秒计；等级系数是2点/(秒·级)，精神系数是0.5点/(秒·精神点)。这些是教学参数。</p>
 <!-- formula-chart:mana-regeneration -->
-<figure class="formula-chart" data-formulas="25">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/mana-regeneration.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-mana-regeneration" aria-label="打开大图：等级与精神共同贡献法力回复">
-    <img src="assets/formula-charts/chapter1/mana-regeneration.svg" alt="不同精神属性下等级与每秒法力回复的关系曲线" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-mana-regeneration"><span>公式图解</span>基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="25">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/mana-regeneration.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-mana-regeneration" title="交互图表：等级与精神共同贡献法力回复；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-mana-regeneration"><span>公式图解</span>基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。<a class="formula-chart__open" href="assets/formula-charts/chapter1/mana-regeneration.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
 <p><strong>能量（Energy）系统：</strong></p>
@@ -528,6 +529,7 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
 <li>适用：动作游戏、快节奏战斗</li>
 </ul>
 <p>$$\text{EnergyRegen} = 10 + \text{AttackSpeed} \times 2 \text{ per second}$$</p>
+<p>这里AttackSpeed表示每秒攻击次数；基础回复10点/秒，每次攻击额外回复2点。因此每秒攻击2次时，平均回能为14点/秒，不应将2秒/次代入同一变量。</p>
 <!-- formula-chart:energy-regeneration -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="26">
   <div class="formula-chart__viewport">
@@ -543,12 +545,13 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
 <li>适用：强调进攻的职业</li>
 </ul>
 <p>$$\text{RageGain} = \frac{\text{Damage} \times 10}{\text{MaxHP}} + \text{BonusRage}$$</p>
+<p>Damage是本次事件计入的伤害，MaxHP是获得怒气角色的最大生命；两者单位相同。系数10表示伤害占最大生命100%时获得10点怒气，BonusRage也是本次事件的怒气点数。造成伤害和受到伤害是否都计入，须单独规定并避免同一事件重复结算。</p>
 <!-- formula-chart:rage-generation -->
-<figure class="formula-chart" data-formulas="27">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/rage-generation.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rage-generation" aria-label="打开大图：怒气取决于单次伤害占最大生命的比例">
-    <img src="assets/formula-charts/chapter1/rage-generation.svg" alt="不同额外怒气下伤害生命比与怒气获取量的关系" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-rage-generation"><span>公式图解</span>横轴是本次伤害÷获得怒气角色的最大生命；对比额外怒气0、2.5、5。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="27">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/rage-generation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-rage-generation" title="交互图表：怒气取决于单次伤害占最大生命的比例；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-rage-generation"><span>公式图解</span>横轴是本次伤害÷获得怒气角色的最大生命；对比额外怒气0、2.5、5。<a class="formula-chart__open" href="assets/formula-charts/chapter1/rage-generation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
 <p><strong>连击点（Combo Points）系统：</strong></p>
@@ -557,44 +560,41 @@ $$\text{FinalCD} = \text{BaseCD} \times \max(0.4, 1 - \text{TotalCDR})$$
 <li>积累方式：特定技能产生</li>
 <li>适用：刺客、格斗游戏</li>
 </ul>
-<div class="codehilite"><pre><span></span><code>连击系统流程：
+<pre><code>连击系统流程：
 建立(Builder) → 积累点数 → 终结(Finisher) → 消耗点数
      ↑                                    ↓
      ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
-</code></pre></div>
-
+</code></pre>
 <h3 id="143">1.4.3 技能伤害系数</h3>
-<p>技能伤害通常基于角色属性和技能系数：
-$$\text{SkillDamage} = \text{ATK} \times \text{SkillRatio} + \text{FlatBonus}$$
-系数设计原则：</p>
+<p>技能伤害通常基于角色属性和技能系数：</p>
+<p>$$\text{SkillDamage} = \text{ATK} \times \text{SkillRatio} + \text{FlatBonus}$$</p>
 <!-- formula-chart:skill-scaling -->
-<figure class="formula-chart" data-formulas="28">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/skill-scaling.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-skill-scaling" aria-label="打开大图：技能倍率改变攻击力的边际价值">
-    <img src="assets/formula-charts/chapter1/skill-scaling.svg" alt="不同技能倍率下攻击力与技能伤害的关系曲线" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-skill-scaling"><span>公式图解</span>固定伤害=200；技能倍率1倍、2.5倍、4倍；1k表示1000点。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="28">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/skill-scaling.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-skill-scaling" title="交互图表：技能倍率改变攻击力的边际价值；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-skill-scaling"><span>公式图解</span>固定伤害=200；技能倍率1倍、2.5倍、4倍；1k表示1000点。<a class="formula-chart__open" href="assets/formula-charts/chapter1/skill-scaling.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>系数设计原则：</p>
 <ol>
 <li><strong>风险收益平衡</strong>：高风险技能应有更高系数</li>
 <li><strong>资源消耗对等</strong>：消耗越多，系数越高</li>
 <li><strong>冷却时间补偿</strong>：CD越长，系数越高</li>
 </ol>
 <p>典型的系数配置：</p>
-<div class="codehilite"><pre><span></span><code>技能类型    CD(秒)  消耗  系数   DPS贡献
-普攻        0       0     100%   100%
-速攻技能    3       20    200%   67%
-强力技能    8       50    400%   50%
-终极技能    60      100   1000%  17%
-</code></pre></div>
-
+<pre><code>技能类型    CD(秒)  消耗  每次系数  持续系数/秒
+普攻        —       0     100%     100%（每秒1次）
+速攻技能    3       20    200%     66.7%
+强力技能    8       50    400%     50%
+终极技能    60      100   1000%    16.7%
+</code></pre>
+<p>表中持续值仅在资源充足、冷却结束即用、技能不互相挤占动作时间时成立；它不是有限战斗内的实际DPS，也不能无条件把各行相加。</p>
 <h3 id="144-combo">1.4.4 连击与Combo系统</h3>
 <p>Combo系统增加战斗的技巧性和观赏性：</p>
 <p><strong>时间窗口型：</strong>
 在规定时间内连续使用技能获得加成：
-$$\text{ComboDamage} = \text{BaseDamage} \times (1 + 0.1 \times \text{ComboCount})$$
-<strong>条件触发型：</strong>
-特定技能序列触发额外效果：</p>
+$$\text{ComboDamage} = \text{BaseDamage} \times (1 + 0.1 \times \text{ComboCount})$$</p>
 <!-- formula-chart:combo-damage -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="29">
   <div class="formula-chart__viewport">
@@ -603,11 +603,12 @@ $$\text{ComboDamage} = \text{BaseDamage} \times (1 + 0.1 \times \text{ComboCount
   <figcaption id="formula-chart-caption-combo-damage"><span>公式图解</span>基础伤害归一化为1；横轴0表示还没有完成连击，每完成1击再加10%。<a class="formula-chart__open" href="assets/formula-charts/chapter1/combo-damage.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<div class="codehilite"><pre><span></span><code>A技能 → B技能 = 普通效果
+<p><strong>条件触发型：</strong>
+特定技能序列触发额外效果：</p>
+<pre><code>A技能 → B技能 = 普通效果
 A技能 → A技能 → B技能 = 触发眩晕
 A技能 → C技能 → B技能 = 额外50%伤害
-</code></pre></div>
-
+</code></pre>
 <p><strong>积分累积型：</strong>
 根据Combo数获得积分，积分可兑换强化效果：
 $$\text{ComboScore} = \sum_{i=1}^{n} i \times \text{HitDamage}_i$$</p>
@@ -621,7 +622,7 @@ $$\text{ComboScore} = \sum_{i=1}^{n} i \times \text{HitDamage}_i$$</p>
 
 <h2 id="15">1.5 案例分析</h2>
 <h3 id="151">1.5.1 街霸系列的帧数据系统</h3>
-<p>街头霸王将战斗数值精确到帧（1/60秒），创造了独特的数值体系：</p>
+<p>格斗游戏可以把战斗时间精确到帧。这里用60帧/秒的教学示例说明概念，不对应某个角色或版本的实测帧表：</p>
 <p><strong>帧数据三要素：</strong></p>
 <ul>
 <li><strong>启动帧（Startup）</strong>：技能从输入到产生攻击判定的时间</li>
@@ -629,17 +630,17 @@ $$\text{ComboScore} = \sum_{i=1}^{n} i \times \text{HitDamage}_i$$</p>
 <li><strong>恢复帧（Recovery）</strong>：攻击判定结束到角色恢复正常状态的时间</li>
 </ul>
 <p><strong>帧优势（Frame Advantage）：</strong>
-$$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$
-当优势为正时，攻击方可以先行动；为负时，防守方反击。</p>
+$$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$</p>
 <!-- formula-chart:frame-advantage -->
-<figure class="formula-chart" data-formulas="31">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/frame-advantage.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-frame-advantage" aria-label="打开大图：帧优势划分进攻权">
-    <img src="assets/formula-charts/chapter1/frame-advantage.svg" alt="受击硬直与恢复帧组合形成正负帧优势的矩阵" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-frame-advantage"><span>公式图解</span>帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="31">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/frame-advantage.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-frame-advantage" title="交互图表：帧优势划分进攻权；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-frame-advantage"><span>公式图解</span>帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。<a class="formula-chart__open" href="assets/formula-charts/chapter1/frame-advantage.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<div class="codehilite"><pre><span></span><code>隆的站立中拳帧数据：
+<p>这里假设攻击在最后一个有效帧接触；否则Recovery必须包含接触后剩余的有效帧和恢复帧，并统一处理停顿。优势为正时攻击方先恢复行动，为负时防守方先恢复；是否能形成确定反击还取决于反击招式启动、距离和对方防御等条件。</p>
+<pre><code>假想中拳帧数据（最后有效帧接触）：
 启动: 5帧
 持续: 3帧  
 恢复: 7帧
@@ -650,8 +651,7 @@ $$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$
 
 防御优势: +5帧（12-7）
 命中优势: +8帧（15-7）
-</code></pre></div>
-
+</code></pre>
 <p>这个系统的精妙之处：</p>
 <ol>
 <li><strong>确定性</strong>：所有数据都是确定的，高手可以精确计算</li>
@@ -659,29 +659,29 @@ $$\text{Advantage} = \text{OpponentBlockstun} - \text{Recovery}$$
 <li><strong>平衡性</strong>：通过微调帧数据就能显著改变角色强度</li>
 </ol>
 <h3 id="152-dps">1.5.2 魔兽世界的DPS计算模型</h3>
-<p>魔兽世界建立了MMORPG的DPS（Damage Per Second）标准：</p>
+<p>以MMORPG的输出循环为背景，使用一个简化的DPS（Damage Per Second，每秒伤害）模型。以下伤害、系数与时间仅为教学假设：</p>
 <p><strong>基础DPS公式：</strong>
-$$\text{DPS} = \frac{\text{WeaponDamage} + \text{AP} \times \text{APRatio}}{\text{AttackSpeed}}$$
-其中：</p>
+$$\text{DPS} = \frac{\text{WeaponDamage} + \text{AP} \times \text{APRatio}}{\text{AttackInterval}}$$</p>
 <!-- formula-chart:attack-speed-dps -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="32">
   <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/attack-speed-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-attack-speed-dps" title="交互图表：分母必须解释为攻击间隔；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/attack-speed-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-attack-speed-dps" title="交互图表：攻击间隔决定每秒能打几次；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
   </div>
   <figcaption id="formula-chart-caption-attack-speed-dps"><span>公式图解</span>武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。<a class="formula-chart__open" href="assets/formula-charts/chapter1/attack-speed-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
+<p>其中：</p>
 <ul>
 <li>WeaponDamage：武器基础伤害</li>
 <li>AP（Attack Power）：攻击强度</li>
-<li>APRatio：攻击强度转换系数（通常是14）</li>
-<li>AttackSpeed：攻击速度</li>
+<li>APRatio：每次攻击的攻击强度转换系数；本图取2，不表示某个版本的通用常数</li>
+<li>AttackInterval：攻击间隔，单位为秒/次。若改用每秒攻击次数r，DPS应为每击伤害×r；不要与公式26的AttackSpeed混用</li>
 </ul>
 <p><strong>技能循环DPS：</strong>
-考虑技能循环的实际DPS计算更复杂：
-$$\text{RotationDPS} = \frac{\sum_{i} \text{Damage}_i \times \text{Count}_i}{\text{RotationTime}}$$
-一个典型的循环示例：</p>
-<div class="codehilite"><pre><span></span><code>时间轴（10秒循环）：
+考虑技能循环的实际DPS计算更复杂：</p>
+<p>$$\text{RotationDPS} = \frac{\sum_{i} \text{Damage}_i \times \text{Count}_i}{\text{RotationTime}}$$</p>
+<p>一个教学循环示例（假设所有动作均合法，不考虑移动、资源短缺或额外公共冷却）：</p>
+<pre><code>时间轴（10秒循环）：
 0s: 瞄准射击 (3s施法, 500%武器伤害)
 3s: 奇美拉射击 (瞬发, 300%武器伤害)  
 4s: 稳固射击 (1.5s施法, 150%武器伤害)
@@ -692,45 +692,38 @@ $$\text{RotationDPS} = \frac{\sum_{i} \text{Damage}_i \times \text{Count}_i}{\te
 
 总输出: 1650%武器伤害
 DPS = 1650% / 10s = 165%武器伤害/秒
-</code></pre></div>
-
+</code></pre>
 <p><strong>属性权重（Stat Weights）：</strong>
-不同属性对DPS的贡献：
-$$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}_i \times \text{Weight}_i$$
-典型的权重表：</p>
+不同属性对DPS的贡献：</p>
+<p>$$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}_i \times \text{Weight}_i$$</p>
 <!-- formula-chart:rotation-and-stat-dps -->
-<figure class="formula-chart" data-formulas="33,34">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-rotation-and-stat-dps" aria-label="打开大图：循环 DPS 与属性增量的贡献分解">
-    <img src="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" alt="技能循环伤害构成和属性权重带来的DPS增量组合图" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-rotation-and-stat-dps"><span>公式图解</span>左：10秒循环的三项伤害；右：+100攻击、+5暴击点、+5急速点各自带来的DPS增量。</figcaption>
+<figure class="formula-chart formula-chart--interactive" data-formulas="33,34">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-rotation-and-stat-dps" title="交互图表：循环 DPS 与属性增量的贡献分解；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-rotation-and-stat-dps"><span>公式图解</span>左：10秒循环的三项伤害；右：+100攻击、+5暴击点、+5急速点各自带来的DPS增量。<a class="formula-chart__open" href="assets/formula-charts/chapter1/rotation-and-stat-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<div class="codehilite"><pre><span></span><code>属性        权重(DPS/点)   优先级
+<p>用于演示局部增量的权重表（不是通用配装结论）：</p>
+<pre><code>属性        权重(DPS/点)   优先级
 攻击强度    0.5           高
 暴击率      15.2          最高  
 急速        8.7           中
 精通        6.3           低
-</code></pre></div>
-
-<p>这些权重会随着角色属性变化而改变，形成动态的优化目标。</p>
+</code></pre>
+<p>这里的暴击率、急速按百分点增量计，攻击强度按属性点计；不同属性的“1点”不能混用。这些局部权重会随角色属性、技能与敌人条件变化，需要重新测算。</p>
 <h2 id="_2">本章小结</h2>
 <p>战斗数值系统是游戏的核心，本章我们学习了：</p>
 <ol>
-<li>
-<p><strong>伤害公式设计</strong>：加法模型简单直观但容易失衡，乘法模型提供更好的收益递减。混合模型可以结合两者优点。</p>
+<li><p><strong>伤害公式设计</strong>：加法模型简单直观，最低伤害保护和乘法减伤各有适用范围；判断防御收益时，要区分减伤率、实际伤害与有效生命。</p>
 </li>
-<li>
-<p><strong>属性体系</strong>：合理的属性设计需要考虑相互关系、成长曲线和克制系统。属性权重决定了角色的养成方向。</p>
+<li><p><strong>属性体系</strong>：合理的属性设计需要考虑相互关系、成长曲线和克制系统。属性权重决定了角色的养成方向。</p>
 </li>
-<li>
-<p><strong>概率机制</strong>：暴击、闪避等概率机制增加随机性，但需要通过伪随机等技术改善玩家体验。</p>
+<li><p><strong>概率机制</strong>：暴击、闪避等概率机制增加随机性；PRD和保底改变等待分布，必须同时检验条件概率、长期率和连续失败上限。</p>
 </li>
-<li>
-<p><strong>技能与资源</strong>：冷却时间、资源消耗和技能系数共同决定战斗节奏。不同的资源系统适合不同类型的游戏。</p>
+<li><p><strong>技能与资源</strong>：冷却时间、资源消耗和技能系数共同决定战斗节奏。不同的资源系统适合不同类型的游戏。</p>
 </li>
-<li>
-<p><strong>实战案例</strong>：街霸的帧数据系统展示了精确控制的艺术，魔兽世界的DPS模型则代表了复杂系统的标准化。</p>
+<li><p><strong>实战建模</strong>：帧数据和DPS模型帮助明确行动顺序与输出效率；实际结论依赖版本、动作时间、资源和敌人条件，教学示例不代替实测。</p>
 </li>
 </ol>
 <p>关键公式汇总：</p>
@@ -743,10 +736,21 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 <h2 id="_3">练习题</h2>
 <h3 id="_4">基础题（帮助熟悉材料）</h3>
 <p><strong>题目1：伤害公式对比</strong>
-给定攻击力1000，分别计算在加法模型和乘法模型下，防御力为0、500、1000、2000时的伤害值。哪种模型在高防御时仍能保证有效输出？</p>
+给定攻击力1000，分别计算在带10%最低伤害保护的减法模型和乘法模型下，防御力为0、500、1000、2000时的伤害值。两种模型在高防御时分别会发生什么？如果要判断战斗是否过慢，还需要哪些条件？</p>
+
+<!-- combat-lab:damage -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="damage">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" title="第一章互动练习 · 1 伤害与击杀" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:damage -->
+
 <p><em>提示：考虑加法模型需要设置最小伤害。</em></p>
 <details>
 <summary>参考答案</summary>
+
 <p>加法模型（最小伤害10%）：</p>
 <ul>
 <li>DEF=0: 1000</li>
@@ -757,160 +761,331 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 <p>乘法模型：</p>
 <ul>
 <li>DEF=0: 1000</li>
-<li>DEF=500: 167</li>
-<li>DEF=1000: 91</li>
-<li>DEF=2000: 48</li>
+<li>DEF=500: 1000×100/600≈166.67</li>
+<li>DEF=1000: 1000×100/1100≈90.91</li>
+<li>DEF=2000: 1000×100/2100≈47.62</li>
 </ul>
-<p>乘法模型在高防御时仍能保证递减但有效的输出，更适合数值跨度大的游戏。</p>
+<p>减法模型到达最低伤害后固定为100；乘法模型随防御增加继续下降，在有限防御下保持正值，但可能低于100。是否“有效”还要结合敌人HP、攻击间隔和目标击杀时间判断。计算时保留未取整伤害，显示值才保留两位小数；若游戏逐击取整，应另写取整规则。</p>
+
+<!-- formula-chart:exercise-1-damage-models -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-1-damage-models.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-1-damage-models" title="交互图表：练习1：防御很高时，打倒敌人要几次；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-1-damage-models"><span>答案图解</span>ATK=1000；减法最低伤害=100；敌人HP=1000；击杀次数=ceil(HP÷单击伤害)。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-1-damage-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <p><strong>题目2：暴击期望值</strong>
 角色基础攻击力为1000，有两种装备选择：</p>
 <ul>
 <li>装备A：+200攻击力</li>
-<li>装备B：+20%暴击率（当前暴击率30%，暴击伤害200%）</li>
+<li>装备B：+20个百分点暴击率（当前暴击率30%，暴击总倍率2）</li>
 </ul>
 <p>哪种装备提供更高的期望伤害？</p>
+
+<!-- combat-lab:equipment -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="equipment">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" title="第一章互动练习 · 2 装备与暴击" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:equipment -->
+
 <p><em>提示：使用期望伤害公式计算。</em></p>
 <details>
 <summary>参考答案</summary>
+
 <p>装备A期望伤害：
 基础 = 1200 × [1 + 0.3 × (2 - 1)] = 1200 × 1.3 = 1560</p>
 <p>装备B期望伤害：
 基础 = 1000 × [1 + 0.5 × (2 - 1)] = 1000 × 1.5 = 1500</p>
-<p>装备A提供更高期望伤害（1560 &gt; 1500）。</p>
+<p>装备A提供更高期望伤害（1560 &gt; 1500）。这是相同命中和攻击间隔条件下的长期比较，10次攻击中B仍可能因更幸运而打出更高伤害。若A固定加200攻击，B需要增加26个百分点暴击率才能在均值上持平。</p>
+
+<!-- formula-chart:exercise-2-critical-choice -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-2-critical-choice.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-2-critical-choice" title="交互图表：练习2：平均伤害高，不保证每场都赢；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-2-critical-choice"><span>答案图解</span>基础ATK=1000、暴击30%、总倍率2；A加200攻击，B加20个百分点暴击。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-2-critical-choice.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <p><strong>题目3：技能CD与DPS</strong>
-某技能基础CD为10秒，伤害系数500%。角色有30% CD缩减，计算：</p>
+角色基础每击伤害100，普攻间隔1秒。某技能基础CD为10秒，伤害系数500%，角色有30% CD缩减。假设技能不挤占普攻、资源充足、没有其他伤害加成，计算：</p>
 <ol>
 <li>实际CD是多少？</li>
-<li>如果普攻DPS是100，该技能对总DPS的贡献是多少？</li>
+<li>长时间持续使用时，该技能对总DPS的贡献是多少？</li>
 </ol>
+
+<!-- combat-lab:cooldown -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="cooldown">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" title="第一章互动练习 · 3 冷却与DPS" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:cooldown -->
+
 <p><em>提示：技能DPS = 技能伤害 / 实际CD</em></p>
 <details>
 <summary>参考答案</summary>
+
 <ol>
-<li>
-<p>实际CD = 10 × (1 - 0.3) = 7秒</p>
+<li><p>实际CD = 10 × (1 - 0.3) = 7秒</p>
 </li>
-<li>
-<p>技能贡献DPS = (100 × 5) / 7 = 71.4
-   总DPS = 100 + 71.4 = 171.4</p>
+<li><p>技能贡献DPS = (100 × 5) / 7 = 71.4
+总DPS = 100 + 71.4 = 171.4</p>
 </li>
 </ol>
+<p>这里先由每击基数算出技能伤害500，再除以7秒；不能直接把任意普攻DPS当作每击伤害。短战斗还会受首发影响：在[0,30)秒窗口内，若普攻从0秒开始每秒1次、技能从0秒开始每7秒1次，就有30次普攻和5次技能，总伤害5500，窗口DPS≈183.33。它与长期171.43并不矛盾。</p>
+
+<!-- formula-chart:exercise-3-cooldown-dps -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-3-cooldown-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-3-cooldown-dps" title="交互图表：练习3：冷却变短，持续输出怎样增加；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-3-cooldown-dps"><span>答案图解</span>每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-3-cooldown-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <p><strong>题目4：属性权重计算</strong>
-某角色当前属性：ATK=1000，暴击率=30%，暴击伤害=200%。
+某角色当前属性：ATK=1000，暴击率=30%，暴击总倍率=2。假设命中和攻击间隔不变。
 计算增加以下属性对DPS的提升：</p>
 <ul>
 <li>+100 ATK</li>
-<li>+10% 暴击率</li>
+<li>+10个百分点暴击率</li>
 </ul>
+
+<!-- combat-lab:weights -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="weights">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" title="第一章互动练习 · 4 属性预算" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:weights -->
+
 <p><em>提示：分别计算提升前后的期望伤害。</em></p>
 <details>
 <summary>参考答案</summary>
+
 <p>当前期望伤害：1000 × [1 + 0.3 × 1] = 1300</p>
 <p>+100 ATK后：1100 × [1 + 0.3 × 1] = 1430
 提升：(1430 - 1300) / 1300 = 10%</p>
-<p>+10%暴击后：1000 × [1 + 0.4 × 1] = 1400<br />
-提升：(1400 - 1300) / 1300 = 7.7%</p>
-<p>在当前属性下，+100 ATK的收益更高。</p>
+<p>+10个百分点暴击后：1000 × [1 + 0.4 × 1] = 1400</p>
+<p>提升：(1400 - 1300) / 1300 = 7.7%</p>
+<p>在当前属性下，这两项给定增量中，+100 ATK的提升更高。它没有比较获取成本，不能直接推广成所有阶段的配装优先级。实验室的“100点预算”会另外明确每点能换多少攻击或暴击。</p>
+
+<!-- formula-chart:exercise-4-marginal-gain -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-4-marginal-gain.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-4-marginal-gain" title="交互图表：练习4：比较同一角色的两种属性增量；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-4-marginal-gain"><span>答案图解</span>基础ATK=1000、暴击30%、总倍率2；仅比较+100攻击与+10个百分点暴击。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-4-marginal-gain.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <h3 id="_5">挑战题（深度思考与实践）</h3>
 <p><strong>题目5：设计伤害公式</strong>
 为一款MOBA游戏设计伤害公式，要求：</p>
 <ol>
-<li>护甲提供20%-80%的减伤区间</li>
+<li>在常规正护甲50–500区间内，减伤率保持20%–80%</li>
 <li>支持负护甲（护甲穿透）</li>
-<li>保证数值平滑，没有突变点</li>
+<li>零护甲时减伤为0，零点连续且一阶导数连续</li>
 </ol>
 <p>请给出公式并画出护甲-减伤曲线（-100到500护甲）。</p>
+
+<!-- combat-lab:armor -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="armor">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" title="第一章互动练习 · 5 护甲曲线" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:armor -->
+
 <p><em>提示：可以参考英雄联盟的护甲公式，考虑分段函数。</em></p>
 <details>
 <summary>参考答案</summary>
-<p>建议公式：
+
+<p>设K&gt;0为护甲尺度，采用同一尺度处理正负护甲：
 $$\text{DamageReduction} = \begin{cases}
-\frac{\text{Armor}}{|\text{Armor}| + 100} &amp; \text{if Armor} \geq 0 \\
-\frac{\text{Armor}}{200 - \text{Armor}} &amp; \text{if Armor} &lt; 0
+\frac{\text{Armor}}{K + \text{Armor}} &amp; \text{if Armor} \geq 0 \\
+\frac{\text{Armor}}{K - \text{Armor}} &amp; \text{if Armor} &lt; 0
 \end{cases}$$</p>
 <!-- formula-chart:exercise-armor-curve -->
 <figure class="formula-chart formula-chart--interactive" data-formulas="35">
   <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-armor-curve.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-armor-curve" title="交互图表：练习答案的正负护甲减伤曲线；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-armor-curve.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-armor-curve" title="交互图表：练习5：让护甲曲线平滑且满足目标；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
   </div>
-  <figcaption id="formula-chart-caption-exercise-armor-curve"><span>公式图解</span>按答案原式作图；正值是减伤，负值是易伤，护甲0一定作为采样点画出。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-armor-curve.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+  <figcaption id="formula-chart-caption-exercise-armor-curve"><span>答案图解</span>K=150；验收正护甲50–500，减伤20%–80%；负护甲另按易伤处理。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-armor-curve.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
 </figure>
 
-<p>关键点：</p>
+<p>这等价于R=A/(K+|A|)。正护甲分支单调增加，只需检查验收区间两端：50/(50+K)≥20%给出K≤200，500/(500+K)≤80%给出K≥125。因此<strong>125≤K≤200</strong>均满足数值条件；本答案和图取K=150。</p>
+<p>关键点（K=150）：</p>
 <ul>
-<li>Armor = -100: -33.3%（承受伤害约为1.333倍）</li>
+<li>Armor = -100: -40%（承受伤害为1.4倍）</li>
 <li>Armor = 0: 0%</li>
-<li>Armor = 100: 50%</li>
-<li>Armor = 300: 75%</li>
-<li>Armor = 500: 83.3%</li>
+<li>Armor = 50: 25%</li>
+<li>Armor = 100: 40%</li>
+<li>Armor = 300: 66.67%</li>
+<li>Armor = 500: 76.92%</li>
 </ul>
-<p>这只是对建议公式的诊断结果，它并未满足所有要求：0≤Armor&lt;25时减伤低于20%，Armor&gt;400时高于80%；0点连续但不可导，−100点也不是2倍伤害。若要满足题设，需要重新设计并验证公式，而不能沿用该答案。</p>
+<p>零点两侧都趋于0，左右一阶导数都是1/K，因此没有值或斜率突变。负减伤表示易伤，最终伤害为基础伤害×(1−R)，不能把它截成零。20%–80%的要求仅用于题设50–500区间；它不要求零护甲也减伤20%，也不保证所有更高护甲都低于80%。</p>
 </details>
+
 <p><strong>题目6：概率系统优化</strong>
-游戏中有一个30%触发率的被动技能，玩家抱怨"经常10次都不触发"。请设计一个伪随机系统，要求：</p>
+游戏中有一个30%触发率的被动技能，玩家抱怨&quot;经常10次都不触发&quot;。请设计一个伪随机系统，要求：</p>
 <ol>
 <li>长期期望仍是30%</li>
 <li>最多连续7次不触发</li>
 <li>给出具体的概率递增方案</li>
 </ol>
+
+<!-- combat-lab:prd -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="prd">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" title="第一章互动练习 · 6 PRD与重置" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:prd -->
+
 <p><em>提示：使用PRD算法，需要计算初始概率C。</em></p>
 <details>
 <summary>参考答案</summary>
-<p>PRD方案：</p>
+
+<p>采用“线性递增＋第8次硬保底”，不是正文中的纯PRD：</p>
 <ul>
-<li>初始概率C = 8.474%</li>
-<li>每次未触发增加8.474%</li>
-<li>触发后重置</li>
+<li>前7次，h(n)=min(nC,1)</li>
+<li>第8次，h(8)=1；成功后下一次回到n=1</li>
+<li>按长期率30%重新求解，C≈0.11893510077296912，即11.8935101%</li>
 </ul>
 <p>概率序列：</p>
 <ol>
-<li>8.474%</li>
-<li>16.948%</li>
-<li>25.422%</li>
-<li>33.896%</li>
-<li>42.370%</li>
-<li>50.844%</li>
-<li>59.318%</li>
-<li>67.792%（必定在第8次前触发）</li>
+<li>11.8935101%</li>
+<li>23.7870202%</li>
+<li>35.6805302%</li>
+<li>47.5740403%</li>
+<li>59.4675504%</li>
+<li>71.3610605%</li>
+<li>83.2545705%</li>
+<li>100%（本次硬保底，最多连续7次失败）</li>
 </ol>
-<p>验证：平均触发次数 ≈ 3.33，期望概率 = 1/3.33 ≈ 30%</p>
+<p>验证：令S₀=1，Sₙ=∏ᵢ₌₁ⁿ[1−h(i)]，则E[X]=S₀+…+S₇=10/3，长期触发率1/E[X]=30%。初始概率11.89%不等于长期触发率；若输入仅保留11.89%，长期率约29.9952%，属于显示取整误差。第8次的100%必须单独写入规则，不能把67.792%或95%左右的概率称为必出。</p>
+
+<!-- formula-chart:exercise-6-prd -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-6-prd.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-6-prd" title="交互图表：练习6：第8次保底，也要重算长期概率；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-6-prd"><span>答案图解</span>前7次h(n)=min(nC,1)，第8次必触发；C≈11.89351%；成功后回到第1次。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-6-prd.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <p><strong>题目7：战斗节奏设计</strong>
-设计一个3技能循环，要求：</p>
+用以下三个技能安排循环，所有伤害系数都相对于同一个基础伤害：</p>
+<ul>
+<li>生成技能G：占用2秒，开始时进入4秒CD，结束时造成200%伤害并生成3资源。</li>
+<li>消耗技能S：瞬发但占用1秒公共动作时间，开始时消耗3资源并进入5秒CD，结束时造成500%伤害。</li>
+<li>填充技能F：占用1秒，结束时造成100%伤害，无CD、无资源消耗；也可选择等待1秒。</li>
+</ul>
+<p>要求：</p>
 <ol>
 <li>循环时间10秒</li>
-<li>包含一个生成技能（产生3个资源）、一个消耗技能（消耗3个资源，高伤害）、一个填充技能</li>
-<li>资源不能溢出（上限5）</li>
-<li>最大化DPS</li>
+<li>初始资源0、上限5；资源不自动回复，不能不足或溢出，结束时回到0</li>
+<li>动作不能重叠，效果必须在10秒结束时或之前结算；同一时刻先结算上个动作，再检查并开始下个动作。相同技能相邻使用的开始时刻须满足CD</li>
+<li>序列可以每10秒重复，跨周期也不违反CD，并在这些条件下最大化DPS</li>
 </ol>
 <p>给出具体的技能序列和时间轴。</p>
+
+<!-- combat-lab:rotation -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="rotation">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" title="第一章互动练习 · 7 编排技能循环" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:rotation -->
+
 <p><em>提示：考虑技能CD和资源生成/消耗的平衡。</em></p>
 <details>
 <summary>参考答案</summary>
-<p>技能设定：</p>
-<ul>
-<li>生成技能：2秒施法，产生3资源，CD 4秒，200%伤害</li>
-<li>消耗技能：瞬发，消耗3资源，CD 5秒，500%伤害</li>
-<li>填充技能：1秒施法，无消耗，无CD，100%伤害</li>
-</ul>
-<p>10秒循环：</p>
-<ul>
-<li>0s: 生成技能（0→3资源）</li>
-<li>2s: 消耗技能（3→0资源）</li>
-<li>3s: 填充技能</li>
-<li>4s: 生成技能（0→3资源）</li>
-<li>6s: 填充技能</li>
-<li>7s: 消耗技能（3→0资源）</li>
-<li>8s: 生成技能（0→3资源）</li>
-<li>10s: 循环结束</li>
-</ul>
-<p>总伤害：200% × 3 + 500% × 2 + 100% × 2 = 1800%
-DPS = 180%/秒</p>
+
+<p>一个可行的最优序列是<strong>G、S、F、G、F、S、F、F</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>时间段</th>
+<th>动作</th>
+<th>资源变化</th>
+<th>结算伤害</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0–2秒</td>
+<td>G</td>
+<td>2秒结束时0→3</td>
+<td>200%</td>
+</tr>
+<tr>
+<td>2–3秒</td>
+<td>S</td>
+<td>2秒开始时3→0</td>
+<td>500%</td>
+</tr>
+<tr>
+<td>3–4秒</td>
+<td>F</td>
+<td>保持0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>4–6秒</td>
+<td>G</td>
+<td>6秒结束时0→3</td>
+<td>200%</td>
+</tr>
+<tr>
+<td>6–7秒</td>
+<td>F</td>
+<td>保持3</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>7–8秒</td>
+<td>S</td>
+<td>7秒开始时3→0</td>
+<td>500%</td>
+</tr>
+<tr>
+<td>8–9秒</td>
+<td>F</td>
+<td>保持0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>9–10秒</td>
+<td>F</td>
+<td>保持0</td>
+<td>100%</td>
+</tr>
+</tbody></table>
+<p>总伤害=200%×2+500%×2+100%×4=1800%，循环DPS=180%基础伤害/秒。若基础伤害100，则总伤害1800、DPS180。</p>
+<p>G的开始时刻为0、4秒，S为2、7秒，都满足CD。下一周期G从10秒开始、S从12秒开始，跨边界仍合法；资源也从0重新开始。</p>
+<p>为什么这是最优：先生成资源后，S最早从2秒开始，5秒CD使它在10秒内最多用2次；资源闭合要求恰好配2次G。这些动作占用6秒，余下4秒最多安排4次F。少用一次S/G组合并改为3次F，只能得到300%而非700%，因此不能提高总伤害。</p>
+
+<!-- formula-chart:exercise-7-rotation -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-7-rotation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-7-rotation" title="交互图表：练习7：伤害和资源都能闭合的10秒循环；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-7-rotation"><span>答案图解</span>G生成：2秒/+3资源/200%；S消耗：1秒/−3/500%；F填充：1秒/100%、无CD与资源消耗。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-7-rotation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <p><strong>题目8：平衡性问题诊断</strong>
 某游戏中战士职业胜率只有42%，数据显示：</p>
 <ul>
@@ -920,12 +1095,23 @@ DPS = 180%/秒</p>
 <li>技能使用频率：其他职业的70%</li>
 </ul>
 <p>请分析问题所在并提出3个具体的数值调整方案。</p>
+
+<!-- combat-lab:diagnosis -->
+<figure class="curve-tuning-lab combat-tuning-lab" data-mode="diagnosis">
+  <div class="curve-tuning-lab__viewport">
+    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" title="第一章互动练习 · 8 诊断战斗瓶颈" loading="lazy"></iframe>
+  </div>
+  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
+</figure>
+<!-- /combat-lab:diagnosis -->
+
 <p><em>提示：考虑职业定位和实际表现的差距。</em></p>
 <details>
 <summary>参考答案</summary>
+
 <p>问题分析：
-战士承伤能力强但输出不足，存活时间长但影响力低。技能使用频率低可能因为CD过长或资源不足。</p>
-<p>调整方案：</p>
+这些观察提示战士可能偏向生存、输出不足，但“平均承受伤害少”也可能来自被攻击次数、对手选择或统计窗口，不能直接当成减伤能力。技能使用频率低可能因为CD过长、资源不足、距离、控制或操作；42%胜率本身不能确定原因，也不能算出一个必然把胜率修到50%的伤害加成。</p>
+<p>下面三项是需要验证的调整假设，不是同时上线的配方：</p>
 <p>方案1（提升爆发）：</p>
 <ul>
 <li>降低主要技能CD 20%</li>
@@ -940,12 +1126,23 @@ DPS = 180%/秒</p>
 </ul>
 <p>方案3（机制优化）：</p>
 <ul>
-<li>新增"受伤获得怒气"机制</li>
+<li>新增&quot;受伤获得怒气&quot;机制</li>
 <li>怒气提供伤害加成（最高30%）</li>
 <li>平衡总体数值，利用坦克优势</li>
 </ul>
-<p>建议先尝试方案3，因其强化了职业特色。</p>
+<p>先按原因选择实验：若主要在等CD，才测方案1；若技能已亮却没资源，优先测资源供给；方案3还要防止“受伤越多输出越高”的正反馈。对照技能空等时间、资源缺口、分段DPS、击杀时间和各对局胜率，再决定是否采用。</p>
+<p>实验室使用一个公开的教学模型说明瓶颈：普攻50DPS，技能500伤害、10秒CD、消耗30资源，每秒回复2.1资源。持续施放间隔为max(10,30/2.1)≈14.286秒，总DPS=50+500/14.286=85。仅降低CD20%仍被资源卡在14.286秒，持续DPS不变；同时提高回复30%，间隔变为max(8,30/2.73)≈10.989秒，总DPS≈95.5。</p>
+<p>这个模型能解释“调错参数为什么无效”，不能预测真实胜率。回放中的初始资源、HP和敌人伤害均为已声明的教学参数，有限战斗内的爆发也不等于长期DPS。</p>
+
+<!-- formula-chart:exercise-8-diagnosis -->
+<figure class="formula-chart formula-chart--interactive" data-formulas="">
+  <div class="formula-chart__viewport">
+    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-8-diagnosis.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-8-diagnosis" title="交互图表：练习8：先找到瓶颈，再选择调控参数；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
+  </div>
+  <figcaption id="formula-chart-caption-exercise-8-diagnosis"><span>答案图解</span>教学模型：普攻50DPS，技能500/10秒，耗资源30、每秒回2.1；胜率42%仅是观察数据。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-8-diagnosis.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
+</figure>
 </details>
+
 <h2 id="gotchas">常见陷阱与错误（Gotchas）</h2>
 <h3 id="1_1">1. 伤害溢出问题</h3>
 <p><strong>问题描述</strong>：攻击力过度超过防御力上限，导致防御属性失去意义。</p>
@@ -962,11 +1159,11 @@ DPS = 180%/秒</p>
 <li>采用对数或平方根函数缓解数值膨胀</li>
 </ol>
 <h3 id="2">2. 属性稀释陷阱</h3>
-<p><strong>问题描述</strong>：同类属性叠加导致边际收益急剧下降，玩家被迫平均发展。</p>
+<p><strong>问题描述</strong>：混淆绝对增量、相对增幅和资源成本，容易把某项属性误判为“几乎无用”。</p>
 <p><strong>典型场景</strong>：</p>
 <ul>
-<li>暴击率从80%提升到90%，实际提升远小于从20%到30%</li>
-<li>防御力达到某个阈值后几乎无用</li>
+<li>暴击总倍率为2时，暴击率20%→30%和80%→90%都增加0.1倍基础伤害；相对提升分别为8.33%和5.56%，不能说绝对收益不同</li>
+<li>减伤率增长变慢，不等于有效生命增长停止；还需看伤害模型、成本和其他生存来源</li>
 </ul>
 <p><strong>解决方案</strong>：</p>
 <ol>
@@ -979,15 +1176,15 @@ DPS = 180%/秒</p>
 <p><strong>问题描述</strong>：真实概率与玩家感知严重偏离，导致负面体验。</p>
 <p><strong>典型场景</strong>：</p>
 <ul>
-<li>"明明50%概率，为什么连续5次都失败？"</li>
-<li>"这个10%闪避为什么老是触发？"</li>
+<li>&quot;明明50%概率，为什么连续5次都失败？&quot;</li>
+<li>&quot;这个10%闪避为什么老是触发？&quot;</li>
 </ul>
 <p><strong>解决方案</strong>：</p>
 <ol>
-<li>对玩家有利的概率采用真随机</li>
-<li>对玩家不利的概率采用伪随机</li>
-<li>显示概率时适当"说谎"（显示28%，实际30%）</li>
-<li>添加保底机制</li>
+<li>区分固定独立概率、PRD条件概率和长期触发率，按实际规则展示</li>
+<li>用完整历史记录和足够样本解释短期波动，不隐藏失败记录</li>
+<li>如实说明成功后重置、概率递增和保底规则，显示值与实际规则一致</li>
+<li>添加保底时重新标定长期率，并同时验证最长等待和玩家负担</li>
 </ol>
 <h3 id="4">4. 技能真空期</h3>
 <p><strong>问题描述</strong>：所有技能都在CD中，玩家只能普攻，体验糟糕。</p>
@@ -1033,23 +1230,17 @@ DPS = 180%/秒</p>
 </ol>
 <h3 id="_6">调试技巧</h3>
 <ol>
-<li>
-<p><strong>建立数值模拟器</strong>：用Excel或Python搭建战斗模拟，快速验证公式</p>
+<li><p><strong>建立数值模拟器</strong>：用Excel或Python搭建战斗模拟，快速验证公式</p>
 </li>
-<li>
-<p><strong>对数坐标图</strong>：发现指数增长等问题</p>
+<li><p><strong>对数坐标图</strong>：发现指数增长等问题</p>
 </li>
-<li>
-<p><strong>敏感度分析</strong>：测试数值变化1%、5%、10%时的影响</p>
+<li><p><strong>敏感度分析</strong>：测试数值变化1%、5%、10%时的影响</p>
 </li>
-<li>
-<p><strong>极限测试</strong>：输入0、负数、极大值，检查公式鲁棒性</p>
+<li><p><strong>极限测试</strong>：输入0、负数、极大值，检查公式鲁棒性</p>
 </li>
-<li>
-<p><strong>玩家路径模拟</strong>：模拟玩家1-100级的完整成长曲线</p>
+<li><p><strong>玩家路径模拟</strong>：模拟玩家1-100级的完整成长曲线</p>
 </li>
-<li>
-<p><strong>A/B测试</strong>：小范围测试数值改动的实际效果</p>
+<li><p><strong>A/B测试</strong>：小范围测试数值改动的实际效果</p>
 </li>
 </ol>
 <p>记住：数值设计是迭代过程，没有完美的公式，只有适合的方案。保持数据驱动，倾听玩家反馈，持续优化。</p>

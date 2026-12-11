@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="31">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="31" data-interactive-tooltips="true">
   <title id="title">帧优势划分进攻权</title>
-  <desc id="desc">受击硬直与恢复帧组合形成正负帧优势的矩阵。参数：帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。。公式31·帧优势判定：帧优势 = 对手格挡硬直 − 自己恢复帧，1 帧约等于 1/60 秒；正数攻击方先动。怎么看：横向找自己的恢复帧，纵向找对手硬直帧；交叉格的正负号告诉你谁先行动。。一句话结论：蓝色正数表示攻击方先动，红色负数表示防守方先动，0表示两边同时恢复。</desc>
+  <desc id="desc">受击硬直与恢复帧组合形成正负帧优势的矩阵。参数：帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。。公式31·帧优势判定：帧优势 = 对手格挡硬直 − 自己恢复帧，1 帧约等于 1/60 秒；正数攻击方先动。怎么看：横向找自己的恢复帧，纵向找对手硬直帧；交叉格的正负号告诉你谁先行动。。关键点：蓝色正数代表攻击方先动；先动不等于一定能命中。一句话结论：蓝色正数表示攻击方先动，红色负数表示防守方先动，0表示两边同时恢复。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -15,11 +75,12 @@
   <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">帧优势=对手格挡硬直−自己恢复帧；1帧约1/60秒，格内数字带正负号。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="31" data-series="heatmap">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
   <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 31 · 帧优势判定 ：帧优势 = 对手格挡硬直 − 自己恢复帧</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">1 帧约等于 1/60 秒；正数攻击方先动</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">1 帧约等于 1/60 秒；正数攻击方先动</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <g data-role="heatmap-cell" data-column="0" data-row="30">
@@ -248,7 +309,17 @@
   <rect x="842" y="264" width="16" height="18" fill="#2F80ED"/>
   <text x="865" y="270" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start">+30</text>
   <text x="865" y="474" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start">-30</text>
-  <text x="834" y="504" font-size="10.5" font-weight="650" fill="#5D6B82" text-anchor="start">红=防守先 · 蓝=攻击先</text>
+  <text x="834" y="504" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start">红=防守先 · 蓝=攻击先</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="蓝色正数代表攻击方先动；先动不等于一定能命中">
+  <circle cx="850" cy="369" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="850" cy="369" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="850" cy="369" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="380" y="521" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="390" y="541" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">蓝色正数代表攻击方先动；先动不等于一定</text>
+  <text x="390" y="557" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">能命中</text>
+  </g>
+  </g>
   <g data-section="how-to-read">
   <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
   <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>

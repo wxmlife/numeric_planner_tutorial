@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="21">
-  <title id="title">技能强度、频率与冷却预算</title>
-  <desc id="desc">技能强度和期望频率共同决定冷却时间的热力图。参数：SkillPower=1–12（无量纲），预算频率=0.1–1次/秒，无量纲BalanceFactor=1；每格写冷却秒数。。公式21·技能冷却预算：CD = SkillPower ÷ DesiredFrequency × BalanceFactor，SkillPower和BalanceFactor均无量纲；频率用次/秒。怎么看：先在下方找技能强度，再在左侧找预算频率；交叉格里的数字就是冷却秒数。。一句话结论：按这条公式，预算频率越高，冷却越短；但实际施放频率会变成预算频率÷技能强度，命名时必须说清楚。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="21" data-interactive-tooltips="true">
+  <title id="title">技能强度与每秒预算决定冷却</title>
+  <desc id="desc">技能强度和每秒强度预算共同决定冷却时间的热力图。参数：技能强度=1–12，预算=0.1–1强度/秒，平衡系数=1；每格写冷却秒数。。公式21·技能冷却预算：CD = SkillPower ÷ BudgetPerSecond × BalanceFactor，分母是每秒强度预算；不是实际施放频率。怎么看：先在下方找技能强度，再在左侧找每秒强度预算；交叉格里的数字就是冷却秒数。。关键点：色阶显示强度预算下的冷却；格内数字才是准确秒数。一句话结论：冷却=每次技能强度÷每秒强度预算；预算越多，冷却越短。实际每秒施放次数还要取冷却的倒数。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -9,306 +69,307 @@
   </defs>
   <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
   <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
-  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">技能强度、频率与冷却预算</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">技能强度与每秒预算决定冷却</text>
   <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
   <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 21</text>
-  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">SkillPower=1–12（无量纲），预算频率=0.1–1次/秒，无量纲BalanceFactor=1；每格写冷却秒数。</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">技能强度=1–12，预算=0.1–1强度/秒，平衡系数=1；每格写冷却秒数。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="21" data-series="heatmap">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <rect x="70" y="150" width="30" height="16" rx="4" fill="#2F80ED" opacity="0.9"/>
-  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 21 · 技能冷却预算 ：CD = SkillPower ÷ DesiredFrequency × BalanceFactor</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">SkillPower和BalanceFactor均无量纲；频率用次/秒</text>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 21 · 技能冷却预算 ：CD = SkillPower ÷ BudgetPerSecond × BalanceFactor</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">分母是每秒强度预算；不是实际施放频率</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <g data-role="heatmap-cell" data-column="1" data-row="1.0">
   <rect x="164" y="264" width="72.4" height="26.65" rx="2" fill="#E9F2FF" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">1 秒</text>
+  <text x="200" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">1 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="1.0">
   <rect x="236" y="264" width="72.4" height="26.65" rx="2" fill="#CEE1FC" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
+  <text x="272" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="1.0">
   <rect x="308" y="264" width="72.4" height="26.65" rx="2" fill="#BED8FB" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
+  <text x="344" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="1.0">
   <rect x="380" y="264" width="72.4" height="26.65" rx="2" fill="#B3D1FA" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
+  <text x="416" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="1.0">
   <rect x="452" y="264" width="72.4" height="26.65" rx="2" fill="#AACCF9" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
+  <text x="488" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="1.0">
   <rect x="524" y="264" width="72.4" height="26.65" rx="2" fill="#A3C7F8" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
+  <text x="560" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="1.0">
   <rect x="596" y="264" width="72.4" height="26.65" rx="2" fill="#98C0F7" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
+  <text x="632" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="1.0">
   <rect x="668" y="264" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="704" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="1.0">
   <rect x="740" y="264" width="72.4" height="26.65" rx="2" fill="#88B7F6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="281.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">12 秒</text>
+  <text x="776" y="281.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">12 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.8">
   <rect x="164" y="290.25" width="72.4" height="26.65" rx="2" fill="#E0EDFE" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">1 秒</text>
+  <text x="200" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">1 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.8">
   <rect x="236" y="290.25" width="72.4" height="26.65" rx="2" fill="#C5DCFC" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
+  <text x="272" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.8">
   <rect x="308" y="290.25" width="72.4" height="26.65" rx="2" fill="#B6D3FA" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
+  <text x="344" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.8">
   <rect x="380" y="290.25" width="72.4" height="26.65" rx="2" fill="#AACCF9" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
+  <text x="416" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.8">
   <rect x="452" y="290.25" width="72.4" height="26.65" rx="2" fill="#A2C6F8" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
+  <text x="488" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.8">
   <rect x="524" y="290.25" width="72.4" height="26.65" rx="2" fill="#9BC2F7" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
+  <text x="560" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.8">
   <rect x="596" y="290.25" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="632" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.8">
   <rect x="668" y="290.25" width="72.4" height="26.65" rx="2" fill="#87B6F6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
+  <text x="704" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.8">
   <rect x="740" y="290.25" width="72.4" height="26.65" rx="2" fill="#80B2F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="307.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
+  <text x="776" y="307.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.6">
   <rect x="164" y="316.5" width="72.4" height="26.65" rx="2" fill="#D5E6FD" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
+  <text x="200" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.6">
   <rect x="236" y="316.5" width="72.4" height="26.65" rx="2" fill="#BAD5FA" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
+  <text x="272" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.6">
   <rect x="308" y="316.5" width="72.4" height="26.65" rx="2" fill="#AACCF9" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
+  <text x="344" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.6">
   <rect x="380" y="316.5" width="72.4" height="26.65" rx="2" fill="#9FC5F8" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">7 秒</text>
+  <text x="416" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">7 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.6">
   <rect x="452" y="316.5" width="72.4" height="26.65" rx="2" fill="#97C0F7" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
+  <text x="488" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.6">
   <rect x="524" y="316.5" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="560" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.6">
   <rect x="596" y="316.5" width="72.4" height="26.65" rx="2" fill="#84B4F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
+  <text x="632" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.6">
   <rect x="668" y="316.5" width="72.4" height="26.65" rx="2" fill="#7CAFF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">17 秒</text>
+  <text x="704" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">17 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.6">
   <rect x="740" y="316.5" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="333.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="776" y="333.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.5">
   <rect x="164" y="342.75" width="72.4" height="26.65" rx="2" fill="#CEE1FC" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
+  <text x="200" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.5">
   <rect x="236" y="342.75" width="72.4" height="26.65" rx="2" fill="#B3D1FA" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
+  <text x="272" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">4 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.5">
   <rect x="308" y="342.75" width="72.4" height="26.65" rx="2" fill="#A3C7F8" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
+  <text x="344" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">6 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.5">
   <rect x="380" y="342.75" width="72.4" height="26.65" rx="2" fill="#98C0F7" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
+  <text x="416" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.5">
   <rect x="452" y="342.75" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="488" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.5">
   <rect x="524" y="342.75" width="72.4" height="26.65" rx="2" fill="#88B7F6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">12 秒</text>
+  <text x="560" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">12 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.5">
   <rect x="596" y="342.75" width="72.4" height="26.65" rx="2" fill="#7DB0F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">16 秒</text>
+  <text x="632" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">16 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.5">
   <rect x="668" y="342.75" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="704" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.5">
   <rect x="740" y="342.75" width="72.4" height="26.65" rx="2" fill="#6EA6F3" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="359.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">24 秒</text>
+  <text x="776" y="359.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">24 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.4">
   <rect x="164" y="369" width="72.4" height="26.65" rx="2" fill="#C5DCFC" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
+  <text x="200" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">2 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.4">
   <rect x="236" y="369" width="72.4" height="26.65" rx="2" fill="#AACCF9" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
+  <text x="272" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.4">
   <rect x="308" y="369" width="72.4" height="26.65" rx="2" fill="#9BC2F7" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
+  <text x="344" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">8 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.4">
   <rect x="380" y="369" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="416" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.4">
   <rect x="452" y="369" width="72.4" height="26.65" rx="2" fill="#87B6F6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
+  <text x="488" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.4">
   <rect x="524" y="369" width="72.4" height="26.65" rx="2" fill="#80B2F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
+  <text x="560" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.4">
   <rect x="596" y="369" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="632" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.4">
   <rect x="668" y="369" width="72.4" height="26.65" rx="2" fill="#6CA5F3" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">25 秒</text>
+  <text x="704" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">25 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.4">
   <rect x="740" y="369" width="72.4" height="26.65" rx="2" fill="#65A1F2" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="386.125" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
+  <text x="776" y="386.125" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.3">
   <rect x="164" y="395.25" width="72.4" height="26.65" rx="2" fill="#BAD5FA" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
+  <text x="200" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">3 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.3">
   <rect x="236" y="395.25" width="72.4" height="26.65" rx="2" fill="#9FC5F8" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">7 秒</text>
+  <text x="272" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">7 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.3">
   <rect x="308" y="395.25" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="344" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.3">
   <rect x="380" y="395.25" width="72.4" height="26.65" rx="2" fill="#84B4F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
+  <text x="416" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">13 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.3">
   <rect x="452" y="395.25" width="72.4" height="26.65" rx="2" fill="#7CAFF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">17 秒</text>
+  <text x="488" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">17 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.3">
   <rect x="524" y="395.25" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="560" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.3">
   <rect x="596" y="395.25" width="72.4" height="26.65" rx="2" fill="#69A4F3" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">27 秒</text>
+  <text x="632" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">27 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.3">
   <rect x="668" y="395.25" width="72.4" height="26.65" rx="2" fill="#619FF2" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">33 秒</text>
+  <text x="704" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">33 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.3">
   <rect x="740" y="395.25" width="72.4" height="26.65" rx="2" fill="#5A9AF1" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="412.375" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
+  <text x="776" y="412.375" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.2">
   <rect x="164" y="421.5" width="72.4" height="26.65" rx="2" fill="#AACCF9" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
+  <text x="200" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">5 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.2">
   <rect x="236" y="421.5" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="272" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.2">
   <rect x="308" y="421.5" width="72.4" height="26.65" rx="2" fill="#80B2F5" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
+  <text x="344" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">15 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.2">
   <rect x="380" y="421.5" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="416" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.2">
   <rect x="452" y="421.5" width="72.4" height="26.65" rx="2" fill="#6CA5F3" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">25 秒</text>
+  <text x="488" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">25 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.2">
   <rect x="524" y="421.5" width="72.4" height="26.65" rx="2" fill="#65A1F2" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
+  <text x="560" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.2">
   <rect x="596" y="421.5" width="72.4" height="26.65" rx="2" fill="#5A9AF1" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
+  <text x="632" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.2">
   <rect x="668" y="421.5" width="72.4" height="26.65" rx="2" fill="#5195F0" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">50 秒</text>
+  <text x="704" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">50 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.2">
   <rect x="740" y="421.5" width="72.4" height="26.65" rx="2" fill="#4A91F0" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="438.625" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">60 秒</text>
+  <text x="776" y="438.625" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">60 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="1" data-row="0.1">
   <rect x="164" y="447.75" width="72.4" height="26.65" rx="2" fill="#90BBF6" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="200" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
+  <text x="200" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">10 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="2" data-row="0.1">
   <rect x="236" y="447.75" width="72.4" height="26.65" rx="2" fill="#75ABF4" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="272" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
+  <text x="272" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">20 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="3" data-row="0.1">
   <rect x="308" y="447.75" width="72.4" height="26.65" rx="2" fill="#65A1F2" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="344" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
+  <text x="344" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">30 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="4" data-row="0.1">
   <rect x="380" y="447.75" width="72.4" height="26.65" rx="2" fill="#5A9AF1" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="416" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
+  <text x="416" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">40 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="5" data-row="0.1">
   <rect x="452" y="447.75" width="72.4" height="26.65" rx="2" fill="#5195F0" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="488" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">50 秒</text>
+  <text x="488" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">50 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="6" data-row="0.1">
   <rect x="524" y="447.75" width="72.4" height="26.65" rx="2" fill="#4A91F0" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="560" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">60 秒</text>
+  <text x="560" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">60 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="8" data-row="0.1">
   <rect x="596" y="447.75" width="72.4" height="26.65" rx="2" fill="#3F8AEF" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="632" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">80 秒</text>
+  <text x="632" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">80 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="10" data-row="0.1">
   <rect x="668" y="447.75" width="72.4" height="26.65" rx="2" fill="#3684EE" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="704" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">100 秒</text>
+  <text x="704" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">100 秒</text>
   </g>
   <g data-role="heatmap-cell" data-column="12" data-row="0.1">
   <rect x="740" y="447.75" width="72.4" height="26.65" rx="2" fill="#2F80ED" stroke="#FFFFFF" stroke-width="0.7"/>
-  <text x="776" y="464.875" font-size="10" font-weight="650" fill="#07111F" text-anchor="middle">120 秒</text>
+  <text x="776" y="464.875" font-size="11" font-weight="650" fill="#07111F" text-anchor="middle">120 秒</text>
   </g>
   <text x="200" y="489" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1</text>
   <text x="272" y="489" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">2</text>
@@ -328,7 +389,7 @@
   <text x="154" y="438.625" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end">0.2</text>
   <text x="154" y="464.875" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="end">0.1</text>
   <text x="812" y="507" font-size="12" font-weight="650" fill="#14213D" text-anchor="end" data-role="x-axis-title">相对技能强度（无量纲）</text>
-  <text x="162" y="254" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">预算频率（次/秒）</text>
+  <text x="162" y="254" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">每秒强度预算（强度/秒）</text>
   <rect x="842" y="456.5" width="16" height="18" fill="#E9F2FF"/>
   <rect x="842" y="439" width="16" height="18" fill="#D8E8FD"/>
   <rect x="842" y="421.5" width="16" height="18" fill="#C7DDFC"/>
@@ -343,15 +404,25 @@
   <rect x="842" y="264" width="16" height="18" fill="#2F80ED"/>
   <text x="865" y="270" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start">120 秒</text>
   <text x="865" y="474" font-size="11" font-weight="500" fill="#5D6B82" text-anchor="start">1 秒</text>
-  <text x="834" y="504" font-size="10.5" font-weight="650" fill="#5D6B82" text-anchor="start">颜色按对数色阶</text>
+  <text x="834" y="504" font-size="11" font-weight="650" fill="#5D6B82" text-anchor="start">颜色按对数色阶</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="色阶显示强度预算下的冷却；格内数字才是准确秒数">
+  <circle cx="850" cy="369" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="850" cy="369" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="850" cy="369" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="380" y="521" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="390" y="541" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">色阶显示强度预算下的冷却；格内数字才是</text>
+  <text x="390" y="557" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">准确秒数</text>
+  </g>
+  </g>
   <g data-section="how-to-read">
   <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
   <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
-  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先在下方找技能强度，再在左侧找预算频率；交叉格里的数字就是冷却秒数。</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先在下方找技能强度，再在左侧找每秒强度预算；交叉格里的数字就是冷却秒数。</text>
   </g>
   <g data-section="takeaway">
   <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
   <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
-  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">按这条公式，预算频率越高，冷却越短；但实际施放频率会变成预算频率÷技能强度，命名时必须说清楚。</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">冷却=每次技能强度÷每秒强度预算；预算越多，冷却越短。实际每秒施放次数还要取冷却的倒数。</text>
   </g>
 </svg>

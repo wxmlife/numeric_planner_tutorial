@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="11,12,13">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="11,12,13" data-interactive-tooltips="true">
   <title id="title">成长模型决定后期膨胀速度</title>
-  <desc id="desc">线性、多项式和指数属性成长在1到100级的对比曲线。参数：L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。。公式11·每级固定成长：S = Base + G×L，蓝实线：本图Base=100、G=20，每级固定加20；公式12·二次加速成长：S = Base + aL + bL²，绿虚线：本图Base=100、a=10、b=0.5；公式13·指数复利成长：S = Base×(1+r)ᴸ，红点线：本图Base=100、r=5%，按复利增长。怎么看：越往右等级越高；哪条线最后翘得最陡，哪种成长在后期涨得最快。。一句话结论：到后期红色指数线增长最快；本图严格按公式参数计算，L100约为2.1k、6.1k、13.15k。</desc>
+  <desc id="desc">线性、多项式和指数属性成长在1到100级的对比曲线。参数：L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。。公式11·每级固定成长：S = Base + G×L，蓝实线：本图Base=100、G=20，每级固定加20；公式12·二次加速成长：S = Base + aL + bL²，绿虚线：本图Base=100、a=10、b=0.5；公式13·指数复利成长：S = Base×(1+r)ᴸ，红点线：本图Base=100、r=5%，按复利增长。怎么看：越往右等级越高；哪条线最后翘得最陡，哪种成长在后期涨得最快。。关键点：80级指数属性约4956；后期复利使斜率快速抬高。一句话结论：到后期红色指数线增长最快；本图严格按公式参数计算，L100约为2.1k、6.1k、13.15k。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -15,23 +75,24 @@
   <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">L=等级；起始常数100，线性每级+20，多项式a=10、b=0.5，指数每级+5%。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="11" data-series="line">
   <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="154" x2="102" y2="154" stroke="#2F80ED" stroke-width="3.5"/>
   <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 11 · 每级固定成长 ：S = Base + G×L</text>
-  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝实线：本图Base=100、G=20，每级固定加20</text>
+  <text x="110" y="165" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">蓝实线：本图Base=100、G=20，每级固定加20</text>
   </g>
   <g data-section="formula-guide" data-formula-number="12" data-series="line">
   <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="495" y1="154" x2="529" y2="154" stroke="#00A6A6" stroke-width="3.5" stroke-dasharray="10 6"/>
   <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 12 · 二次加速成长 ：S = Base + aL + bL²</text>
-  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">绿虚线：本图Base=100、a=10、b=0.5</text>
+  <text x="537" y="165" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">绿虚线：本图Base=100、a=10、b=0.5</text>
   </g>
   <g data-section="formula-guide" data-formula-number="13" data-series="line">
   <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="192" x2="102" y2="192" stroke="#F16B5B" stroke-width="3.5" stroke-dasharray="3 5"/>
   <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 13 · 指数复利成长 ：S = Base×(1+r)ᴸ</text>
-  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红点线：本图Base=100、r=5%，按复利增长</text>
+  <text x="110" y="203" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">红点线：本图Base=100、r=5%，按复利增长</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
@@ -76,6 +137,16 @@
   </g>
   <g data-role="line-series" data-series-name="公式13 · 指数">
   <polyline points="110,484.376 119.525,484.275 129.05,484.168 138.575,484.054 148.1,483.932 157.625,483.804 167.15,483.667 176.675,483.522 186.2,483.368 195.725,483.204 205.25,483.03 214.775,482.845 224.3,482.648 233.825,482.44 243.35,482.218 252.875,481.983 262.4,481.733 271.925,481.467 281.45,481.185 290.975,480.886 300.5,480.567 310.025,480.229 319.55,479.87 329.075,479.488 338.6,479.083 348.125,478.653 357.65,478.195 367.175,477.71 376.7,477.194 386.225,476.646 395.75,476.063 405.275,475.445 414.8,474.788 424.325,474.09 433.85,473.349 443.375,472.562 452.9,471.725 462.425,470.837 471.95,469.893 481.475,468.891 491,467.826 500.525,466.695 510.05,465.493 519.575,464.217 529.1,462.861 538.625,461.421 548.15,459.891 557.675,458.266 567.2,456.54 576.725,454.707 586.25,452.759 595.775,450.69 605.3,448.493 614.825,446.158 624.35,443.679 633.875,441.045 643.4,438.247 652.925,435.275 662.45,432.117 671.975,428.764 681.5,425.202 691.025,421.418 700.55,417.398 710.075,413.129 719.6,408.593 729.125,403.776 738.65,398.658 748.175,393.222 757.7,387.448 767.225,381.314 776.75,374.799 786.275,367.878 795.8,360.526 805.325,352.717 814.85,344.422 824.375,335.61 833.9,326.25 843.425,316.308 852.95,305.747 862.475,294.528 872,282.611" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="80级指数属性约4956；后期复利使斜率快速抬高">
+  <circle cx="718.061" cy="409.345" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="718.061" cy="409.345" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="718.061" cy="409.345" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="508.061" y="506.345" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="518.061" y="526.345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">80级指数属性约4956；后期复利使斜</text>
+  <text x="518.061" y="542.345" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">率快速抬高</text>
+  </g>
   </g>
   <g data-section="how-to-read">
   <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>

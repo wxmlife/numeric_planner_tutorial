@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="19,20" data-interactive-tooltips="true">
   <title id="title">两种命中判定的差距会随闪避扩大</title>
-  <desc id="desc">固定90%准确率时差值模型和乘法模型的命中率曲线。参数：准确率A=90%，闪避率E从0%增加到90%；公式19结果最低截到0。。公式19·差值命中模型：命中率 = 准确率 − 闪避率，红实线：正文原式；本图把低于0的概率截到0；公式20·乘法命中模型：命中率 = 准确率 × (1 − 闪避率)，蓝虚线：按剩余比例计算。怎么看：在横轴找同一个闪避率，再比较两条线的高度；更高的模型让攻击更容易命中。。关键点：闪避20%：公式19=70%，公式20=72%。一句话结论：闪避越高，两种算法的差距越明显；差值模型会先降到0，乘法模型按剩余比例缓慢下降。</desc>
+  <desc id="desc">固定90%准确率时差值模型和乘法模型的命中率曲线。参数：准确率A=90%，闪避率E从0%增加到90%；公式19夹紧到0–100%。。公式19·差值命中模型：H = min(1, max(0, A−E))，红实线：A为准确率、E为闪避率；夹紧到0–1；公式20·乘法命中模型：命中率 = 准确率 × (1 − 闪避率)，蓝虚线：按剩余比例计算。怎么看：在横轴找同一个闪避率，再比较两条线的高度；更高的模型让攻击更容易命中。。关键点：红点是差值70%；同闪避下蓝线为72%。一句话结论：闪避越高，两种算法的差距越明显；差值模型会先降到0，乘法模型按剩余比例缓慢下降。</desc>
   <style>
     :root { width: 100%; height: auto; display: block; }
     [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
@@ -72,21 +72,21 @@
   <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">两种命中判定的差距会随闪避扩大</text>
   <rect x="780" y="28" width="138" height="34" rx="17" fill="#E8F1FF"/>
   <text x="849" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 19 · 20</text>
-  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">准确率A=90%，闪避率E从0%增加到90%；公式19结果最低截到0。</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">准确率A=90%，闪避率E从0%增加到90%；公式19夹紧到0–100%。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
-  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="19" data-series="line">
   <rect x="58" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="158" x2="102" y2="158" stroke="#F16B5B" stroke-width="3.5"/>
-  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 19 · 差值命中模型 ：命中率 = 准确率 − 闪避率</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：正文原式；本图把低于0的概率截到0</text>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 19 · 差值命中模型 ：H = min(1, max(0, A−E))</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：A为准确率、E为闪避率；夹紧到0–1</text>
   </g>
   <g data-section="formula-guide" data-formula-number="20" data-series="line">
   <rect x="485" y="141" width="417" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="495" y1="158" x2="529" y2="158" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
   <text x="537" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 20 · 乘法命中模型 ：命中率 = 准确率 × (1 − 闪避率)</text>
-  <text x="537" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝虚线：按剩余比例计算</text>
+  <text x="537" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">蓝虚线：按剩余比例计算</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
@@ -123,14 +123,13 @@
   <g data-role="line-series" data-series-name="公式20 · 乘法模型">
   <polyline points="110,266.211 119.525,268.683 129.05,271.156 138.575,273.628 148.1,276.101 157.625,278.574 167.15,281.046 176.675,283.519 186.2,285.992 195.725,288.464 205.25,290.937 214.775,293.409 224.3,295.882 233.825,298.355 243.35,300.827 252.875,303.3 262.4,305.773 271.925,308.245 281.45,310.718 290.975,313.191 300.5,315.663 310.025,318.136 319.55,320.608 329.075,323.081 338.6,325.554 348.125,328.026 357.65,330.499 367.175,332.972 376.7,335.444 386.225,337.917 395.75,340.389 405.275,342.862 414.8,345.335 424.325,347.807 433.85,350.28 443.375,352.753 452.9,355.225 462.425,357.698 471.95,360.171 481.475,362.643 491,365.116 500.525,367.588 510.05,370.061 519.575,372.534 529.1,375.006 538.625,377.479 548.15,379.952 557.675,382.424 567.2,384.897 576.725,387.369 586.25,389.842 595.775,392.315 605.3,394.787 614.825,397.26 624.35,399.733 633.875,402.205 643.4,404.678 652.925,407.151 662.45,409.623 671.975,412.096 681.5,414.568 691.025,417.041 700.55,419.514 710.075,421.986 719.6,424.459 729.125,426.932 738.65,429.404 748.175,431.877 757.7,434.349 767.225,436.822 776.75,439.295 786.275,441.767 795.8,444.24 805.325,446.713 814.85,449.185 824.375,451.658 833.9,454.131 843.425,456.603 852.95,459.076 862.475,461.548 872,464.021" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="10 6"/>
   </g>
-  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="闪避20%：公式19=70%，公式20=72%">
-  <circle cx="279.333" cy="312.611" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
-  <circle cx="279.333" cy="312.611" r="10" fill="none" stroke="#7A5AF8" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
-  <circle cx="279.333" cy="312.611" r="4.5" fill="#FFFFFF" stroke="#7A5AF8" stroke-width="3"/>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="红点是差值70%；同闪避下蓝线为72%">
+  <circle cx="279.333" cy="315.053" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="279.333" cy="315.053" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="279.333" cy="315.053" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
   <g data-role="annotation-tooltip" role="note">
-  <rect x="289.333" y="282.611" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#7A5AF8"/>
-  <text x="299.333" y="302.611" font-size="12" font-weight="700" fill="#5137B8" text-anchor="start">闪避20%：公式19=70%，公式20</text>
-  <text x="299.333" y="318.611" font-size="12" font-weight="700" fill="#5137B8" text-anchor="start">=72%</text>
+  <rect x="289.333" y="285.053" width="250" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="299.333" y="305.053" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">红点是差值70%；同闪避下蓝线为72%</text>
   </g>
   </g>
   <g data-section="how-to-read">

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="32" data-interactive-tooltips="true">
-  <title id="title">分母必须解释为攻击间隔</title>
-  <desc id="desc">单次攻击伤害固定时攻击间隔与DPS的反比例曲线。参数：武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。。公式32·攻击间隔 DPS：DPS = (WeaponDamage + AP×APRatio) ÷ AttackSpeed，本图代入100+50×2=200，并把分母解释为秒/次。怎么看：越往右，每次攻击等得越久，所以每秒伤害越低；这里的横轴不是‘每秒攻击次数’。。关键点：1s/次 → 200 DPS；2s/次 → 100 DPS。一句话结论：攻击间隔越长，DPS越低；若正文把AttackSpeed定义成每秒攻击次数，公式就应该改成乘法。</desc>
+  <title id="title">攻击间隔决定每秒能打几次</title>
+  <desc id="desc">单次攻击伤害固定时攻击间隔与DPS的反比例曲线。参数：武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。。公式32·攻击间隔 DPS：DPS = (WeaponDamage + AP×APRatio) ÷ AttackInterval，本图代入100+50×2=200；攻击间隔单位是秒/次。怎么看：越往右，每次攻击等得越久，所以每秒伤害越低；这里的横轴不是‘每秒攻击次数’。。关键点：1s/次 → 200 DPS；2s/次 → 100 DPS。一句话结论：AttackInterval的单位是秒/次，与每秒攻击次数互为倒数；每击伤害200时，1秒一击是200DPS，2秒一击是100DPS。</desc>
   <style>
     :root { width: 100%; height: auto; display: block; }
     [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
@@ -69,18 +69,18 @@
   </defs>
   <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
   <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
-  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">分母必须解释为攻击间隔</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">攻击间隔决定每秒能打几次</text>
   <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
   <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 32</text>
   <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
-  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="32" data-series="line">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
-  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 32 · 攻击间隔 DPS ：DPS = (WeaponDamage + AP×APRatio) ÷ AttackSpeed</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">本图代入100+50×2=200，并把分母解释为秒/次</text>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 32 · 攻击间隔 DPS ：DPS = (WeaponDamage + AP×APRatio) ÷ AttackInterval</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">本图代入100+50×2=200；攻击间隔单位是秒/次</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <line x1="110" y1="461.319" x2="872" y2="461.319" stroke="#DDE5EE" stroke-width="1"/>
@@ -140,6 +140,7 @@
   <g data-section="takeaway">
   <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
   <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
-  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">攻击间隔越长，DPS越低；若正文把AttackSpeed定义成每秒攻击次数，公式就应该改成乘法。</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">AttackInterval的单位是秒/次，与每秒攻击次数互为倒数；每击伤害200时，1秒一击是200DPS，2秒一</text>
+  <text x="58" y="661" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">击是100DPS。</text>
   </g>
 </svg>

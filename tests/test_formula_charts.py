@@ -31,6 +31,36 @@ def required_function(module, name: str):
 
 
 class FormulaChartSpecificationTests(unittest.TestCase):
+    def test_all_eight_answers_have_dedicated_charts_without_repeating_formula_35(self):
+        charts = load_charts_module()
+        all_specs = required_function(charts, "all_chart_specs")()
+        answers = required_function(charts, "exercise_chart_specs")()
+        self.assertEqual(29, len(all_specs))
+        self.assertEqual(8, len(answers))
+        self.assertEqual(29, len({s.slug for s in all_specs}))
+        self.assertEqual(list(range(1, 36)), sorted(n for s in all_specs for n in s.formula_numbers))
+
+    def test_answer_models_are_calibrated_and_armor_is_smooth(self):
+        charts = load_charts_module()
+        reduction = charts.exercise_damage_reduction
+        self.assertAlmostEqual(-.4, reduction(-100))
+        self.assertAlmostEqual(.25, reduction(50))
+        self.assertAlmostEqual(10 / 13, reduction(500))
+        epsilon = 1e-5
+        self.assertAlmostEqual(reduction(epsilon) / epsilon, reduction(-epsilon) / -epsilon, places=9)
+        rate = required_function(charts, "exercise_prd_rate")
+        self.assertAlmostEqual(.3, rate(.11893510077296912), places=12)
+        self.assertAlmostEqual(.2999522936361867, rate(.1189), places=8)
+
+    def test_every_chart_has_readable_text_and_an_inspectable_point(self):
+        charts = load_charts_module()
+        namespace = "{http://www.w3.org/2000/svg}"
+        for spec in required_function(charts, "all_chart_specs")():
+            root = ET.fromstring(charts.render_chart(spec))
+            self.assertTrue(any(node.get('data-role') == 'annotation-trigger' for node in root.iter()), spec.slug)
+            for node in root.iter(namespace + 'text'):
+                self.assertGreaterEqual(float(node.get('font-size', 11)), 11, (spec.slug, node.text))
+
     def test_chapter1_formulas_are_each_covered_once(self) -> None:
         charts = load_charts_module()
         markdown = (REPO_ROOT / "chapter1.md").read_text(encoding="utf-8")
@@ -91,7 +121,7 @@ class FormulaChartSpecificationTests(unittest.TestCase):
             r"= 1.5 \times \text{BaseDamage}",
             r"\text{Accuracy} - \text{Evasion}",
             r"\text{Accuracy} \times (1 - \text{Evasion})",
-            r"\text{DesiredFrequency}",
+            r"\text{BudgetPerSecond}",
             r"\text{BaseCD} \times \max(0, 1 - \sum_i \text{CDR}_i)",
             r"\text{CDR}_1) \times (1 - \text{CDR}_2",
             r"\max(0.4, 1 - \text{TotalCDR})",
@@ -105,7 +135,7 @@ class FormulaChartSpecificationTests(unittest.TestCase):
             r"\text{WeaponDamage}",
             r"\text{RotationDPS}",
             r"\text{StatValue}_i",
-            r"200 - \text{Armor}",
+            r"K - \text{Armor}",
         ]
         self.assertEqual(len(formulas), len(expected_signatures))
         for index, (formula, signature) in enumerate(zip(formulas, expected_signatures), 1):
@@ -191,8 +221,8 @@ class FormulaCalculationTests(unittest.TestCase):
         self.assertAlmostEqual(3.6, cooldown["multiplicative"])
         self.assertAlmostEqual(4.0, cooldown["hybrid_floor"])
 
-        self.assertAlmostEqual(-1 / 3, exercise_reduction(-100))
-        self.assertAlmostEqual(5 / 6, exercise_reduction(500))
+        self.assertAlmostEqual(-.4, exercise_reduction(-100))
+        self.assertAlmostEqual(10 / 13, exercise_reduction(500))
 
     def test_exercise_curve_samples_the_piecewise_join_at_zero(self) -> None:
         curve_points = required_function(self.charts, "exercise_curve_points")
@@ -281,6 +311,16 @@ class SvgGenerationTests(unittest.TestCase):
             "combo-score": 1,
             "attack-speed-dps": 2,
             "exercise-armor-curve": 3,
+            "damage-randomness": 1,
+            "growth-curves": 1,
+            "weighted-combat-power": 1,
+            "nonlinear-combat-power": 1,
+            "cooldown-budget": 1,
+            "mana-regeneration": 1,
+            "rage-generation": 1,
+            "skill-scaling": 1,
+            "frame-advantage": 1,
+            "rotation-and-stat-dps": 1,
         }
 
         for spec in charts.chart_specs():
@@ -325,7 +365,7 @@ class SvgGenerationTests(unittest.TestCase):
     def test_all_charts_are_deterministic_accessible_non_placeholder_svgs(self) -> None:
         charts = load_charts_module()
         generate_all = required_function(charts, "generate_all")
-        expected_names = {f"{spec.slug}.svg" for spec in charts.chart_specs()}
+        expected_names = {f"{spec.slug}.svg" for spec in charts.all_chart_specs()}
 
         with tempfile.TemporaryDirectory() as first_dir, tempfile.TemporaryDirectory() as second_dir:
             first_paths = generate_all(Path(first_dir))
@@ -577,7 +617,7 @@ class SvgGenerationTests(unittest.TestCase):
             ):
                 self.assertEqual(
                     sorted(path.name for path in generated_dir.iterdir()),
-                    sorted(path.name for path in checked_in_dir.iterdir()),
+                    sorted(path.name for path in checked_in_dir.iterdir() if path.suffix == ".svg" or path.name == ".formula-chart-manifest.json"),
                 )
                 for generated in generated_dir.iterdir():
                     self.assertEqual(
@@ -598,8 +638,8 @@ class SvgGenerationTests(unittest.TestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn("Generated 22 SVG charts", result.stdout)
-            self.assertEqual(22, len(list(Path(output_dir).glob("*.svg"))))
+            self.assertIn("Generated 29 SVG charts", result.stdout)
+            self.assertEqual(29, len(list(Path(output_dir).glob("*.svg"))))
 
     def test_generator_only_removes_stale_assets_from_its_ownership_manifest(self) -> None:
         charts = load_charts_module()
@@ -620,7 +660,7 @@ class SvgGenerationTests(unittest.TestCase):
             self.assertFalse(retired.exists())
             manifest = json.loads((output_path / ".formula-chart-manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(
-                sorted(f"{spec.slug}.svg" for spec in charts.chart_specs()),
+                sorted(f"{spec.slug}.svg" for spec in charts.all_chart_specs()),
                 manifest["generated"],
             )
 
@@ -661,35 +701,22 @@ class SvgGenerationTests(unittest.TestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn("Injected 22 chart figures", result.stdout)
-            self.assertEqual(22, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
-            self.assertEqual(22, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertIn("Injected 29 chart figures", result.stdout)
+            self.assertEqual(29, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertEqual(29, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
             linked_asset = temporary_root / "assets/formula-charts/chapter1/damage-models.svg"
             self.assertTrue(linked_asset.is_file(), "injected documents must not contain broken asset links")
 
             cache_entry = json.loads(conversion_cache.read_text(encoding="utf-8"))["chapter1.md"]
             expected_hash = hashlib.md5(markdown.read_bytes()).hexdigest()
             self.assertEqual(expected_hash, cache_entry["hash"])
-            self.assertEqual(22, cache_entry["content"].count("<!-- formula-chart:"))
+            self.assertEqual(29, cache_entry["content"].count("<!-- formula-chart:"))
 
 
 class DocumentInjectionTests(unittest.TestCase):
     def test_figures_with_key_point_copy_use_keyboard_enterable_svg_frames(self) -> None:
         charts = load_charts_module()
-        interactive = {
-            "damage-models",
-            "negative-armor",
-            "level-scaled-armor",
-            "diminishing-returns",
-            "critical-expectation",
-            "hit-evasion",
-            "cooldown-reduction",
-            "energy-regeneration",
-            "combo-damage",
-            "combo-score",
-            "attack-speed-dps",
-            "exercise-armor-curve",
-        }
+        interactive = charts.INTERACTIVE_TOOLTIP_SLUGS
 
         for spec in charts.chart_specs():
             markup = charts.formula_figure_markup(spec)
@@ -713,7 +740,7 @@ class DocumentInjectionTests(unittest.TestCase):
         self.assertIn(r"\text{BaseCD} \times \max(0, 1 - \sum_i \text{CDR}_i)", markdown)
         self.assertIn("L1    120", markdown)
         self.assertIn("L100  2100    6100", markdown)
-        self.assertIn("Armor = -100: -33.3%", markdown)
+        self.assertIn("K=150", markdown)
         self.assertNotIn("Armor = -100: -100%", markdown)
         self.assertNotIn("该公式满足所有要求，在0点连续且可导", markdown)
 
@@ -741,7 +768,7 @@ class DocumentInjectionTests(unittest.TestCase):
             except ValueError as exc:
                 self.fail(f"valid chapter document was rejected: {exc}")
             self.assertEqual(injected, inject(injected, html_mode=html_mode))
-            self.assertEqual(22, injected.count("<!-- formula-chart:"))
+            self.assertEqual(29, injected.count("<!-- formula-chart:"))
 
             formula_source = source
             if html_mode:
@@ -768,7 +795,7 @@ class DocumentInjectionTests(unittest.TestCase):
 
         self.assertNotIn("过期图注", refreshed)
         self.assertIn(spec.caption, refreshed)
-        self.assertEqual(22, refreshed.count("<!-- formula-chart:"))
+        self.assertEqual(29, refreshed.count("<!-- formula-chart:"))
 
     def test_html_article_may_have_attributes(self) -> None:
         charts = load_charts_module()
@@ -777,7 +804,7 @@ class DocumentInjectionTests(unittest.TestCase):
 
         injected = charts.inject_formula_figures(with_attributes, html_mode=True)
 
-        self.assertEqual(22, injected.count("<!-- formula-chart:"))
+        self.assertEqual(29, injected.count("<!-- formula-chart:"))
         self.assertEqual(injected, charts.inject_formula_figures(injected, html_mode=True))
 
 

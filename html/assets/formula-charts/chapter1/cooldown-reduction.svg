@@ -75,24 +75,24 @@
   <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础冷却=10秒；T是总CDR，公式23假设两项来源相等、各为T÷2。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
-  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="22" data-series="line">
   <rect x="58" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="154" x2="102" y2="154" stroke="#F16B5B" stroke-width="3.5"/>
   <text x="110" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 22 · 加法冷却缩减 ：FinalCD = BaseCD×max(0, 1−ΣCDRᵢ)</text>
-  <text x="110" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：本图BaseCD=10秒，T=ΣCDRᵢ</text>
+  <text x="110" y="165" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">红实线：本图BaseCD=10秒，T=ΣCDRᵢ</text>
   </g>
   <g data-section="formula-guide" data-formula-number="23" data-series="line">
   <rect x="485" y="137" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="495" y1="154" x2="529" y2="154" stroke="#2F80ED" stroke-width="3.5" stroke-dasharray="10 6"/>
   <text x="537" y="151" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 23 · 乘法冷却缩减 ：FinalCD = BaseCD×(1−CDR₁)×(1−CDR₂)</text>
-  <text x="537" y="165" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">蓝虚线：本图两项来源相等，各为T÷2</text>
+  <text x="537" y="165" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">蓝虚线：本图两项来源相等，各为T÷2</text>
   </g>
   <g data-section="formula-guide" data-formula-number="24" data-series="line">
   <rect x="58" y="175" width="417" height="34" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="192" x2="102" y2="192" stroke="#E6A817" stroke-width="3.5" stroke-dasharray="3 5"/>
   <text x="110" y="189" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 24 · 最低冷却保护 ：FinalCD = BaseCD×max(0.4, 1−T)</text>
-  <text x="110" y="203" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">黄点线：本图BaseCD=10秒，最低停在4秒</text>
+  <text x="110" y="203" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">黄点线：本图BaseCD=10秒，最低停在4秒</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>

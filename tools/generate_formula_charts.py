@@ -122,11 +122,23 @@ def cooldown_models(base_cd: float, total_cdr: float) -> dict[str, float]:
     }
 
 
-def exercise_damage_reduction(armor: float) -> float:
-    """Evaluate the exercise answer exactly as written, including its endpoints."""
-    if armor >= 0:
-        return armor / (abs(armor) + 100)
-    return armor / (200 - armor)
+def exercise_damage_reduction(armor: float, scale: float = 150) -> float:
+    """Smooth signed reduction; 125≤K≤200 satisfies the 50–500 armor band."""
+    if not math.isfinite(scale) or scale <= 0:
+        raise ValueError("armor scale must be positive")
+    return armor / (scale + abs(armor))
+
+
+def exercise_prd_rate(initial: float) -> float:
+    """Renewal rate for linear PRD with an explicit eighth-attempt guarantee."""
+    if not 0 < initial <= 1:
+        raise ValueError("initial probability must be in (0,1]")
+    survival = 1.0
+    mean = 0.0
+    for attempt in range(1, 9):
+        mean += survival
+        survival *= 1 - (1 if attempt == 8 else min(1, initial * attempt))
+    return 1 / mean
 
 
 def exercise_curve_points() -> list[tuple[float, float]]:
@@ -208,21 +220,21 @@ def _standalone_chart_details() -> dict[str, tuple[tuple[FormulaGuide, ...], str
         ),
         "critical-expectation": (
             (
-                _guide(17, "平均倍率 = 1 + C×(M−1)", "C 是暴击率，M 是暴击时的总伤害倍率", name="平均伤害倍率", series="family", color=BLUE),
+                _guide(17, "平均倍率 = 1 + C×(M−1)", "C 是暴击率，M 是暴击时的总伤害倍率", name="平均伤害倍率", series="family", color=BLUE, dash="10 6"),
                 _guide(18, "C=50%，M=2 → 平均倍率=1.5", "蓝色圆点是一个示例，不是另一条线", name="平均倍率示例", series="point", color=BLUE),
             ),
             "先找暴击率，再碰到对应暴击倍率的线；纵轴表示很多次攻击后的平均伤害倍数。",
         ),
         "hit-evasion": (
             (
-                _guide(19, "命中率 = 准确率 − 闪避率", "红实线：正文原式；本图把低于0的概率截到0", name="差值命中模型", color=CORAL),
+                _guide(19, "H = min(1, max(0, A−E))", "红实线：A为准确率、E为闪避率；夹紧到0–1", name="差值命中模型", color=CORAL),
                 _guide(20, "命中率 = 准确率 × (1 − 闪避率)", "蓝虚线：按剩余比例计算", name="乘法命中模型", color=BLUE, dash="10 6"),
             ),
             "在横轴找同一个闪避率，再比较两条线的高度；更高的模型让攻击更容易命中。",
         ),
         "cooldown-budget": (
-            (_guide(21, "CD = SkillPower ÷ DesiredFrequency × BalanceFactor", "SkillPower和BalanceFactor均无量纲；频率用次/秒", name="技能冷却预算", series="heatmap", color=BLUE),),
-            "先在下方找技能强度，再在左侧找预算频率；交叉格里的数字就是冷却秒数。",
+            (_guide(21, "CD = SkillPower ÷ BudgetPerSecond × BalanceFactor", "分母是每秒强度预算；不是实际施放频率", name="技能冷却预算", series="heatmap", color=BLUE),),
+            "先在下方找技能强度，再在左侧找每秒强度预算；交叉格里的数字就是冷却秒数。",
         ),
         "cooldown-reduction": (
             (
@@ -245,7 +257,7 @@ def _standalone_chart_details() -> dict[str, tuple[tuple[FormulaGuide, ...], str
             "先算本次伤害占角色最大生命的比例，再选额外怒气那条线，向左读获得的怒气。",
         ),
         "skill-scaling": (
-            (_guide(28, "技能伤害 = ATK×技能倍率 + 200", "250% 就是乘 2.5；三条线只改变倍率", name="技能伤害缩放", series="family", color=BLUE),),
+            (_guide(28, "技能伤害 = ATK×技能倍率 + 200", "250% 就是乘 2.5；三条线只改变倍率", name="技能伤害缩放", series="family", color=BLUE, dash="10 6"),),
             "从攻击力 ATK 向上碰到技能倍率那条线；线越陡，每一点 ATK 换来的伤害越多。",
         ),
         "combo-damage": (
@@ -253,7 +265,7 @@ def _standalone_chart_details() -> dict[str, tuple[tuple[FormulaGuide, ...], str
             "横轴是出手前已经完成的连击数；向上碰线后，纵轴就是下一击的伤害倍数。",
         ),
         "combo-score": (
-            (_guide(30, "总分 = Σ(i×第 i 击伤害)", "本例每击100：本击=100i，累计=50i(i+1)", name="连击积分累加", series="family", color=BLUE),),
+            (_guide(30, "总分 = Σ(i×第 i 击伤害)", "本例每击100：本击=100i，累计=50i(i+1)", name="连击积分累加", series="family", color=BLUE, dash="10 6"),),
             "每个圆点代表整数击数：绿点是这一击贡献，蓝点是打到这一击时的累计总分。",
         ),
         "frame-advantage": (
@@ -261,7 +273,7 @@ def _standalone_chart_details() -> dict[str, tuple[tuple[FormulaGuide, ...], str
             "横向找自己的恢复帧，纵向找对手硬直帧；交叉格的正负号告诉你谁先行动。",
         ),
         "attack-speed-dps": (
-            (_guide(32, "DPS = (WeaponDamage + AP×APRatio) ÷ AttackSpeed", "本图代入100+50×2=200，并把分母解释为秒/次", name="攻击间隔 DPS", color=BLUE),),
+            (_guide(32, "DPS = (WeaponDamage + AP×APRatio) ÷ AttackInterval", "本图代入100+50×2=200；攻击间隔单位是秒/次", name="攻击间隔 DPS", color=BLUE),),
             "越往右，每次攻击等得越久，所以每秒伤害越低；这里的横轴不是‘每秒攻击次数’。",
         ),
         "rotation-and-stat-dps": (
@@ -272,8 +284,8 @@ def _standalone_chart_details() -> dict[str, tuple[tuple[FormulaGuide, ...], str
             "左右两半的尺子不同：左边算完整循环，右边算三项属性增加后分别带来的 DPS 增量。",
         ),
         "exercise-armor-curve": (
-            (_guide(35, "A≥0: R=A÷(|A|+100)；A<0: R=A÷(200−A)", "按练习答案原式作图；R>0 是减伤，R<0 是易伤", name="正负护甲减伤", color=BLUE),),
-            "先从护甲 A 向上找到曲线：0 上方表示少受伤，0 下方表示多受伤；红框指出答案与目标不符处。",
+            (_guide(35, "A≥0: R=A÷(K+A)；A<0: R=A÷(K−A)", "本图K=150；减伤率R>0挡伤害，R<0让伤害增加", name="正负护甲减伤", color=BLUE),),
+            "从护甲向上找蓝线，再向左读减伤率；检查正护甲50到500是否始终位于20%到80%之间。",
         ),
     }
 
@@ -310,7 +322,7 @@ def chart_specs() -> list[ChartSpec]:
             (7,),
             "±10% 浮动意味着什么",
             "基础伤害1000在正负10%均匀随机下的伤害区间和分布",
-            "基础伤害=1000；把连续区间900–1100分成11个等宽示意小段，均匀分布只是本图假设。",
+            "基础伤害=1000；把900–1100分成10个等宽区间；均匀分布是本图假设。",
             "单次伤害会在 900–1100 之间变化，但很多次的平均仍接近 1000；红线不是更容易出现的伤害。",
         ),
         ChartSpec(
@@ -358,16 +370,16 @@ def chart_specs() -> list[ChartSpec]:
             (19, 20),
             "两种命中判定的差距会随闪避扩大",
             "固定90%准确率时差值模型和乘法模型的命中率曲线",
-            "准确率A=90%，闪避率E从0%增加到90%；公式19结果最低截到0。",
+            "准确率A=90%，闪避率E从0%增加到90%；公式19夹紧到0–100%。",
             "闪避越高，两种算法的差距越明显；差值模型会先降到0，乘法模型按剩余比例缓慢下降。",
         ),
         ChartSpec(
             "cooldown-budget",
             (21,),
-            "技能强度、频率与冷却预算",
-            "技能强度和期望频率共同决定冷却时间的热力图",
-            "SkillPower=1–12（无量纲），预算频率=0.1–1次/秒，无量纲BalanceFactor=1；每格写冷却秒数。",
-            "按这条公式，预算频率越高，冷却越短；但实际施放频率会变成预算频率÷技能强度，命名时必须说清楚。",
+            "技能强度与每秒预算决定冷却",
+            "技能强度和每秒强度预算共同决定冷却时间的热力图",
+            "技能强度=1–12，预算=0.1–1强度/秒，平衡系数=1；每格写冷却秒数。",
+            "冷却=每次技能强度÷每秒强度预算；预算越多，冷却越短。实际每秒施放次数还要取冷却的倒数。",
         ),
         ChartSpec(
             "cooldown-reduction",
@@ -436,10 +448,10 @@ def chart_specs() -> list[ChartSpec]:
         ChartSpec(
             "attack-speed-dps",
             (32,),
-            "分母必须解释为攻击间隔",
+            "攻击间隔决定每秒能打几次",
             "单次攻击伤害固定时攻击间隔与DPS的反比例曲线",
             "武器伤害=100、AP=50、系数=2，所以每击伤害固定为200；分母解释为秒/次。",
-            "攻击间隔越长，DPS越低；若正文把AttackSpeed定义成每秒攻击次数，公式就应该改成乘法。",
+            "AttackInterval的单位是秒/次，与每秒攻击次数互为倒数；每击伤害200时，1秒一击是200DPS，2秒一击是100DPS。",
         ),
         ChartSpec(
             "rotation-and-stat-dps",
@@ -452,10 +464,10 @@ def chart_specs() -> list[ChartSpec]:
         ChartSpec(
             "exercise-armor-curve",
             (35,),
-            "练习答案的正负护甲减伤曲线",
-            "练习建议公式在负100到正500护甲范围内的减伤率曲线",
-            "按答案原式作图；正值是减伤，负值是易伤，护甲0一定作为采样点画出。",
-            "实际结果有四个问题：−100是−33.3%而非−100%，0点不可导，+500是83.3%且超过80%，部分正护甲又低于20%。",
+            "练习5：让护甲曲线平滑且满足目标",
+            "K等于150时正负护甲的减伤率曲线，验收区间为50到500护甲",
+            "K=150；验收正护甲50–500，减伤20%–80%；负护甲另按易伤处理。",
+            "K在125–200内均符合数值目标；示例K=150时，50护甲减伤25%，500护甲减伤76.92%，零点一阶光滑。",
         ),
     ]
     details = _standalone_chart_details()
@@ -463,6 +475,33 @@ def chart_specs() -> list[ChartSpec]:
         replace(spec, formula_guides=details[spec.slug][0], reading=details[spec.slug][1])
         for spec in specs
     ]
+
+
+EXERCISE_ROWS = (
+    (1, "exercise-1-damage-models", "练习1：防御很高时，打倒敌人要几次", "ATK=1000；减法最低伤害=100；敌人HP=1000；击杀次数=ceil(HP÷单击伤害)。", "同一防御下比较红蓝柱；看右侧DEF=2000时，每次伤害与击杀次数怎样对应。", "DEF=2000时，最低伤害减法每击100、需10击；乘法每击47.62、需21击。两种受保护模型都有正输出。", "答案核对 ：减法=max(1000−DEF,100)；乘法=1000×100÷(100+DEF)"),
+    (2, "exercise-2-critical-choice", "练习2：平均伤害高，不保证每场都赢", "基础ATK=1000、暴击30%、总倍率2；A加200攻击，B加20个百分点暴击。", "两根柱比较装备A、B的平均伤害；柱上方文字另列三击全不暴击的概率。", "原题A均值1560，B均值1500；A平均更高，B三击全不暴击概率更低，但单次战斗仍会波动。", "答案核对 ：A=1200×1.3=1560；B=1000×1.5=1500"),
+    (3, "exercise-3-cooldown-dps", "练习3：冷却变短，持续输出怎样增加", "每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。", "时间轴圆点是技能施放时刻，普通攻击另算；轴下文字区分持续DPS与30秒窗口DPS。", "CD=7秒，持续技能DPS=71.43，总DPS=171.43；[0,30)有5次技能，窗口总DPS=183.33。", "答案核对 ：500÷7=71.43；[0,30)技能在0/7/14/21/28秒施放"),
+    (4, "exercise-4-marginal-gain", "练习4：比较同一角色的两种属性增量", "基础ATK=1000、暴击30%、总倍率2；仅比较+100攻击与+10个百分点暴击。", "先看基准1300，再看两根更高的柱；提升百分比都除以同一个基准。", "+100攻击后1430，提升10%；+10个百分点暴击后1400，提升7.69%。这不是所有配装都适用的固定权重。", "答案核对 ：基准1300；攻击增量130；暴击增量100"),
+    (6, "exercise-6-prd", "练习6：第8次保底，也要重算长期概率", "前7次h(n)=min(nC,1)，第8次必触发；C≈11.89351%；成功后回到第1次。", "蓝线是连续失败后这一击的机会；红虚线是长期30%，不是第一次的概率。", "C≈11.89351%配合第8次强制触发，平均等待3.333次、长期30%；最多连续失败7次。", "答案核对 ：h₈=100%；E[X]=ΣSₙ=3.333…；长期率=1/E[X]"),
+    (7, "exercise-7-rotation", "练习7：伤害和资源都能闭合的10秒循环", "G生成：2秒/+3资源/200%；S消耗：1秒/−3/500%；F填充：1秒/100%、无CD与资源消耗。", "上排是动作占用时间，下排是资源随时间的变化；G结束才产资源，S开始就扣资源。", "G,S,F,G,F,S,F,F：2G+2S+4F=1800%，10秒结束资源为0；G冷却4秒、S冷却5秒均满足。", "答案核对 ：0–2 G，2–3 S，3–4 F，4–6 G，6–7 F，7–8 S，8–10 F,F"),
+    (8, "exercise-8-diagnosis", "练习8：先找到瓶颈，再选择调控参数", "教学模型：普攻50DPS，技能500/10秒，耗资源30、每秒回2.1；胜率42%仅是观察数据。", "三根不同颜色的柱都表示持续DPS；柱上方一行文字另列各方案两次技能的等待秒数。", "只减CD20%仍是85DPS；回能+30%后95.5DPS、间隔10.99秒。输出达标也不能直接推算新胜率。", "答案核对 ：施放频率=min(1/CD,每秒回能÷30)；持续DPS=50+500×频率"),
+)
+
+
+def _extra_exercise_specs() -> list[ChartSpec]:
+    return [ChartSpec(slug, (), title, caption + insight, caption, insight, (), reading)
+            for _n, slug, title, caption, reading, insight, _answer in EXERCISE_ROWS]
+
+
+def exercise_chart_specs() -> list[ChartSpec]:
+    by_number = {row[0]: spec for row, spec in zip(EXERCISE_ROWS, _extra_exercise_specs())}
+    by_number[5] = next(s for s in chart_specs() if s.slug == "exercise-armor-curve")
+    return [by_number[number] for number in range(1, 9)]
+
+
+def all_chart_specs() -> list[ChartSpec]:
+    """The 35-formula contract remains in chart_specs; seven other answers are added."""
+    return chart_specs() + _extra_exercise_specs()
 
 
 WIDTH = 960
@@ -484,22 +523,7 @@ GOLD = "#E6A817"
 PURPLE = "#7A5AF8"
 GREEN = "#2E9D67"
 COLORS = (BLUE, TEAL, CORAL, GOLD, PURPLE, GREEN)
-INTERACTIVE_TOOLTIP_SLUGS = frozenset(
-    {
-        "damage-models",
-        "negative-armor",
-        "level-scaled-armor",
-        "diminishing-returns",
-        "critical-expectation",
-        "hit-evasion",
-        "cooldown-reduction",
-        "energy-regeneration",
-        "combo-damage",
-        "combo-score",
-        "attack-speed-dps",
-        "exercise-armor-curve",
-    }
-)
+INTERACTIVE_TOOLTIP_SLUGS = frozenset(s.slug for s in all_chart_specs())
 
 # Series colors stay vivid for lines and fills. Text uses darker companions so
 # every label remains readable against the white/light chart panels.
@@ -1092,6 +1116,28 @@ class SvgCanvas:
         )
 
 
+class Chapter1Canvas(SvgCanvas):
+    """Chapter-local readability rules; shared SvgCanvas output stays unchanged."""
+
+    def _text(self, x, y, value, *, size=12, **kwargs):
+        if value == "公式 " and not self.spec.formula_numbers:
+            number = next(row[0] for row in EXERCISE_ROWS if row[1] == self.spec.slug)
+            value = f"习题 {number}"
+        super()._text(x, y, value, size=max(11, size), **kwargs)
+
+    def _render_formula_guides(self):
+        if self.spec.formula_guides:
+            super()._render_formula_guides()
+            return
+        self._rect(42, 110, WIDTH - 84, 106, fill=PANEL, stroke=GRID, radius=12)
+        self._text(58, 129, "先看题目：条件和答案都在这张图中", size=12, weight=750, fill=BLUE_TEXT)
+        self._text(WIDTH - 58, 129, "○ 悬浮 / Tab / 轻点圆点看说明", size=11, fill=BLUE_TEXT,
+                   anchor="end", data_role="interaction-hint")
+        self._rect(58, 145, WIDTH - 116, 49, fill="#F7FAFE", stroke="#E5ECF4", radius=8)
+        answer = next(row[-1] for row in EXERCISE_ROWS if row[1] == self.spec.slug)
+        self._text(72, 174, answer, size=12, weight=700, fill=INK)
+
+
 def _number(value: float) -> str:
     rounded = round(float(value), 3)
     if rounded == int(rounded):
@@ -1186,7 +1232,7 @@ def _line_chart(
     show_markers: bool = False,
     zero_line: bool = False,
 ) -> str:
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     sx, sy = canvas.axes(
         x_range,
         y_range,
@@ -1271,7 +1317,7 @@ def _bar_chart(
     y_label: str,
     value_formatter=None,
 ) -> str:
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     value_formatter = value_formatter or _format_tick
     sx, sy = canvas.axes(
         (0, len(bars)),
@@ -1302,6 +1348,8 @@ def _bar_chart(
             data_role="x-axis-tick",
         )
         canvas._text(center, top - 8, value_formatter(value), size=11, weight=750, fill=label_color(color), anchor="middle")
+    canvas.interactive_annotation(sx(.5), sy(bars[0][1] / 2), 380, 544,
+                                  "协同项约2236，暴击分仅0.6；直接相加会淹没暴击价值", color=BLUE)
     return canvas.document()
 
 
@@ -1321,7 +1369,7 @@ def _heatmap_chart(
 ) -> str:
     if len(values) != len(y_labels) or any(len(row) != len(x_labels) for row in values):
         raise ValueError("heatmap labels and matrix dimensions must match")
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     value_formatter = value_formatter or _format_tick
     x0 = PLOT_X + 82
     y0 = PLOT_Y + 34
@@ -1403,31 +1451,28 @@ def _heatmap_chart(
     canvas._text(legend_x + 23, y0 + height, value_formatter(low), size=11)
     if scale_note:
         canvas._text(legend_x - 8, y0 + height + 30, scale_note, size=10.5, weight=650, fill=MUTED)
+    note = "色阶显示强度预算下的冷却；格内数字才是准确秒数" if spec.slug == "cooldown-budget" else "蓝色正数代表攻击方先动；先动不等于一定能命中"
+    canvas.interactive_annotation(legend_x + 8, y0 + height / 2, 380, 544, note, color=BLUE)
     return canvas.document()
 
 
 def _uniform_random_chart(spec: ChartSpec) -> str:
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     x0 = PLOT_X + 54
     y0 = PLOT_Y + 44
     width = PLOT_W - 108
     height = PLOT_H - 88
-    bins = list(range(900, 1101, 20))
+    bins = list(range(900, 1100, 20))
     bar_width = width / len(bins)
     for index, value in enumerate(bins):
         canvas._rect(x0 + index * bar_width + 2, y0 + 26, bar_width - 4, height - 26, fill=BLUE, radius=5, opacity=0.88)
-        if index in {0, 5, 10}:
-            canvas._text(
-                x0 + (index + 0.5) * bar_width,
-                y0 + height + 15,
-                str(value),
-                size=11,
-                anchor="middle",
-                data_role="x-axis-tick",
-            )
+    for value in (900, 1000, 1100):
+        canvas._text(x0 + width * (value - 900) / 200, y0 + height + 15, str(value),
+                     size=11, anchor="middle", data_role="x-axis-tick")
     canvas._line(x0, y0 + height, x0 + width, y0 + height, stroke=INK, width=1.5)
     canvas._line(x0 + width / 2, y0 + 15, x0 + width / 2, y0 + height, stroke=CORAL, width=2.5, dash="6 5")
-    canvas.annotation(x0 + width / 2 + 12, y0 + 18, "均值 = 1000", color=CORAL)
+    canvas.interactive_annotation(x0 + width / 2, y0 + 80, 380, 544,
+                                  "均值1000；每个20点宽的小区间概率都为10%", color=CORAL)
     canvas._text(
         x0 + width,
         y0 + height + 33,
@@ -1448,7 +1493,7 @@ def _stacked_contribution_chart(
     *,
     total_label: str,
 ) -> str:
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     total = sum(value for _, value, _ in contributions)
     x0 = PLOT_X + 56
     y = PLOT_Y + 105
@@ -1471,11 +1516,13 @@ def _stacked_contribution_chart(
         canvas._rect(legend_x, legend_y - 12, 14, 14, fill=color, radius=3)
         canvas._text(legend_x + 21, legend_y, f"{label}  {_format_tick(value)}", size=11, weight=650, fill=INK)
         legend_x += 58 + len(label) * 13
+    canvas.interactive_annotation(x0 + width * .2, y + 5, 380, 544,
+                                  "攻击贡献1000点CP，占总战力2300的43.48%", color=BLUE)
     return canvas.document()
 
 
 def _rotation_stat_chart(spec: ChartSpec) -> str:
-    canvas = SvgCanvas(spec)
+    canvas = Chapter1Canvas(spec)
     panels = [
         (
             PLOT_X + 30,
@@ -1504,6 +1551,8 @@ def _rotation_stat_chart(spec: ChartSpec) -> str:
         else:
             canvas._text(panel_x, PLOT_Y + 249, "三项增量合计 50+76+43.5=169.5 DPS", size=11, weight=700, fill=PURPLE_TEXT)
     canvas._line(PLOT_X + PLOT_W / 2, PLOT_Y + 26, PLOT_X + PLOT_W / 2, PLOT_Y + PLOT_H - 25, stroke=GRID, width=1.5)
+    canvas.interactive_annotation(PLOT_X + 95, PLOT_Y + 83, 380, 544,
+                                  "左侧按每次伤害累计；右侧按属性增量估算，不能混用两边的单位", color=BLUE)
     return canvas.document()
 
 
@@ -1511,6 +1560,12 @@ def render_chart(spec: ChartSpec) -> str:
     """Render one formula visual from its stable slug."""
     slug = spec.slug
     samples = 81
+    if slug in {row[1] for row in EXERCISE_ROWS}:
+        try:
+            from tools.chapter1_answer_charts import draw_answer
+        except ModuleNotFoundError:
+            from chapter1_answer_charts import draw_answer
+        return draw_answer(Chapter1Canvas(spec), spec)
 
     if slug == "damage-models":
         xs = [index * 2.5 for index in range(81)]
@@ -1612,6 +1667,7 @@ def render_chart(spec: ChartSpec) -> str:
             y_ticks=[0, 3_000, 6_000, 9_000, 12_000, 15_000],
             x_label="等级 L（级）",
             y_label="属性值 S（点）",
+            annotations=[(80, growth_models(80)["exponential"], "80级指数属性约4956；后期复利使斜率快速抬高", CORAL, -210, 120)],
         )
 
     if slug == "weighted-combat-power":
@@ -1663,7 +1719,7 @@ def render_chart(spec: ChartSpec) -> str:
             y_label="命中率 H（%）",
             x_formatter=lambda value: f"{value:.0%}",
             y_formatter=lambda value: f"{value:.0%}",
-            annotations=[(0.2, 0.71, "闪避20%：公式19=70%，公式20=72%", PURPLE)],
+            annotations=[(0.2, 0.70, "红点是差值70%；同闪避下蓝线为72%", CORAL)],
         )
 
     if slug == "cooldown-budget":
@@ -1679,7 +1735,7 @@ def render_chart(spec: ChartSpec) -> str:
             low=0,
             high=math.log10(120),
             x_label="相对技能强度（无量纲）",
-            y_label="预算频率（次/秒）",
+            y_label="每秒强度预算（强度/秒）",
             value_formatter=lambda value: f"{10**value:.0f} 秒",
             scale_note="颜色按对数色阶",
         )
@@ -1715,6 +1771,7 @@ def render_chart(spec: ChartSpec) -> str:
             y_ticks=[0, 40, 80, 120, 160],
             x_label="等级（级）",
             y_label="每秒法力回复（点/秒）",
+            annotations=[(30, 95, "30级、精神50：10+60+25=95点/秒", TEAL, 10, 30)],
         )
 
     if slug == "energy-regeneration":
@@ -1744,6 +1801,7 @@ def render_chart(spec: ChartSpec) -> str:
             x_label="本次伤害 ÷ 角色最大生命（%）",
             y_label="获得怒气（点）",
             x_formatter=lambda value: f"{value:.0%}",
+            annotations=[(.5, 7.5, "伤害占最大生命50%，额外怒气2.5：共7.5点", TEAL, 10, 30)],
         )
 
     if slug == "skill-scaling":
@@ -1759,6 +1817,7 @@ def render_chart(spec: ChartSpec) -> str:
             y_ticks=[0, 2000, 4000, 6000, 8000],
             x_label="攻击力 ATK（点）",
             y_label="技能伤害（点）",
+            annotations=[(1000, 2700, "ATK1000、倍率2.5、固定200：伤害2700", BLUE, 10, 30)],
         )
 
     if slug == "combo-damage":
@@ -1832,16 +1891,16 @@ def render_chart(spec: ChartSpec) -> str:
             spec,
             series=[("减伤率", BLUE, points)],
             x_range=(-100, 500),
-            y_range=(-0.4, 0.9),
+            y_range=(-0.5, 0.9),
             x_ticks=[-100, 0, 100, 200, 300, 400, 500],
             y_ticks=[-0.4, -0.2, 0, 0.2, 0.4, 0.6, 0.8],
             x_label="护甲（点）",
             y_label="实际减伤率（%）",
             y_formatter=lambda value: f"{value:.0%}",
             annotations=[
-                (-100, -1 / 3, "−33.3% = 承受约1.333倍伤害", CORAL),
-                (0, 0, "0点连续，但有尖角", PURPLE, 12, -12),
-                (500, 5 / 6, "83.3% > 题设 80%", CORAL),
+                (-100, -.4, "−100护甲：减伤−40%，承受1.4倍伤害", CORAL),
+                (50, .25, "+50护甲：减伤25%，满足至少20%", PURPLE, 12, -12),
+                (500, 10 / 13, "+500护甲：减伤76.92%，不超过80%", CORAL),
             ],
             zero_line=True,
         )
@@ -1855,7 +1914,7 @@ CHAPTER_CONFIG = ChapterChartConfig(
     asset_subdir="chapter1",
     cache_key="chapter1.md",
     expected_formula_count=35,
-    specs=chart_specs,
+    specs=all_chart_specs,
     renderer=render_chart,
     interactive_slugs=INTERACTIVE_TOOLTIP_SLUGS,
     width=WIDTH,
@@ -1873,6 +1932,7 @@ def formula_figure_markup(spec: ChartSpec) -> str:
     source = f"assets/formula-charts/chapter1/{spec.slug}.svg"
     caption_id = f"formula-chart-caption-{spec.slug}"
     formula_numbers = ",".join(str(number) for number in spec.formula_numbers)
+    badge = "答案图解" if spec.slug.startswith("exercise-") else "公式图解"
     if spec.slug in INTERACTIVE_TOOLTIP_SLUGS:
         return (
             f"<!-- formula-chart:{spec.slug} -->\n"
@@ -1882,7 +1942,7 @@ def formula_figure_markup(spec: ChartSpec) -> str:
             f'loading="lazy" aria-describedby="{caption_id}" title="交互图表：{html.escape(spec.title, quote=True)}；'
             '悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>\n'
             "  </div>\n"
-            f'  <figcaption id="{caption_id}"><span>公式图解</span>{html.escape(spec.caption)}'
+            f'  <figcaption id="{caption_id}"><span>{badge}</span>{html.escape(spec.caption)}'
             f'<a class="formula-chart__open" href="{source}" target="_blank" rel="noopener">单独打开图表</a>'
             "</figcaption>\n"
             "</figure>"
@@ -1895,7 +1955,7 @@ def formula_figure_markup(spec: ChartSpec) -> str:
         f'    <img src="{source}" alt="{html.escape(spec.alt, quote=True)}" width="{WIDTH}" height="{HEIGHT}" '
         'loading="lazy" decoding="async">\n'
         "  </a>\n"
-        f'  <figcaption id="{caption_id}"><span>公式图解</span>{html.escape(spec.caption)}</figcaption>\n'
+        f'  <figcaption id="{caption_id}"><span>{badge}</span>{html.escape(spec.caption)}</figcaption>\n'
         "</figure>"
     )
 
@@ -1934,6 +1994,18 @@ def inject_formula_figures(document: str, *, html_mode: bool) -> str:
             line_end = document.find("\n", formula_match.end())
             insertion_point = line_end + 1 if line_end != -1 else formula_match.end()
         result = result[:insertion_point] + "\n" + formula_figure_markup(spec) + "\n" + result[insertion_point:]
+    for row, spec in reversed(list(zip(EXERCISE_ROWS, _extra_exercise_specs()))):
+        marker = f"<!-- formula-chart:{spec.slug} -->"
+        if marker in result:
+            pattern = re.compile(rf'<!-- formula-chart:{re.escape(spec.slug)} -->\s*<figure\b.*?</figure>', re.DOTALL)
+            result = pattern.sub(lambda _match: formula_figure_markup(spec), result, count=1)
+            continue
+        question = result.find(f"题目{row[0]}：")
+        opening = result.find('<details>', question)
+        closing = result.find('</details>', opening)
+        if min(question, opening, closing) < 0:
+            raise ValueError(f"missing collapsed answer for exercise {row[0]}")
+        result = result[:closing].rstrip() + '\n\n' + formula_figure_markup(spec) + '\n' + result[closing:]
     return result
 
 
@@ -1970,7 +2042,7 @@ def main(argv: list[str] | None = None) -> int:
                 resolved_outputs.add(linked_output.resolve())
     for output_dir in output_dirs:
         generate_all(output_dir)
-    print(f"Generated {len(chart_specs())} SVG charts in {len(output_dirs)} output director{'y' if len(output_dirs) == 1 else 'ies'}.")
+    print(f"Generated {len(all_chart_specs())} SVG charts in {len(output_dirs)} output director{'y' if len(output_dirs) == 1 else 'ies'}.")
     if arguments.markdown is not None and arguments.html is not None:
         markdown_text = arguments.markdown.read_text(encoding="utf-8")
         html_text = arguments.html.read_text(encoding="utf-8")
@@ -1987,7 +2059,7 @@ def main(argv: list[str] | None = None) -> int:
             serialized_cache = json.dumps(cache_data, ensure_ascii=True, indent=2) + "\n"
         arguments.markdown.write_text(injected_markdown, encoding="utf-8")
         arguments.html.write_text(injected_html, encoding="utf-8")
-        print(f"Injected {len(chart_specs())} chart figures into Markdown and HTML.")
+        print(f"Injected {len(all_chart_specs())} chart figures into Markdown and HTML.")
         if arguments.cache is not None and serialized_cache is not None:
             arguments.cache.write_text(serialized_cache, encoding="utf-8")
             print(f"Synchronized chapter1.md in {arguments.cache}.")

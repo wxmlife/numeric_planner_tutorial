@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="" data-interactive-tooltips="true">
+  <title id="title">练习3：冷却变短，持续输出怎样增加</title>
+  <desc id="desc">每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。CD=7秒，持续技能DPS=71.43，总DPS=171.43；[0,30)有5次技能，窗口总DPS=183.33。。参数：每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。。。怎么看：时间轴圆点是技能施放时刻，普通攻击另算；轴下文字区分持续DPS与30秒窗口DPS。。关键点：21秒是第4次施放；窗口计入0秒首发，因此窗口DPS高于长期值。一句话结论：CD=7秒，持续技能DPS=71.43，总DPS=171.43；[0,30)有5次技能，窗口总DPS=183.33。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
+  <defs>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
+  <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">练习3：冷却变短，持续输出怎样增加</text>
+  <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
+  <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">习题 3</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。</text>
+  <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先看题目：条件和答案都在这张图中</text>
+  <text x="902" y="129" font-size="11" font-weight="500" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <rect x="58" y="145" width="844" height="49" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
+  <text x="72" y="174" font-size="12" font-weight="700" fill="#14213D" text-anchor="start">答案核对 ：500÷7=71.43；[0,30)技能在0/7/14/21/28秒施放</text>
+  <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
+  <text x="125" y="264" font-size="13" font-weight="700" fill="#14213D" text-anchor="start">技能时间轴：每7秒一次，每次500伤害</text>
+  <line x1="125" y1="350" x2="850" y2="350" stroke="#2F80ED" stroke-width="2"/>
+  <circle cx="125" cy="350" r="6" fill="#2F80ED"/>
+  <text x="125" y="327" font-size="12" font-weight="500" fill="#14213D" text-anchor="middle">500</text>
+  <circle cx="294.167" cy="350" r="6" fill="#2F80ED"/>
+  <text x="294.167" y="327" font-size="12" font-weight="500" fill="#14213D" text-anchor="middle">500</text>
+  <circle cx="463.333" cy="350" r="6" fill="#2F80ED"/>
+  <text x="463.333" y="327" font-size="12" font-weight="500" fill="#14213D" text-anchor="middle">500</text>
+  <circle cx="632.5" cy="350" r="6" fill="#2F80ED"/>
+  <text x="632.5" y="327" font-size="12" font-weight="500" fill="#14213D" text-anchor="middle">500</text>
+  <circle cx="801.667" cy="350" r="6" fill="#2F80ED"/>
+  <text x="801.667" y="327" font-size="12" font-weight="500" fill="#14213D" text-anchor="middle">500</text>
+  <line x1="125" y1="482" x2="850" y2="482" stroke="#14213D" stroke-width="1"/>
+  <text x="125" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">0</text>
+  <text x="294.167" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">7</text>
+  <text x="463.333" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">14</text>
+  <text x="632.5" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">21</text>
+  <text x="801.667" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">28</text>
+  <text x="850" y="498" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">30</text>
+  <text x="850" y="517" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">时间（秒），30秒不计入本窗口</text>
+  <text x="125" y="415" font-size="14" font-weight="700" fill="#14213D" text-anchor="start">持续：普攻100 + 技能500÷7 = 171.43 DPS</text>
+  <text x="125" y="445" font-size="13" font-weight="500" fill="#5D6B82" text-anchor="start">[0,30)：普攻3000 + 技能2500 = 5500伤害，窗口183.33 DPS</text>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="21秒是第4次施放；窗口计入0秒首发，因此窗口DPS高于长期值">
+  <circle cx="632.5" cy="350" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="632.5" cy="350" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="632.5" cy="350" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="380" y="521" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
+  <text x="390" y="541" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">21秒是第4次施放；窗口计入0秒首发，</text>
+  <text x="390" y="557" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">因此窗口DPS高于长期值</text>
+  </g>
+  </g>
+  <g data-section="how-to-read">
+  <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
+  <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">时间轴圆点是技能施放时刻，普通攻击另算；轴下文字区分持续DPS与30秒窗口DPS。</text>
+  </g>
+  <g data-section="takeaway">
+  <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
+  <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">CD=7秒，持续技能DPS=71.43，总DPS=171.43；[0,30)有5次技能，窗口总DPS=183.33。</text>
+  </g>
+</svg>

@@ -1,7 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="25">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="25" data-interactive-tooltips="true">
   <title id="title">等级与精神共同贡献法力回复</title>
-  <desc id="desc">不同精神属性下等级与每秒法力回复的关系曲线。参数：基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。。公式25·等级精神回蓝：每秒回蓝 = 10 + 2×等级 + 0.5×精神，三条线只改变精神：0、50、100。怎么看：选一条精神线，再从等级向上看；纵轴就是每秒回复的法力点数。。一句话结论：等级每加1，回蓝固定加2点/秒；精神每加1，回蓝固定加0.5点/秒。</desc>
+  <desc id="desc">不同精神属性下等级与每秒法力回复的关系曲线。参数：基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。。公式25·等级精神回蓝：每秒回蓝 = 10 + 2×等级 + 0.5×精神，三条线只改变精神：0、50、100。怎么看：选一条精神线，再从等级向上看；纵轴就是每秒回复的法力点数。。关键点：30级、精神50：10+60+25=95点/秒。一句话结论：等级每加1，回蓝固定加2点/秒；精神每加1，回蓝固定加0.5点/秒。</desc>
+  <style>
+    :root { width: 100%; height: auto; display: block; }
+    [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
+    [data-role="annotation-hit"] { pointer-events: all; }
+    [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 140ms ease; }
+    [data-role="annotation-focus-ring"] { opacity: 0; pointer-events: none; }
+    [data-role="annotation-trigger"]:hover > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-tooltip"],
+    [data-role="annotation-trigger"]:focus-within > [data-role="annotation-tooltip"] { opacity: 1; visibility: visible; }
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus:not(:hover) > [data-role="annotation-tooltip"],
+    [data-interactive-tooltips="true"]:has([data-role="annotation-trigger"]:hover) [data-role="annotation-trigger"]:focus-within:not(:hover) > [data-role="annotation-tooltip"] { opacity: 0; visibility: hidden; }
+    [data-role="annotation-trigger"]:focus > [data-role="annotation-focus-ring"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { [data-role="annotation-tooltip"] { transition: none; } }
+    @media print { [data-role="annotation-tooltip"] { opacity: 1 !important; visibility: visible !important; transition: none; } }
+  </style>
+  <script><![CDATA[
+    function notifyParent(trigger, mode) {
+      if (!trigger || window.parent === window) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (!tooltip) return;
+      tooltip.removeAttribute("transform");
+      var box = tooltip.getBoundingClientRect();
+      var rootBox = document.documentElement.getBoundingClientRect();
+      var viewBox = document.documentElement.viewBox.baseVal;
+      var scale = viewBox.width ? rootBox.width / viewBox.width : 1;
+      window.parent.postMessage({
+        type: "formula-chart-tooltip-position",
+        mode: mode,
+        index: trigger.getAttribute("data-annotation-index"),
+        left: box.left,
+        right: box.right,
+        scale: scale
+      }, "*");
+    }
+    document.addEventListener("focusin", function (event) {
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      notifyParent(trigger, "focus");
+    });
+    document.addEventListener("pointerover", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      notifyParent(trigger, "hover");
+    });
+    document.addEventListener("pointerout", function (event) {
+      if (event.pointerType !== "mouse") return;
+      var trigger = event.target.closest && event.target.closest("[data-role=annotation-trigger]");
+      if (!trigger || (event.relatedTarget && trigger.contains(event.relatedTarget))) return;
+      var tooltip = trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.removeAttribute("transform");
+    });
+    window.addEventListener("message", function (event) {
+      var data = event.data;
+      if (event.source !== window.parent || !data || data.type !== "formula-chart-tooltip-shift") return;
+      if (!/^\d+$/.test(String(data.index)) || !Number.isFinite(data.offset)) return;
+      var trigger = document.querySelector("[data-annotation-index=\"" + data.index + "\"]");
+      var tooltip = trigger && trigger.querySelector("[data-role=annotation-tooltip]");
+      if (tooltip) tooltip.setAttribute("transform", "translate(" + data.offset + " 0)");
+    });
+  ]]></script>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -15,11 +75,12 @@
   <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">基础回蓝=10点/秒；对比精神=0、50、100，图中回蓝单位假设为点/秒。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="25" data-series="family">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
   <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 25 · 等级精神回蓝 ：每秒回蓝 = 10 + 2×等级 + 0.5×精神</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">三条线只改变精神：0、50、100</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">三条线只改变精神：0、50、100</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
@@ -64,6 +125,16 @@
   </g>
   <g data-role="line-series" data-series-name="精神 = 100">
   <polyline points="110,410.295 119.525,408.494 129.05,406.693 138.575,404.892 148.1,403.091 157.625,401.289 167.15,399.488 176.675,397.687 186.2,395.886 195.725,394.085 205.25,392.284 214.775,390.483 224.3,388.682 233.825,386.881 243.35,385.08 252.875,383.279 262.4,381.478 271.925,379.677 281.45,377.876 290.975,376.075 300.5,374.274 310.025,372.473 319.55,370.672 329.075,368.871 338.6,367.069 348.125,365.268 357.65,363.467 367.175,361.666 376.7,359.865 386.225,358.064 395.75,356.263 405.275,354.462 414.8,352.661 424.325,350.86 433.85,349.059 443.375,347.258 452.9,345.457 462.425,343.656 471.95,341.855 481.475,340.054 491,338.253 500.525,336.452 510.05,334.651 519.575,332.849 529.1,331.048 538.625,329.247 548.15,327.446 557.675,325.645 567.2,323.844 576.725,322.043 586.25,320.242 595.775,318.441 605.3,316.64 614.825,314.839 624.35,313.038 633.875,311.237 643.4,309.436 652.925,307.635 662.45,305.834 671.975,304.033 681.5,302.232 691.025,300.431 700.55,298.629 710.075,296.828 719.6,295.027 729.125,293.226 738.65,291.425 748.175,289.624 757.7,287.823 767.225,286.022 776.75,284.221 786.275,282.42 795.8,280.619 805.325,278.818 814.85,277.017 824.375,275.216 833.9,273.415 843.425,271.614 852.95,269.813 862.475,268.012 872,266.211" fill="none" stroke="#F16B5B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 5"/>
+  </g>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="30级、精神50：10+60+25=95点/秒">
+  <circle cx="484.542" cy="370" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="484.542" cy="370" r="10" fill="none" stroke="#00A6A6" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="484.542" cy="370" r="4.5" fill="#FFFFFF" stroke="#00A6A6" stroke-width="3"/>
+  <g data-role="annotation-tooltip" role="note">
+  <rect x="494.542" y="377" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#00A6A6"/>
+  <text x="504.542" y="397" font-size="12" font-weight="700" fill="#006B6B" text-anchor="start">30级、精神50：10+60+25=9</text>
+  <text x="504.542" y="413" font-size="12" font-weight="700" fill="#006B6B" text-anchor="start">5点/秒</text>
+  </g>
   </g>
   <g data-section="how-to-read">
   <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>

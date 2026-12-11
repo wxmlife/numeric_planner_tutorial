@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="35" data-interactive-tooltips="true">
-  <title id="title">练习答案的正负护甲减伤曲线</title>
-  <desc id="desc">练习建议公式在负100到正500护甲范围内的减伤率曲线。参数：按答案原式作图；正值是减伤，负值是易伤，护甲0一定作为采样点画出。。公式35·正负护甲减伤：A≥0: R=A÷(|A|+100)；A&lt;0: R=A÷(200−A)，按练习答案原式作图；R&gt;0 是减伤，R&lt;0 是易伤。怎么看：先从护甲 A 向上找到曲线：0 上方表示少受伤，0 下方表示多受伤；红框指出答案与目标不符处。。关键点：−33.3% = 承受约1.333倍伤害；0点连续，但有尖角；83.3% &gt; 题设 80%。一句话结论：实际结果有四个问题：−100是−33.3%而非−100%，0点不可导，+500是83.3%且超过80%，部分正护甲又低于20%。</desc>
+  <title id="title">练习5：让护甲曲线平滑且满足目标</title>
+  <desc id="desc">K等于150时正负护甲的减伤率曲线，验收区间为50到500护甲。参数：K=150；验收正护甲50–500，减伤20%–80%；负护甲另按易伤处理。。公式35·正负护甲减伤：A≥0: R=A÷(K+A)；A&lt;0: R=A÷(K−A)，本图K=150；减伤率R&gt;0挡伤害，R&lt;0让伤害增加。怎么看：从护甲向上找蓝线，再向左读减伤率；检查正护甲50到500是否始终位于20%到80%之间。。关键点：−100护甲：减伤−40%，承受1.4倍伤害；+50护甲：减伤25%，满足至少20%；+500护甲：减伤76.92%，不超过80%。一句话结论：K在125–200内均符合数值目标；示例K=150时，50护甲减伤25%，500护甲减伤76.92%，零点一阶光滑。</desc>
   <style>
     :root { width: 100%; height: auto; display: block; }
     [data-role="annotation-trigger"] { cursor: pointer; outline: none; }
@@ -69,34 +69,34 @@
   </defs>
   <rect width="960" height="680" rx="22" fill="#F4F7FB"/>
   <text x="42" y="30" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start" letter-spacing="1.5">FORMULA VISUAL · CHAPTER 01</text>
-  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">练习答案的正负护甲减伤曲线</text>
+  <text x="42" y="66" font-size="25" font-weight="750" fill="#14213D" text-anchor="start">练习5：让护甲曲线平滑且满足目标</text>
   <rect x="828" y="28" width="90" height="34" rx="17" fill="#E8F1FF"/>
   <text x="873" y="50" font-size="12" font-weight="700" fill="#1557A6" text-anchor="middle">公式 35</text>
-  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">按答案原式作图；正值是减伤，负值是易伤，护甲0一定作为采样点画出。</text>
+  <text x="42" y="96" font-size="14" font-weight="500" fill="#5D6B82" text-anchor="start">K=150；验收正护甲50–500，减伤20%–80%；负护甲另按易伤处理。</text>
   <rect x="42" y="110" width="876" height="106" rx="12" fill="#FFFFFF" stroke="#DDE5EE"/>
   <text x="58" y="129" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">先认公式：公式号和图形一一对应</text>
-  <text x="902" y="129" font-size="10" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
+  <text x="902" y="129" font-size="11" font-weight="700" fill="#1557A6" text-anchor="end" data-role="interaction-hint">○ 悬浮 / Tab / 轻点圆点看说明</text>
   <g data-section="formula-guide" data-formula-number="35" data-series="line">
   <rect x="58" y="141" width="844" height="52" rx="8" fill="#F7FAFE" stroke="#E5ECF4"/>
   <line x1="68" y1="158" x2="102" y2="158" stroke="#2F80ED" stroke-width="3.5"/>
-  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 35 · 正负护甲减伤 ：A≥0: R=A÷(|A|+100)；A&lt;0: R=A÷(200−A)</text>
-  <text x="110" y="181" font-size="10.5" font-weight="550" fill="#5D6B82" text-anchor="start">按练习答案原式作图；R&gt;0 是减伤，R&lt;0 是易伤</text>
+  <text x="110" y="161" font-size="11" font-weight="750" fill="#14213D" text-anchor="start">公式 35 · 正负护甲减伤 ：A≥0: R=A÷(K+A)；A&lt;0: R=A÷(K−A)</text>
+  <text x="110" y="181" font-size="11" font-weight="550" fill="#5D6B82" text-anchor="start">本图K=150；减伤率R&gt;0挡伤害，R&lt;0让伤害增加</text>
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
-  <line x1="110" y1="486" x2="872" y2="486" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="490" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-40%</text>
-  <line x1="110" y1="450.308" x2="872" y2="450.308" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="454.308" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-20%</text>
-  <line x1="110" y1="414.615" x2="872" y2="414.615" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="418.615" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0%</text>
-  <line x1="110" y1="378.923" x2="872" y2="378.923" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="382.923" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">20%</text>
-  <line x1="110" y1="343.231" x2="872" y2="343.231" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="347.231" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">40%</text>
-  <line x1="110" y1="307.538" x2="872" y2="307.538" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="311.538" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">60%</text>
-  <line x1="110" y1="271.846" x2="872" y2="271.846" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="100" y="275.846" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">80%</text>
+  <line x1="110" y1="469.429" x2="872" y2="469.429" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="473.429" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-40%</text>
+  <line x1="110" y1="436.286" x2="872" y2="436.286" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="440.286" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">-20%</text>
+  <line x1="110" y1="403.143" x2="872" y2="403.143" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="407.143" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0%</text>
+  <line x1="110" y1="370" x2="872" y2="370" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="374" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">20%</text>
+  <line x1="110" y1="336.857" x2="872" y2="336.857" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="340.857" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">40%</text>
+  <line x1="110" y1="303.714" x2="872" y2="303.714" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="307.714" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">60%</text>
+  <line x1="110" y1="270.571" x2="872" y2="270.571" stroke="#DDE5EE" stroke-width="1"/>
+  <text x="100" y="274.571" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">80%</text>
   <line x1="110" y1="254" x2="110" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
   <text x="110" y="502" font-size="12" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">-100</text>
   <line x1="237" y1="254" x2="237" y2="486" stroke="#DDE5EE" stroke-width="1" opacity="0.6"/>
@@ -115,49 +115,49 @@
   <line x1="110" y1="254" x2="110" y2="486" stroke="#14213D" stroke-width="1.4"/>
   <text x="872" y="519" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">护甲（点）</text>
   <text x="116" y="249" font-size="12" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">实际减伤率（%）</text>
-  <line x1="110" y1="414.615" x2="872" y2="414.615" stroke="#14213D" stroke-width="1.8" stroke-dasharray="6 5"/>
+  <line x1="110" y1="403.143" x2="872" y2="403.143" stroke="#14213D" stroke-width="1.8" stroke-dasharray="6 5"/>
   <line x1="126" y1="271" x2="150" y2="271" stroke="#2F80ED" stroke-width="4"/>
   <text x="158" y="275" font-size="12" font-weight="650" fill="#14213D" text-anchor="start">减伤率</text>
   <g data-role="line-series" data-series-name="减伤率">
-  <polyline points="110,474.103 116.35,472.086 122.7,470 129.05,467.841 135.4,465.604 141.75,463.287 148.1,460.883 154.45,458.389 160.8,455.799 167.15,453.107 173.5,450.308 179.85,447.394 186.2,444.359 192.55,441.195 198.9,437.893 205.25,434.444 211.6,430.839 217.95,427.066 224.3,423.114 230.65,418.968 237,414.615 243.35,406.117 249.7,398.392 256.05,391.338 262.4,384.872 268.75,378.923 275.1,373.432 281.45,368.348 287.8,363.626 294.15,359.231 300.5,355.128 306.85,351.29 313.2,347.692 319.55,344.312 325.9,341.131 332.25,338.132 338.6,335.299 344.95,332.62 351.3,330.081 357.65,327.673 364,325.385 370.35,323.208 376.7,321.136 383.05,319.159 389.4,317.273 395.75,315.47 402.1,313.746 408.45,312.095 414.8,310.513 421.15,308.995 427.5,307.538 433.85,306.139 440.2,304.793 446.55,303.498 452.9,302.251 459.25,301.049 465.6,299.89 471.95,298.772 478.3,297.692 484.65,296.649 491,295.641 497.35,294.666 503.7,293.722 510.05,292.808 516.4,291.923 522.75,291.065 529.1,290.233 535.45,289.426 541.8,288.643 548.15,287.882 554.5,287.143 560.85,286.425 567.2,285.726 573.55,285.047 579.9,284.387 586.25,283.744 592.6,283.117 598.95,282.507 605.3,281.913 611.65,281.334 618,280.769 624.35,280.218 630.7,279.681 637.05,279.157 643.4,278.645 649.75,278.145 656.1,277.657 662.45,277.179 668.8,276.713 675.15,276.258 681.5,275.812 687.85,275.376 694.2,274.95 700.55,274.533 706.9,274.124 713.25,273.725 719.6,273.333 725.95,272.95 732.3,272.575 738.65,272.207 745,271.846 751.35,271.493 757.7,271.146 764.05,270.807 770.4,270.473 776.75,270.147 783.1,269.826 789.45,269.511 795.8,269.202 802.15,268.899 808.5,268.601 814.85,268.309 821.2,268.022 827.55,267.74 833.9,267.463 840.25,267.191 846.6,266.923 852.95,266.66 859.3,266.402 865.65,266.147 872,265.897" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="110,469.429 116.35,467.399 122.7,465.286 129.05,463.082 135.4,460.783 141.75,458.381 148.1,455.87 154.45,453.243 160.8,450.49 167.15,447.603 173.5,444.571 179.85,441.385 186.2,438.03 192.55,434.494 198.9,430.762 205.25,426.816 211.6,422.639 217.95,418.208 224.3,413.5 230.65,408.488 237,403.143 243.35,397.797 249.7,392.786 256.05,388.078 262.4,383.647 268.75,379.469 275.1,375.524 281.45,371.792 287.8,368.256 294.15,364.901 300.5,361.714 306.85,358.683 313.2,355.796 319.55,353.043 325.9,350.416 332.25,347.905 338.6,345.503 344.95,343.204 351.3,341 357.65,338.886 364,336.857 370.35,334.908 376.7,333.033 383.05,331.229 389.4,329.492 395.75,327.818 402.1,326.204 408.45,324.647 414.8,323.143 421.15,321.69 427.5,320.286 433.85,318.927 440.2,317.613 446.55,316.34 452.9,315.107 459.25,313.912 465.6,312.753 471.95,311.629 478.3,310.538 484.65,309.478 491,308.449 497.35,307.449 503.7,306.476 510.05,305.53 516.4,304.61 522.75,303.714 529.1,302.842 535.45,301.993 541.8,301.165 548.15,300.358 554.5,299.571 560.85,298.804 567.2,298.056 573.55,297.325 579.9,296.612 586.25,295.916 592.6,295.236 598.95,294.571 605.3,293.922 611.65,293.287 618,292.667 624.35,292.06 630.7,291.466 637.05,290.885 643.4,290.316 649.75,289.759 656.1,289.214 662.45,288.68 668.8,288.157 675.15,287.645 681.5,287.143 687.85,286.651 694.2,286.168 700.55,285.695 706.9,285.231 713.25,284.776 719.6,284.329 725.95,283.891 732.3,283.46 738.65,283.038 745,282.623 751.35,282.216 757.7,281.816 764.05,281.424 770.4,281.038 776.75,280.658 783.1,280.286 789.45,279.919 795.8,279.559 802.15,279.205 808.5,278.857 814.85,278.515 821.2,278.178 827.55,277.847 833.9,277.521 840.25,277.2 846.6,276.884 852.95,276.574 859.3,276.268 865.65,275.967 872,275.67" fill="none" stroke="#2F80ED" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="−33.3% = 承受约1.333倍伤害">
-  <circle cx="110" cy="474.103" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
-  <circle cx="110" cy="474.103" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
-  <circle cx="110" cy="474.103" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="−100护甲：减伤−40%，承受1.4倍伤害">
+  <circle cx="110" cy="469.429" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="110" cy="469.429" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="110" cy="469.429" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
   <g data-role="annotation-tooltip" role="note">
-  <rect x="120" y="444.103" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
-  <text x="130" y="464.103" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">−33.3% = 承受约1.333倍伤</text>
-  <text x="130" y="480.103" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">害</text>
+  <rect x="120" y="439.429" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="130" y="459.429" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">−100护甲：减伤−40%，承受1.4</text>
+  <text x="130" y="475.429" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">倍伤害</text>
   </g>
   </g>
-  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="0点连续，但有尖角">
-  <circle cx="237" cy="414.615" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
-  <circle cx="237" cy="414.615" r="10" fill="none" stroke="#7A5AF8" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
-  <circle cx="237" cy="414.615" r="4.5" fill="#FFFFFF" stroke="#7A5AF8" stroke-width="3"/>
+  <g data-role="annotation-trigger" data-annotation-index="1" tabindex="0" role="button" aria-label="+50护甲：减伤25%，满足至少20%">
+  <circle cx="300.5" cy="361.714" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="300.5" cy="361.714" r="10" fill="none" stroke="#7A5AF8" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="300.5" cy="361.714" r="4.5" fill="#FFFFFF" stroke="#7A5AF8" stroke-width="3"/>
   <g data-role="annotation-tooltip" role="note">
-  <rect x="249" y="379.615" width="130" height="30" rx="8" fill="#FFFFFF" stroke="#7A5AF8"/>
-  <text x="259" y="399.615" font-size="12" font-weight="700" fill="#5137B8" text-anchor="start">0点连续，但有尖角</text>
+  <rect x="312.5" y="326.714" width="250" height="30" rx="8" fill="#FFFFFF" stroke="#7A5AF8"/>
+  <text x="322.5" y="346.714" font-size="12" font-weight="700" fill="#5137B8" text-anchor="start">+50护甲：减伤25%，满足至少20%</text>
   </g>
   </g>
-  <g data-role="annotation-trigger" data-annotation-index="2" tabindex="0" role="button" aria-label="83.3% &gt; 题设 80%">
-  <circle cx="872" cy="265.897" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
-  <circle cx="872" cy="265.897" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
-  <circle cx="872" cy="265.897" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
+  <g data-role="annotation-trigger" data-annotation-index="2" tabindex="0" role="button" aria-label="+500护甲：减伤76.92%，不超过80%">
+  <circle cx="872" cy="275.67" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="872" cy="275.67" r="10" fill="none" stroke="#F16B5B" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="872" cy="275.67" r="4.5" fill="#FFFFFF" stroke="#F16B5B" stroke-width="3"/>
   <g data-role="annotation-tooltip" role="note">
-  <rect x="674" y="235.897" width="190" height="30" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
-  <text x="684" y="255.897" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">83.3% &gt; 题设 80%</text>
+  <rect x="614" y="245.67" width="250" height="46" rx="8" fill="#FFFFFF" stroke="#F16B5B"/>
+  <text x="624" y="265.67" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">+500护甲：减伤76.92%，不超过</text>
+  <text x="624" y="281.67" font-size="12" font-weight="700" fill="#A9362B" text-anchor="start">80%</text>
   </g>
   </g>
   <g data-section="how-to-read">
   <line x1="42" y1="546" x2="42" y2="590" stroke="#00A6A6" stroke-width="4"/>
   <text x="58" y="558" font-size="12" font-weight="750" fill="#006B6B" text-anchor="start">怎么看这张图</text>
-  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">先从护甲 A 向上找到曲线：0 上方表示少受伤，0 下方表示多受伤；红框指出答案与目标不符处。</text>
+  <text x="58" y="580" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">从护甲向上找蓝线，再向左读减伤率；检查正护甲50到500是否始终位于20%到80%之间。</text>
   </g>
   <g data-section="takeaway">
   <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
   <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
-  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">实际结果有四个问题：−100是−33.3%而非−100%，0点不可导，+500是83.3%且超过80%，部分正护甲又</text>
-  <text x="58" y="661" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">低于20%。</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">K在125–200内均符合数值目标；示例K=150时，50护甲减伤25%，500护甲减伤76.92%，零点一阶光滑。</text>
   </g>
 </svg>
