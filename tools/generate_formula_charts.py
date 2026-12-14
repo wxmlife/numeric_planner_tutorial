@@ -1960,8 +1960,14 @@ def formula_figure_markup(spec: ChartSpec) -> str:
     )
 
 
+def remove_answer_figures(document: str) -> str:
+    """旧版习题图保留独立 SVG，章内改由题干下的实验室实时绘制。"""
+    return re.sub(r'<!-- formula-chart:exercise-[\w-]+ -->\s*<figure\b.*?</figure>\n?', '', document, flags=re.S)
+
+
 def inject_formula_figures(document: str, *, html_mode: bool) -> str:
     """Insert formula figures after each group's final display formula, idempotently."""
+    document = remove_answer_figures(document)
     formula_pattern = re.compile(r"\$\$(.*?)\$\$", re.DOTALL)
     if html_mode:
         article_start, article_end = article_inner_bounds(document)
@@ -1973,6 +1979,8 @@ def inject_formula_figures(document: str, *, html_mode: bool) -> str:
 
     result = document
     for spec in reversed(chart_specs()):
+        if spec.slug.startswith('exercise-'):
+            continue  # 公式 35 的动态护甲图随 K 变化，保留答案中的公式本身。
         marker = f"<!-- formula-chart:{spec.slug} -->"
         if marker in result:
             existing_figure = re.compile(
@@ -1994,18 +2002,6 @@ def inject_formula_figures(document: str, *, html_mode: bool) -> str:
             line_end = document.find("\n", formula_match.end())
             insertion_point = line_end + 1 if line_end != -1 else formula_match.end()
         result = result[:insertion_point] + "\n" + formula_figure_markup(spec) + "\n" + result[insertion_point:]
-    for row, spec in reversed(list(zip(EXERCISE_ROWS, _extra_exercise_specs()))):
-        marker = f"<!-- formula-chart:{spec.slug} -->"
-        if marker in result:
-            pattern = re.compile(rf'<!-- formula-chart:{re.escape(spec.slug)} -->\s*<figure\b.*?</figure>', re.DOTALL)
-            result = pattern.sub(lambda _match: formula_figure_markup(spec), result, count=1)
-            continue
-        question = result.find(f"题目{row[0]}：")
-        opening = result.find('<details>', question)
-        closing = result.find('</details>', opening)
-        if min(question, opening, closing) < 0:
-            raise ValueError(f"missing collapsed answer for exercise {row[0]}")
-        result = result[:closing].rstrip() + '\n\n' + formula_figure_markup(spec) + '\n' + result[closing:]
     return result
 
 
@@ -2059,7 +2055,7 @@ def main(argv: list[str] | None = None) -> int:
             serialized_cache = json.dumps(cache_data, ensure_ascii=True, indent=2) + "\n"
         arguments.markdown.write_text(injected_markdown, encoding="utf-8")
         arguments.html.write_text(injected_html, encoding="utf-8")
-        print(f"Injected {len(all_chart_specs())} chart figures into Markdown and HTML.")
+        print(f"Injected {injected_html.count('<!-- formula-chart:')} chart figures into Markdown and HTML.")
         if arguments.cache is not None and serialized_cache is not None:
             arguments.cache.write_text(serialized_cache, encoding="utf-8")
             print(f"Synchronized chapter1.md in {arguments.cache}.")

@@ -662,7 +662,7 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 ## 练习题
 
-先读题，在教程网页的题目下方调参数、看回放，再展开参考答案对照图解。
+先读题，猜一猜结果。用题目下的两张图试算，调整参数，回放一次，再展开参考答案核对思路。
 
 ### 基础题（帮助熟悉材料）
 
@@ -673,12 +673,12 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 [在第一章体验第1题 · 伤害与击杀](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-1)
 <!-- /combat-lab:damage -->
 
-*提示：考虑加法模型需要设置最小伤害。*
+*提示：先算出攻击力的 10%，再和攻击力减去防御力的结果比较。*
 
 <details>
 <summary>参考答案</summary>
 
-加法模型（最小伤害10%）：
+减法模型取攻击力减去防御力和最低伤害两者中的较大值。原题的最低伤害为 1000 × 10% = 100。
 - DEF=0: 1000
 - DEF=500: 500
 - DEF=1000: 100（最小伤害）
@@ -690,15 +690,8 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 - DEF=1000: 1000×100/1100≈90.91
 - DEF=2000: 1000×100/2100≈47.62
 
-减法模型到达最低伤害后固定为100；乘法模型随防御增加继续下降，在有限防御下保持正值，但可能低于100。是否“有效”还要结合敌人HP、攻击间隔和目标击杀时间判断。计算时保留未取整伤害，显示值才保留两位小数；若游戏逐击取整，应另写取整规则。
+防御达到 900 时，减法模型触及 100 点的保底。乘法模型的伤害会继续下降，在有限的正防御下始终大于零。要判断战斗会不会太慢，还要知道对方生命、攻击间隔、首次命中时间和目标战斗时长。按实验室的设定，对手生命 1000、防御 2000，第 1 秒首次命中，之后每秒一击。减法需要 10 击，乘法需要 21 击，分别用时 10 秒和 21 秒。计算次数时用生命除以未取整的每击伤害，再向上取整。
 
-<!-- formula-chart:exercise-1-damage-models -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-1-damage-models.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-1-damage-models" title="交互图表：练习1：防御很高时，打倒敌人要几次；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-1-damage-models"><span>答案图解</span>ATK=1000；减法最低伤害=100；敌人HP=1000；击杀次数=ceil(HP÷单击伤害)。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-1-damage-models.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 **题目2：暴击期望值**
@@ -725,13 +718,6 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 装备A提供更高期望伤害（1560 > 1500）。这是相同命中和攻击间隔条件下的长期比较，10次攻击中B仍可能因更幸运而打出更高伤害。若A固定加200攻击，B需要增加26个百分点暴击率才能在均值上持平。
 
-<!-- formula-chart:exercise-2-critical-choice -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-2-critical-choice.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-2-critical-choice" title="交互图表：练习2：平均伤害高，不保证每场都赢；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-2-critical-choice"><span>答案图解</span>基础ATK=1000、暴击30%、总倍率2；A加200攻击，B加20个百分点暴击。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-2-critical-choice.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 **题目3：技能CD与DPS**
@@ -755,13 +741,6 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 这里先由每击基数算出技能伤害500，再除以7秒；不能直接把任意普攻DPS当作每击伤害。短战斗还会受首发影响：在[0,30)秒窗口内，若普攻从0秒开始每秒1次、技能从0秒开始每7秒1次，就有30次普攻和5次技能，总伤害5500，窗口DPS≈183.33。它与长期171.43并不矛盾。
 
-<!-- formula-chart:exercise-3-cooldown-dps -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-3-cooldown-dps.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-3-cooldown-dps" title="交互图表：练习3：冷却变短，持续输出怎样增加；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-3-cooldown-dps"><span>答案图解</span>每击100、普攻每秒1次；技能500伤害，10秒CD、缩减30%；技能不挤占普攻。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-3-cooldown-dps.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 **题目4：属性权重计算**
@@ -790,13 +769,6 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 在当前属性下，这两项给定增量中，+100 ATK的提升更高。它没有比较获取成本，不能直接推广成所有阶段的配装优先级。实验室的“100点预算”会另外明确每点能换多少攻击或暴击。
 
-<!-- formula-chart:exercise-4-marginal-gain -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-4-marginal-gain.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-4-marginal-gain" title="交互图表：练习4：比较同一角色的两种属性增量；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-4-marginal-gain"><span>答案图解</span>基础ATK=1000、暴击30%、总倍率2；仅比较+100攻击与+10个百分点暴击。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-4-marginal-gain.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 ### 挑战题（深度思考与实践）
@@ -831,13 +803,6 @@ $$\text{DamageReduction} = \begin{cases}
 \frac{\text{Armor}}{K - \text{Armor}} & \text{if Armor} < 0
 \end{cases}$$
 
-<!-- formula-chart:exercise-armor-curve -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="35">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-armor-curve.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-armor-curve" title="交互图表：练习5：让护甲曲线平滑且满足目标；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-armor-curve"><span>答案图解</span>K=150；验收正护甲50–500，减伤20%–80%；负护甲另按易伤处理。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-armor-curve.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 
 这等价于R=A/(K+|A|)。正护甲分支单调增加，只需检查验收区间两端：50/(50+K)≥20%给出K≤200，500/(500+K)≤80%给出K≥125。因此**125≤K≤200**均满足数值条件；本答案和图取K=150。
 
@@ -897,13 +862,6 @@ $$\text{DamageReduction} = \begin{cases}
 
 验证：令S₀=1，Sₙ=∏ᵢ₌₁ⁿ[1−h(i)]，则E[X]=S₀+…+S₇=10/3，长期触发率1/E[X]=30%。初始概率11.89%不等于长期触发率；若输入仅保留11.89%，长期率约29.9952%，属于显示取整误差。第8次的100%必须单独写入规则，不能把67.792%或95%左右的概率称为必出。
 
-<!-- formula-chart:exercise-6-prd -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-6-prd.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-6-prd" title="交互图表：练习6：第8次保底，也要重算长期概率；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-6-prd"><span>答案图解</span>前7次h(n)=min(nC,1)，第8次必触发；C≈11.89351%；成功后回到第1次。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-6-prd.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 **题目7：战斗节奏设计**
@@ -948,13 +906,6 @@ G的开始时刻为0、4秒，S为2、7秒，都满足CD。下一周期G从10秒
 
 为什么这是最优：先生成资源后，S最早从2秒开始，5秒CD使它在10秒内最多用2次；资源闭合要求恰好配2次G。这些动作占用6秒，余下4秒最多安排4次F。少用一次S/G组合并改为3次F，只能得到300%而非700%，因此不能提高总伤害。
 
-<!-- formula-chart:exercise-7-rotation -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-7-rotation.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-7-rotation" title="交互图表：练习7：伤害和资源都能闭合的10秒循环；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-7-rotation"><span>答案图解</span>G生成：2秒/+3资源/200%；S消耗：1秒/−3/500%；F填充：1秒/100%、无CD与资源消耗。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-7-rotation.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 **题目8：平衡性问题诊断**
@@ -1001,13 +952,6 @@ G的开始时刻为0、4秒，S为2、7秒，都满足CD。下一周期G从10秒
 
 这个模型能解释“调错参数为什么无效”，不能预测真实胜率。回放中的初始资源、HP和敌人伤害均为已声明的教学参数，有限战斗内的爆发也不等于长期DPS。
 
-<!-- formula-chart:exercise-8-diagnosis -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter1/exercise-8-diagnosis.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-8-diagnosis" title="交互图表：练习8：先找到瓶颈，再选择调控参数；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-8-diagnosis"><span>答案图解</span>教学模型：普攻50DPS，技能500/10秒，耗资源30、每秒回2.1；胜率42%仅是观察数据。<a class="formula-chart__open" href="assets/formula-charts/chapter1/exercise-8-diagnosis.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 ## 常见陷阱与错误（Gotchas）

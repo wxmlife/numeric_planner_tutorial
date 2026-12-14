@@ -6,25 +6,25 @@ import math
 MODES = ('damage', 'equipment', 'cooldown', 'weights', 'armor', 'prd', 'rotation', 'diagnosis')
 ROTATION_PRESET = ['G', 'S', 'F', 'G', 'F', 'S', 'F', 'F']
 CONFIG = {
-    'damage': dict(name='1 伤害与击杀', title='伤害大于零，还要看打几次才能赢',
-        task='教学挑战：ATK=1000，对手DEF=2000、HP=1000。把每击伤害调到80–120，并在12次命中内击败。',
-        formula='最低伤害减法：max(ATK−DEF, ATK×保底比例)；乘法：ATK×100/(100+DEF)',
-        note='固定每秒命中一次，首次命中在第1秒。中间伤害不取整；击杀次数向上取整。原题四档防御的两模型结果在图中同时保留。',
-        controls=[('model','使用的伤害模型',0,1,1,''), ('floor','最低伤害比例',5,20,1,'%')],
-        defaults=dict(model=0,floor=10), preset=dict(model=0,floor=10)),
-    'equipment': dict(name='2 装备与暴击', title='均值更高，不代表每一场都打得更多',
+    'damage': dict(name='1 伤害与击杀', title='防御越来越高，哪条线会先变平？',
+        task='对手防御 2000 时，每击打出 80–120 点伤害，12 击内获胜。',
+        formula='减法取「1000 − 防御」和「1000 × 保底比例」中较大的数。乘法用 1000 × 100 ÷（100 + 防御）。',
+        note='对手生命 1000，从第 1 秒起每秒一击，按未取整伤害扣血。',
+        controls=[('floor','减法保底比例',5,20,1,'%'), ('model','试打使用的模型',0,1,1,'')],
+        defaults=dict(model=0,floor=10,defense=2000), preset=dict(model=0,floor=10,defense=2000)),
+    'equipment': dict(name='2 装备与暴击', title='哪件装备平均伤害更高？只打十次也一样吗？',
         task='教学挑战：让装备B的期望伤害≥A且≤1800；B在3击内至少暴击一次的概率≥90%。',
         formula='E_A=(1000+攻击加成)×1.3；E_B=1000×(1+0.3+暴击加成)；3击至少一暴=1−(1−p)³',
         note='原题基础暴击30%、暴击总倍率2。暴击加成单位是百分点。A/B的10击使用相同随机数作公平对照，单场结果不用于理论验收。',
         controls=[('attack','装备A增加攻击',0,400,10,'点'), ('crit','装备B增加暴击率',0,40,1,'个百分点')],
         defaults=dict(attack=200,crit=20), preset=dict(attack=200,crit=30)),
-    'cooldown': dict(name='3 冷却与DPS', title='持续输出与开场多打一发，要分开看',
+    'cooldown': dict(name='3 冷却与DPS', title='30 秒内能放几次技能？相邻两次隔多久？',
         task='教学挑战：技能持续DPS达到70–90，相邻两次技能的等待不超过7秒。',
         formula='CD=10×(1−CDR)；技能持续DPS=500/CD；总持续DPS=100+500/CD',
-        note='每击100、普攻间隔1秒；技能500伤害，不占普攻且资源充足。回放[0,30)秒，t=0同时普攻和放技能，t=30不再攻击。首发爆发使窗口DPS不同于持续DPS。',
+        note='每秒普攻一次，每击 100。技能伤害 500，不占普攻且资源充足。第 0 秒同时普攻和放技能，第 30 秒不再攻击。',
         controls=[('cdr','冷却缩减',0,60,1,'%')],
         defaults=dict(cdr=30), preset=dict(cdr=30)),
-    'weights': dict(name='4 属性预算', title='同样100点预算，分给攻击还是暴击',
+    'weights': dict(name='4 属性预算', title='把滑块分别拉到两端，两种加点各能提升多少？',
         task='教学挑战：相对原期望1300提升至少9.5%；不暴击时也要打出至少1090伤害。',
         formula='攻击=1000+x；暴击率=30%+(100−x)×0.1个百分点；期望=攻击×(1+暴击率)',
         note='每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。',
@@ -36,18 +36,18 @@ CONFIG = {
         note='双方HP3000、ATK1000，我方护甲固定100，对方护甲可调；两人每秒同时命中一次，首次在第1秒，无暴击、闪避、技能或回血。K对双方共用。理论击败时间假设能一直攻击；实际有人倒下就停止，同秒互杀为平局。原题验收只看曲线条件，不额外限制击杀次数。',
         controls=[('k','护甲曲线常数 K',50,300,5,'点'), ('defense','对方英雄护甲',-100,500,10,'点')],
         defaults=dict(k=150,defense=100), preset=dict(k=150,defense=100)),
-    'prd': dict(name='6 PRD与重置', title='保留30%长期触发率，限制连续失败',
+    'prd': dict(name='6 PRD与重置', title='从较低的首次概率开始，怎样让长期触发率接近 30%？',
         task='教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。',
         formula='前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次',
-        note='C是首次概率。精确C约11.89351008%，界面11.89%有取整误差。独立30%作为累计触发概率对照；每次尝试时间为1÷每秒尝试次数。',
+        note='成功后回到第 1 次。比较本次概率与累计概率，再换几组样本，观察每轮等待时间。滑块每格为 0.01 个百分点。',
         controls=[('c','首次触发概率 C',5,20,.01,'%'), ('rate','每秒尝试次数',.5,2,.1,'次/秒')],
-        defaults=dict(c=11.89,rate=1), preset=dict(c=11.89,rate=1.6)),
-    'rotation': dict(name='7 编排技能循环', title='把10秒排满，但别透支资源或冷却',
-        task='教学挑战：10秒内至少1800%伤害，结束资源为0；所有动作合法，下一轮也能按同样次序重复。',
+        defaults=dict(c=8,rate=1), preset=dict(c=11.89,rate=1.6)),
+    'rotation': dict(name='7 编排技能循环', title='怎样排满 10 秒，让下一轮也能顺利接上？',
+        task='排满 10 秒，结束时资源归零，下一轮不受冷却限制。试试还能不能提高总伤害。',
         formula='G：2秒/200%/+3资源/CD4秒；S：1秒/500%/−3资源/CD5秒；F：1秒/100%/无CD',
         note='初始资源0、上限5。CD从动作开始计；S开始扣资源，G结束产资源，所有伤害在动作结束结算。等待W占1秒。最优性仅针对这组固定规则。',
         controls=[], defaults=dict(sequence=[]), preset=dict(sequence=ROTATION_PRESET)),
-    'diagnosis': dict(name='8 诊断战斗瓶颈', title='冷却变短了，为什么技能仍然放不出来',
+    'diagnosis': dict(name='8 诊断战斗瓶颈', title='每次只改一项，哪一项能缩短技能间隔？',
         task='教学挑战：持续DPS调到95–105，持续两次技能间隔不超过12秒。先只改CD，再试资源回复。',
         formula='间隔=max(CD,30/回资源速度)；持续DPS=50+技能伤害/间隔',
         note='教学模型：普攻50/秒，技能500、CD10秒、耗30、回2.1/秒。战斗初始资源30/上限60，HP840、每秒承伤60，回放[0,14)秒；技能不占普攻。原题42%胜率须实测，不能由本模型推算。',
@@ -65,6 +65,8 @@ def validate(mode: str, values: dict) -> None:
             raise ValueError(f'invalid {mode}.{key}')
     if mode == 'damage' and values['model'] not in (0, 1):
         raise ValueError('invalid damage model')
+    if mode == 'damage' and values.get('defense', 2000) not in (0, 500, 1000, 2000):
+        raise ValueError('invalid defense tier')
     if mode == 'rotation':
         sequence = values.get('sequence')
         if not isinstance(sequence, list) or len(sequence) > 50 or any(action not in ('G', 'S', 'F', 'W') for action in sequence):
@@ -165,11 +167,13 @@ def evaluate_mode(mode: str, values: dict) -> dict:
     validate(mode, values)
     v = values
     if mode == 'damage':
-        hit = 1000 * v['floor'] / 100 if v['model'] == 0 else 1000 / 21
-        result = dict(damage=hit, hits=math.ceil(1000 / hit - 1e-10), comparison=[
+        comparison = [
             dict(defense=d, protected=max(1000 - d, 1000 * v['floor'] / 100), multiplicative=100000 / (100 + d))
-            for d in (0, 500, 1000, 2000)])
-        design, player = 80 <= hit <= 120, result['hits'] <= 12
+            for d in (0, 500, 1000, 2000)]
+        selected = next(row for row in comparison if row['defense'] == v.get('defense', 2000))
+        hit = selected['protected'] if v['model'] == 0 else selected['multiplicative']
+        result = dict(damage=hit, hits=math.ceil(1000 / hit - 1e-10), comparison=comparison)
+        design, player = selected['defense'] == 2000 and 80 <= hit <= 120, result['hits'] <= 12
     elif mode == 'equipment':
         a, b = (1000 + v['attack']) * 1.3, 1000 * (1.3 + v['crit'] / 100)
         result = dict(expected_a=a, expected_b=b, probability3=1 - (1 - (.3 + v['crit'] / 100)) ** 3)

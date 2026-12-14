@@ -30,8 +30,8 @@ class ChapterParser(HTMLParser):
         if 'id' in attrs:
             self.ids.append(attrs['id'])
         if tag == 'details':
-            # The simulator's log and explanation are disclosures, not answers.
-            answer = 'history' not in attrs.get('class', '').split() and attrs.get('id') != 'armor-math'
+            # Only playback logs and reference answers should be collapsible.
+            answer = 'history' not in attrs.get('class', '').split()
             self.details_stack.append(answer)
             if answer:
                 self.in_answer += 1
@@ -50,15 +50,15 @@ class ChapterParser(HTMLParser):
 
 
 class Chapter1IntegrationTests(unittest.TestCase):
-    def test_every_answer_has_a_chart_and_remains_collapsed(self):
+    def test_all_answers_remain_collapsed_without_exercise_charts(self):
         document = (ROOT / 'html/chapter1.html').read_text()
         parser = ChapterParser()
         parser.feed(document)
         self.assertEqual(8, parser.answer_count)
         self.assertEqual(0, parser.open_answers)
         self.assertEqual(0, parser.in_answer)
-        self.assertEqual(8, parser.answer_charts)
-        self.assertEqual(29, parser.chart_count)
+        self.assertEqual(0, parser.answer_charts)
+        self.assertEqual(21, parser.chart_count)
         self.assertEqual(8, document.count('<summary>参考答案</summary>'))
         self.assertFalse(parser.details_stack)
         self.assertEqual(len(parser.ids), len(set(parser.ids)))
@@ -67,8 +67,11 @@ class Chapter1IntegrationTests(unittest.TestCase):
         document = (ROOT / 'html/chapter1.html').read_text()
         self.assertNotIn('combat-tuning-lab.html', document)
         self.assertNotIn('单独打开实验室', document)
-        self.assertEqual(1, document.count('src="assets/chapter1-combat.js"'))
-        self.assertEqual(1, document.count('href="assets/chapter1-combat.css"'))
+        for name in ('chapter1-combat', 'chapter1-exploration'):
+            for attr, suffix in (('src', 'js'), ('href', 'css')):
+                asset = f'{attr}="assets/{name}.{suffix}'
+                self.assertEqual(1, document.count(asset), asset)
+                self.assertEqual(1, len(re.findall(re.escape(asset) + r'\?v=\d+"', document)), asset)
         self.assertEqual(1, document.count('<article>'))
         for n in range(1, 18):
             self.assertIn(f'href="chapter{n}.html" class="tree-link"', document)
@@ -77,12 +80,15 @@ class Chapter1IntegrationTests(unittest.TestCase):
             answer = document.index('<summary>参考答案</summary>', start)
             section = document[start:answer]
             self.assertIn(f'题目{number}：', section)
-            self.assertIn(f'id="{mode}-chart"', section)
+            lab = section.split(f'<!-- combat-lab:{mode} -->', 1)[1].split(f'<!-- /combat-lab:{mode} -->', 1)[0]
+            self.assertIn(f'class="combat-tuning-lab" data-mode="{mode}"', lab)
+            self.assertIn(f'id="{mode}-chart"', lab)
+            comparison_id = 'armor-reduction-chart' if mode == 'armor' else f'{mode}-comparison'
+            self.assertIn(f'id="{comparison_id}"', lab)
             self.assertIn(f'data-step="{mode}"', section)
             self.assertIn(f'data-play="{mode}"', section)
             self.assertNotIn('<iframe', section)
             self.assertEqual(section.count('<!-- combat-lab:'), 1)
-            self.assertIn('答案图解', document[answer:document.index('</details>', answer)])
 
     def test_each_exercise_has_its_own_lab_after_the_complete_question(self):
         for filename in ('chapter1.md', 'html/chapter1.html'):
@@ -91,9 +97,17 @@ class Chapter1IntegrationTests(unittest.TestCase):
                 marker = f'<!-- combat-lab:{mode} -->'
                 self.assertEqual(1, document.count(marker), (filename, mode))
                 question = document.index(f'题目{number}：')
-                hint = document.index('提示', question)
+                hint = document.index('提示：', question)
+                end = document.index(f'<!-- /combat-lab:{mode} -->', question)
                 self.assertLess(question, document.index(marker))
-                self.assertLess(document.index(marker), hint)
+                self.assertLess(document.index(marker), end)
+                self.assertLess(end, hint)
+                if filename.endswith('.md'):
+                    self.assertIn(f'chapter1.html#exercise-{number}', document[question:end])
+                    self.assertNotIn('.svg', document[question:end])
+                answer = document.index('<summary>参考答案</summary>', hint)
+                self.assertNotRegex(document[answer:document.index('</details>', answer)],
+                                    r'<(?:figure|svg|iframe|img)\b|答案图解|\.svg\b', (filename, mode))
 
     def test_formula_order_assets_links_and_conversion_cache_match(self):
         markdown = (ROOT / 'chapter1.md').read_text()

@@ -36,6 +36,18 @@ class CombatModelTests(unittest.TestCase):
         self.assertFalse(r['player_guard'])
         self.assertEqual(r['hits'], 13)
 
+    def test_selected_damage_group_drives_the_replay(self):
+        lab = self.model()
+        for defense, hits in ((0, (1, 1)), (500, (2, 6)), (1000, (10, 11)), (2000, (10, 21))):
+            for model, key in enumerate(('protected', 'multiplicative')):
+                r = lab.evaluate_mode('damage', dict(floor=10, defense=defense, model=model))
+                selected = next(row for row in r['comparison'] if row['defense'] == defense)
+                self.assertEqual(selected[key], r['damage'])
+                self.assertEqual(hits[model], r['hits'])
+                self.assertEqual(r['passed'], defense == 2000 and model == 0)
+        with self.assertRaises(ValueError):
+            lab.evaluate_mode('damage', dict(floor=10, defense=505, model=1))
+
     def test_equipment_expected_values_and_three_hit_probability(self):
         lab = self.model()
         r = lab.evaluate_mode('equipment', {'attack': 200, 'crit': 20})
@@ -215,11 +227,13 @@ class CombatModelTests(unittest.TestCase):
     def test_regenerating_the_chapter_restores_interaction_dependencies(self):
         lab = self.model()
         source = (ROOT / 'html/chapter1.html').read_text()
-        bare = '\n'.join(line for line in source.split('\n') if 'assets/chapter1-combat.' not in line)
+        bare = '\n'.join(line for line in source.split('\n') if 'assets/chapter1-' not in line)
         regenerated = lab.inject_simulators(bare, html_mode=True)
         head = regenerated.split('</head>')[0]
-        self.assertEqual(head.count('href="assets/chapter1-combat.css"'), 1)
-        self.assertEqual(head.count('src="assets/chapter1-combat.js" defer'), 1)
+        for name in ('combat', 'exploration'):
+            self.assertEqual(head.count(f'href="assets/chapter1-{name}.css?v='), 1)
+            self.assertEqual(head.count(f'src="assets/chapter1-{name}.js?v='), 1)
+        self.assertLess(head.index('chapter1-exploration.js'), head.index('chapter1-combat.js'))
         self.assertEqual(lab.inject_simulators(regenerated, html_mode=True), regenerated)
 
     def test_injection_is_idempotent_and_follows_complete_question(self):

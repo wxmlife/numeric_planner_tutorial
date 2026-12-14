@@ -17,6 +17,7 @@ function validate(mode, values) {
         if (!Number.isFinite(values[key]) || values[key] < low || values[key] > high) throw Error('invalid ' + key);
     }
     if (mode === 'damage' && ![0, 1].includes(values.model)) throw Error('invalid model');
+    if (mode === 'damage' && values.defense !== undefined && ![0,500,1000,2000].includes(values.defense)) throw Error('invalid defense tier');
     if (mode === 'rotation' && (!Array.isArray(values.sequence) || values.sequence.length > 50 || values.sequence.some(x => !['G','S','F','W'].includes(x)))) throw Error('invalid sequence');
 }
 
@@ -82,11 +83,13 @@ function evaluate(mode, v) {
     validate(mode, v);
     let r, design, player;
     if (mode === 'damage') {
-        const hit = v.model === 0 ? 1000*v.floor/100 : 1000/21;
-        r = {damage: hit, hits: Math.ceil(1000/hit-1e-10), comparison: [0,500,1000,2000].map(defense => ({
+        const comparison = [0,500,1000,2000].map(defense => ({
             defense, protected: Math.max(1000-defense,1000*v.floor/100), multiplicative: 100000/(100+defense)
-        }))};
-        design = hit >= 80 && hit <= 120; player = r.hits <= 12;
+        }));
+        const row = comparison.find(entry => entry.defense === (v.defense ?? 2000));
+        const hit = v.model === 0 ? row.protected : row.multiplicative;
+        r = {damage:hit, hits:Math.ceil(1000/hit-1e-10), comparison};
+        design = row.defense === 2000 && hit >= 80 && hit <= 120; player = r.hits <= 12;
     } else if (mode === 'equipment') {
         const a = (1000+v.attack)*1.3, b = 1000*(1.3+v.crit/100);
         r = {expected_a: a, expected_b: b, probability3: 1-(1-(.3+v.crit/100))**3};
@@ -201,8 +204,24 @@ function drawChart(mode, values, result, override=null) {
         svg.append(svgNode('text',{x:left-5,y:y(v)+4,'text-anchor':'end',style:'font-size:12px'},number(v)));
     }
     svg.append(svgNode('line',{class:'axis',x1:left,y1:top,x2:left,y2:bottom}),svgNode('line',{class:'axis',x1:left,y1:bottom,x2:right,y2:bottom}));
-    for(const v of [xmin,(xmin+xmax)/2,xmax]) svg.append(svgNode('text',{x:x(v),y:170,'text-anchor':v===xmin?'start':v===xmax?'end':'middle',style:'font-size:12px'},number(v)));
+    const ticks = mode==='damage' ? result.comparison.map(row=>row.defense) :
+        mode==='armor-reduction' ? [-100,0,50,500] : [xmin,(xmin+xmax)/2,xmax];
+    for(const v of ticks) svg.append(svgNode('text',{x:x(v),y:170,'text-anchor':v===xmin?'start':v===xmax?'end':'middle',style:'font-size:12px'},number(v)));
     data.series.forEach((s,i)=>svg.append(svgNode('polyline',{class:`series series-${i}`,fill:'none',points:s.points.map(p=>`${x(p[0]).toFixed(2)},${y(p[1]).toFixed(2)}`).join(' ')})));
+    if (mode === 'damage') {
+        for (const row of result.comparison) {
+            const cx = x(row.defense);
+            const group = svgNode('g', {'data-mark':row.defense, 'aria-hidden':'true'});
+            group.append(svgNode('line', {x1:cx,x2:cx,y1:top,y2:bottom,stroke:'var(--muted)','stroke-dasharray':'3 4'}));
+            [row.protected,row.multiplicative].forEach((value,i) => group.append(svgNode('circle',
+                {cx,cy:y(value),r:i ? 3 : 5,fill:'var(--paper)',stroke:i?'var(--orange)':'var(--blue)','stroke-width':2})));
+            svg.append(group);
+        }
+        probeDamage();
+    }
+    if (mode === 'weights') {
+        svg.append(svgNode('circle',{cx:x(values.attack_points),cy:y(result.expected),r:4,fill:'var(--paper)',stroke:'var(--blue)','stroke-width':2}));
+    }
     if(mode==='armor'){
         const marker=svgNode('circle',{cx:x(values.defense),cy:y(result.ttk),r:5,fill:'white',stroke:'var(--blue)','stroke-width':3});
         marker.append(svgNode('title',{},`当前对方护甲${values.defense}：理论需要${result.ttk}秒`));svg.append(marker);
@@ -210,6 +229,28 @@ function drawChart(mode, values, result, override=null) {
     svg.append(svgNode('text',{x:right,y:192,'text-anchor':'end',style:'font-size:12px'},data.x));
     const legend=$(mode+'-legend'); legend.replaceChildren();
     data.series.forEach((s,i)=>{const span=document.createElement('span');span.className='legend-'+i;span.textContent=(i?'┄┄ ':'━━ ')+s.label;legend.append(span);});
+}
+
+// 读图只预览，不改变试打对象。只有点击、轻点或按下回车才换档。
+function probeDamage(tier) {
+    const v = state.damage.values;
+    const defense = tier ?? v.defense;
+    const row = evaluate('damage', v).comparison.find(entry => entry.defense === defense);
+    for (const mark of $('damage-chart').querySelectorAll('[data-mark]')) {
+        mark.style.display = Number(mark.dataset.mark) === defense ? '' : 'none';
+    }
+    $('damage-probe').textContent = tier !== undefined || $('damage').classList.contains('show-readings')
+        ? `防御 ${defense} · 减法 ${row.protected.toFixed(2)} 点，乘法 ${row.multiplicative.toFixed(2)} 点`
+        : '悬浮、按 Tab 或轻点柱组读数。';
+}
+
+function showReadings(mode, visible) {
+    $(mode).classList.toggle('show-readings', visible);
+    const button = $(mode).querySelector('button[data-read]');
+    button.setAttribute('aria-pressed', String(visible));
+    button.textContent = visible ? '隐藏读数' : '显示读数';
+    if (!visible) $(mode+'-checks').hidden = true;
+    if (mode==='damage') probeDamage();
 }
 
 function rng(seed) {
@@ -251,7 +292,7 @@ function advance(mode, values, journey) {
         j.player_hp=event.player_hp;j.opponent_hp=event.opponent_hp;j.hp=event.opponent_hp;j.lastEvent=event;
         record=`第${j.time}秒 · 双方同时攻击：我造成${event.damage_to_opponent.toFixed(2)}伤害，对方造成${event.damage_to_player.toFixed(2)}伤害；我剩${j.player_hp.toFixed(2)}生命，对方剩${j.opponent_hp.toFixed(2)}生命`;
         j.done=!!event.winner;
-        if(j.done)record+='。'+armorOutcome(r,false);
+        if(j.done)record+='。'+armorOutcome(r);
     } else if(mode==='damage') {
         j.hits++;j.time=j.hits;j.total+=r.damage;
         j.hp=Math.max(0,(mode==='damage'?1000:3000)-j.total);
@@ -311,7 +352,7 @@ function updateJourney(mode) {
     if(mode==='damage') {
         text=`已命中${j.hits}次，经过${j.time}秒，累计伤害${j.total.toFixed(2)}。${j.done?'目标已被击败。':'目标还活着。'}`;
         bars.push(meter('目标剩余生命',j.hp,mode==='damage'?1000:3000),meter('命中次数',j.hits,r.hits,'次'));
-        note='这一场没有随机因素。理论击杀次数与逐击回放使用同一份未取整伤害。';
+        note='';
     } else if(mode==='equipment') {
         text=`已完成${j.hits}/10击。实际累计A ${j.totalA}，B ${j.totalB}。${j.done?'十击对照结束。':'下一击共享同一随机数。'}`;
         bars.push(meter('装备A累计伤害',j.totalA,28000),meter('装备B累计伤害',j.totalB,28000));
@@ -350,11 +391,10 @@ function setGuard(mode, kind, pass, detail) {
     element.textContent=(pass?'通过 · ':'未通过 · ')+detail;
 }
 
-function armorOutcome(r, forecast=true){
-    const prefix=forecast?'预计':'';
-    if(r.winner==='draw')return `${prefix}第${r.duration}秒双方同时倒下，平局。`;
-    if(r.winner==='player')return `${prefix}第${r.duration}秒我击败对方，剩余${r.events.at(-1).player_hp.toFixed(2)}生命。`;
-    return `${prefix}第${r.duration}秒我先倒下，对方还剩${r.events.at(-1).opponent_hp.toFixed(2)}生命；这场没能击败对方。`;
+function armorOutcome(r){
+    if(r.winner==='draw')return `第${r.duration}秒双方同时倒下，平局。`;
+    if(r.winner==='player')return `第${r.duration}秒我击败对方，剩余${r.events.at(-1).player_hp.toFixed(2)}生命。`;
+    return `第${r.duration}秒我先倒下，对方还剩${r.events.at(-1).opponent_hp.toFixed(2)}生命；这场没能击败对方。`;
 }
 
 function stopArmor(){
@@ -366,9 +406,8 @@ function stopArmor(){
 
 function drawArmorMath(){
     const v=state.armor.values;
-    if(!$('armor-math').open)return;
     drawChart('armor-reduction',v,null,{x:'护甲 A',y:'减伤 / %（负数为易伤）',series:[
-        {label:'参考答案的减伤曲线',points:Array.from({length:61},(_,i)=>{const a=i*10-100;return[a,100*a/(v.k+Math.abs(a))];})},
+        {label:'当前 K 的减伤率',points:Array.from({length:61},(_,i)=>{const a=i*10-100;return[a,100*a/(v.k+Math.abs(a))];})},
         {label:'50–500护甲下限20%',points:[[50,20],[500,20]]},
         {label:'50–500护甲上限80%',points:[[50,80],[500,80]]}]});
 }
@@ -378,11 +417,11 @@ function renderArmor(v,r){
     $('armor-opponent-defense').textContent=v.defense;
     const delta=r.ttk-r.baseline_ttk;
     $('armor-comparison').textContent=`同一个K=${v.k}：对方护甲100时，我需要${r.baseline_ttk}秒；当前护甲${v.defense}，需要${r.ttk}秒。`+(delta?`${delta>0?'多':'少'}打${Math.abs(delta)}秒。`:'击败时间不变。');
-    $('armor-outcome').textContent=armorOutcome(r);
     $('armor-damage-explanation').textContent=`K=${v.k}、对方护甲${v.defense} → ${r.reduction<0?'易伤':'减伤'}${Math.abs(r.reduction*100).toFixed(2)}% → 我的每击伤害${r.damage.toFixed(2)} → 3000÷${r.damage.toFixed(2)}向上取整为${r.hits}次，即${r.ttk}秒。计算使用未取整伤害。`;
     const checks=`护甲50时减伤${(r.reduction50*100).toFixed(2)}%（要求≥20%）；护甲500时减伤${(r.reduction500*100).toFixed(2)}%（要求≤80%）`;
     setGuard('armor','design',r.design_guard,checks);
-    $('armor-status').textContent=(r.passed?'原题条件通过':'原题条件未通过')+`：K=${v.k}${r.passed?'符合':'不符合'}125≤K≤200。对决结果不影响本题判断。`;
+    $('armor-endpoints').textContent=`护甲 −100 时减伤 ${(-10000/(100+v.k)).toFixed(2)}%，护甲为零时减伤 0%。`+checks;
+    $('armor-status').textContent=(r.passed?'原题条件通过':'原题条件未通过')+`。当前 K = ${v.k}。对决胜负不影响曲线判断。`;
     for(const button of document.querySelectorAll('[data-defense]'))button.setAttribute('aria-pressed',Number(button.dataset.defense)===v.defense?'true':'false');
     drawChart('armor',v,r);drawArmorMath();updateArmorJourney();
 }
@@ -394,7 +433,7 @@ function updateArmorJourney(){
     $('armor-player-hit').textContent=j.lastEvent?`本次受伤 −${j.lastEvent.damage_to_player.toFixed(2)}`:'等待交锋';
     $('armor-opponent-hit').textContent=j.lastEvent?`本次受伤 −${j.lastEvent.damage_to_opponent.toFixed(2)}`:'等待交锋';
     $('armor-player').classList.toggle('is-dead',j.player_hp===0);$('armor-opponent').classList.toggle('is-dead',j.opponent_hp===0);
-    $('armor-journey').textContent=j.done?armorOutcome(r,false):`第${j.time}秒 · `+(j.time?'双方各攻击一次，下一秒继续交锋。':'双方准备就绪。点击播放，观察谁的血条先清空。');
+    $('armor-journey').textContent=j.done?armorOutcome(r):`第${j.time}秒 · `+(j.time?'双方各攻击一次，下一秒继续交锋。':'双方准备就绪。点击播放，观察谁的血条先清空。');
     $('armor-sample-note').textContent=j.done&&r.winner==='opponent'?`理论需要${r.ttk}秒，但我在第${j.time}秒已倒下，回放停止，不会继续造成伤害。`:'每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。显示伤害可包含超过剩余生命的部分。';
     const list=$('armor-history');list.replaceChildren(...(j.records.length?j.records:['尚无记录']).map(record=>{const li=document.createElement('li');li.textContent=record;return li;}));
     document.querySelector('[data-step="armor"]').disabled=j.done;
@@ -411,7 +450,7 @@ function render(mode, reset=true) {
     let first,second,design,player;
     if(mode==='damage') {
         first=r.damage.toFixed(2);second=r.hits+' 次';
-        design=`每击${r.damage.toFixed(2)}，目标80–120`;
+        design=v.defense===2000?`每击${r.damage.toFixed(2)}，目标80–120`:'加练要求防御 2000，请先选择最后一组柱子。';
         player=`需要${r.hits}次命中，要求≤12次`;
     } else if(mode==='equipment') {
         first=r.expected_a.toFixed(0);second=r.expected_b.toFixed(0);
@@ -428,7 +467,7 @@ function render(mode, reset=true) {
         design=`长期率${(r.rate*100).toFixed(3)}%，目标29.9%–30.1%；最多${r.max_failures}次失败≤7`;player=`最坏等待${r.worst_time.toFixed(2)}秒，要求≤5秒`;
     } else if(mode==='rotation') {
         first=r.duration+' 秒';second=r.damage+'%';
-        design=`${r.duration}/10秒，伤害${r.damage}%，要求≥1800%`;
+        design=`${r.duration}/10秒，伤害${r.damage}%`+(r.duration===10&&!r.design_guard?'，还有提升空间':'');
         player=r.errors.length?r.errors.join('；'):`结束资源${r.resource}；${r.repeatable?'合法且可按10秒重复':'需要资源归零、排满10秒并满足跨轮CD'}`;
         $('rotation-sequence').textContent=r.events.length?r.events.map(e=>`${e.action} ${e.start}–${e.end}秒`).join(' → '):'尚未编排动作';
     } else {
@@ -437,31 +476,57 @@ function render(mode, reset=true) {
     }
     $(mode+'-primary').textContent=first;$(mode+'-secondary').textContent=second;
     if(mode==='damage') {
-        $('damage-comparison').replaceChildren(document.createTextNode('原题四档防御的每击伤害：'));
-        for(const entry of r.comparison)$('damage-comparison').append(document.createElement('br'),document.createTextNode(`DEF ${entry.defense}：减法 ${entry.protected.toFixed(2)} / 乘法 ${entry.multiplicative.toFixed(2)}`));
-    }
+        $('damage-target').textContent=`防御 ${v.defense} · ${$('damage-model-value').textContent}`;
+        for(const row of r.comparison) {
+            const group=$('damage-comparison').querySelector(`[data-tier="${row.defense}"]`);
+            group.setAttribute('aria-pressed',String(v.defense===row.defense));
+            const bars=group.querySelector('.damage-columns').children;
+            bars[0].style.height=row.protected/10+'%';
+            bars[1].style.height=row.multiplicative/10+'%';
+        }
+    } else window.updateExploration(mode,v,r);
     setGuard(mode,'design',r.design_guard,design);setGuard(mode,'player',r.player_guard,player);
-    $(mode+'-status').textContent=(r.passed?'双重通过':'尚未双重通过')+'：按理论规则验收，不靠一次幸运结果。';
+    $(mode+'-status').textContent=r.passed?'两项都符合。':mode==='rotation'?'试试不同的动作顺序。':'再试试调整参数。';
     drawChart(mode,v,r);updateJourney(mode);return r;
 }
 
-function announce(mode, player=false) {$(mode+'-announcer').textContent=CONFIG[mode].name+'。'+$(mode+(player?'-journey':'-status')).textContent;}
+function announce(mode, player=false) {
+    const text = player ? $(mode+'-journey').textContent : !$(mode).classList.contains('show-readings') ?
+        '读数已隐藏。' : $(mode+'-checks').hidden ? $(mode).querySelector('.stats').innerText : $(mode+'-status').textContent;
+    $(mode+'-announcer').textContent=CONFIG[mode].name+'。'+text;
+}
 
 for(const exercise of exercises){
     exercise.querySelectorAll('button,input,select').forEach(control=>control.disabled=false);
 }
 for(const mode of MODES) {
     const s=state[mode];s.journey=newJourney(mode,s.values,s.seed);
+    $(mode).querySelector('button[data-read]').addEventListener('click',()=>{
+        showReadings(mode,!$(mode).classList.contains('show-readings'));
+        announce(mode);
+    });
+    $(mode).querySelector('[data-check]').addEventListener('click',()=>{
+        showReadings(mode,true);$(mode+'-checks').hidden=false;announce(mode);
+    });
+    $(mode).addEventListener('click',event=>{
+        if(event.target.closest('[data-play],[data-step],[data-action],[data-sample],[data-defense],#armor-animate')) showReadings(mode,true);
+    },true);
     for(const [key] of CONFIG[mode].controls) {
         const control=$(mode+'-'+key);
-        control.addEventListener('input',()=>{s.values[key]=Number(control.value);render(mode);});
+        control.addEventListener('input',()=>{s.values[key]=Number(control.value);showReadings(mode,true);render(mode);});
         control.addEventListener('change',()=>announce(mode));
     }
-    document.querySelector(`[data-preset="${mode}"]`).addEventListener('click',()=>{
-        s.values=copy(CONFIG[mode].preset);if(mode==='rotation')$('rotation-error').textContent='';render(mode);announce(mode);
+    const example=document.querySelector(`[data-preset="${mode}"]`);
+    example.disabled=false;
+    example.addEventListener('click',()=>{
+        s.values=copy(CONFIG[mode].preset);if(mode==='rotation')$('rotation-error').textContent='';
+        showReadings(mode,true);render(mode);announce(mode);
+        $(mode).querySelector('button[data-read]').focus({preventScroll:true});
+        $(mode).scrollIntoView({block:'start'});
     });
     document.querySelector(`[data-reset="${mode}"]`).addEventListener('click',()=>{
-        s.values=copy(CONFIG[mode].defaults);if(mode==='rotation')$('rotation-error').textContent='';render(mode);announce(mode);
+        s.values=copy(CONFIG[mode].defaults);if(mode==='rotation')$('rotation-error').textContent='';
+        showReadings(mode,false);render(mode);$(mode+'-announcer').textContent='已恢复初始参数。';
     });
     document.querySelector(`[data-step="${mode}"]`).addEventListener('click',()=>{if(mode==='armor')stopArmor();advance(mode,s.values,s.journey);updateJourney(mode);announce(mode,true);});
     document.querySelector(`[data-play="${mode}"]`).addEventListener('click',()=>{
@@ -493,7 +558,52 @@ $('armor-animate').addEventListener('click',()=>{
     },1000);
 });
 $('armor-restart').addEventListener('click',()=>{stopArmor();state.armor.journey=newJourney('armor',state.armor.values,state.armor.seed);updateArmorJourney();announce('armor',true);});
-$('armor-math').addEventListener('toggle',()=>{drawArmorMath();});
+// 记录的是原题的推算，读数和回放则跟随实时参数。核对只评价填写过的格子。
+const worksheet=$('damage-worksheet');
+const feedback=$('damage-feedback');
+worksheet.addEventListener('input',({target})=>{
+    target.removeAttribute('aria-invalid');
+    target.nextElementSibling.textContent='';
+    feedback.textContent='';
+});
+worksheet.addEventListener('submit',event=>{
+    event.preventDefault();
+    const rows=evaluate('damage',CONFIG.damage.defaults).comparison;
+    let filled=0, correct=0, hint='';
+    for(const field of worksheet.querySelectorAll('input')) {
+        const text=field.value.trim().replace('。','.');
+        if(!text) {
+            field.removeAttribute('aria-invalid');
+            field.nextElementSibling.textContent='';
+            continue;
+        }
+        filled++;
+        const {def,method}=field.dataset;
+        const row=rows.find(entry=>entry.defense===Number(def));
+        const numeric=/^\d+(?:\.\d+)?$/.test(text);
+        const ok=numeric && Math.abs(Number(text)-row[method])<0.005;
+        field.setAttribute('aria-invalid',String(!ok));
+        field.nextElementSibling.textContent=ok?'✓':'×';
+        if(ok)correct++;
+        else if(!hint) {
+            const tip=!numeric?'请填写数字。':method==='protected'?
+                '先用攻击减防御，再与攻击的 10% 比较，取较大值。':'先算括号里的 100 + 防御，再用 1000 × 100 除以它。';
+            hint=`防御 ${def}，${method==='protected'?'减法':'乘法'}再试一次。${tip}`;
+        }
+    }
+    feedback.textContent=!filled?'先填一个你算出的伤害值。':`已填 ${filled} 格，答对 ${correct} 格。`+
+        (hint || (correct===8?'两种算法都算对了。试试同样的生命值要打几次？':'再试试其他格子。'));
+});
+for (const button of $('damage-comparison').querySelectorAll('[data-tier]')) {
+    const defense=Number(button.dataset.tier);
+    for (const event of ['pointerenter','focus']) button.addEventListener(event,()=>probeDamage(defense));
+    for (const event of ['pointerleave','blur']) button.addEventListener(event,()=>probeDamage());
+    button.addEventListener('click',()=>{
+        const changed=state.damage.values.defense!==defense;
+        state.damage.values.defense=defense;
+        showReadings('damage',true);render('damage',changed);announce('damage');
+    });
+}
 for(const button of document.querySelectorAll('[data-action]'))button.addEventListener('click',()=>{
     const next=[...state.rotation.values.sequence,button.dataset.action],r=rotationResult(next);
     if(!r.valid){$('rotation-error').textContent=r.errors[0];return;}

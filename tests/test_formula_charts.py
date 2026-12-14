@@ -31,7 +31,7 @@ def required_function(module, name: str):
 
 
 class FormulaChartSpecificationTests(unittest.TestCase):
-    def test_all_eight_answers_have_dedicated_charts_without_repeating_formula_35(self):
+    def test_all_eight_exercises_have_standalone_charts_without_repeating_formula_35(self):
         charts = load_charts_module()
         all_specs = required_function(charts, "all_chart_specs")()
         answers = required_function(charts, "exercise_chart_specs")()
@@ -701,16 +701,16 @@ class SvgGenerationTests(unittest.TestCase):
             )
 
             self.assertEqual(0, result.returncode, result.stderr)
-            self.assertIn("Injected 29 chart figures", result.stdout)
-            self.assertEqual(29, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
-            self.assertEqual(29, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertIn("Injected 21 chart figures", result.stdout)
+            self.assertEqual(21, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertEqual(21, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
             linked_asset = temporary_root / "assets/formula-charts/chapter1/damage-models.svg"
             self.assertTrue(linked_asset.is_file(), "injected documents must not contain broken asset links")
 
             cache_entry = json.loads(conversion_cache.read_text(encoding="utf-8"))["chapter1.md"]
             expected_hash = hashlib.md5(markdown.read_bytes()).hexdigest()
             self.assertEqual(expected_hash, cache_entry["hash"])
-            self.assertEqual(29, cache_entry["content"].count("<!-- formula-chart:"))
+            self.assertEqual(21, cache_entry["content"].count("<!-- formula-chart:"))
 
 
 class DocumentInjectionTests(unittest.TestCase):
@@ -754,7 +754,32 @@ class DocumentInjectionTests(unittest.TestCase):
         for chart_marker, next_heading in checks:
             self.assertLess(document.index(chart_marker), document.index(next_heading))
 
-    def test_markdown_and_html_injection_cover_each_chart_once_and_are_idempotent(self) -> None:
+    def test_reinjection_removes_legacy_answer_figures_and_preserves_formula_35(self) -> None:
+        charts = load_charts_module()
+        formulas = re.compile(r"\$\$(.*?)\$\$", re.DOTALL)
+        for filename, html_mode in (("chapter1.md", False), ("html/chapter1.html", True)):
+            with self.subTest(filename=filename):
+                source = (REPO_ROOT / filename).read_text(encoding="utf-8")
+                stale = source
+                for number, spec in enumerate(charts.exercise_chart_specs(), 1):
+                    answer = stale.index("<summary>参考答案</summary>", stale.index(f"题目{number}："))
+                    end = stale.index("</details>", answer)
+                    stale = stale[:end] + "\n" + charts.formula_figure_markup(spec) + "\n" + stale[end:]
+                refreshed = charts.inject_formula_figures(stale, html_mode=html_mode)
+                self.assertEqual(0, refreshed.count("<!-- formula-chart:exercise-"))
+                self.assertEqual(21, refreshed.count("<!-- formula-chart:"))
+                self.assertEqual(0, refreshed.count("formula-charts/chapter1/exercise-"))
+                self.assertEqual(8, refreshed.count("<summary>参考答案</summary>"))
+                def chapter_formulas(text):
+                    if html_mode:
+                        start, end = charts.article_inner_bounds(text)
+                        text = text[start:end]
+                    return formulas.findall(text)
+                self.assertEqual(35, len(chapter_formulas(source)))
+                self.assertEqual(chapter_formulas(source), chapter_formulas(refreshed))
+                self.assertEqual(refreshed, charts.inject_formula_figures(refreshed, html_mode=html_mode))
+
+    def test_markdown_and_html_injection_cover_each_embedded_chart_once_and_are_idempotent(self) -> None:
         charts = load_charts_module()
         inject = required_function(charts, "inject_formula_figures")
         documents = [
@@ -768,7 +793,7 @@ class DocumentInjectionTests(unittest.TestCase):
             except ValueError as exc:
                 self.fail(f"valid chapter document was rejected: {exc}")
             self.assertEqual(injected, inject(injected, html_mode=html_mode))
-            self.assertEqual(29, injected.count("<!-- formula-chart:"))
+            self.assertEqual(21, injected.count("<!-- formula-chart:"))
 
             formula_source = source
             if html_mode:
@@ -777,6 +802,11 @@ class DocumentInjectionTests(unittest.TestCase):
             self.assertEqual(35, len(matches))
             for spec in charts.chart_specs():
                 marker = f"<!-- formula-chart:{spec.slug} -->"
+                if spec.slug == "exercise-armor-curve":
+                    # Formula 35 remains in the answer. Its live chart belongs to the exercise 5 lab.
+                    self.assertEqual(0, injected.count(marker))
+                    continue
+                self.assertEqual(1, injected.count(marker), spec.slug)
                 marker_position = injected.index(marker)
                 last_formula_position = injected.find(matches[spec.formula_numbers[-1] - 1].group(0))
                 self.assertGreater(marker_position, last_formula_position)
@@ -795,7 +825,7 @@ class DocumentInjectionTests(unittest.TestCase):
 
         self.assertNotIn("过期图注", refreshed)
         self.assertIn(spec.caption, refreshed)
-        self.assertEqual(29, refreshed.count("<!-- formula-chart:"))
+        self.assertEqual(21, refreshed.count("<!-- formula-chart:"))
 
     def test_html_article_may_have_attributes(self) -> None:
         charts = load_charts_module()
@@ -804,7 +834,7 @@ class DocumentInjectionTests(unittest.TestCase):
 
         injected = charts.inject_formula_figures(with_attributes, html_mode=True)
 
-        self.assertEqual(29, injected.count("<!-- formula-chart:"))
+        self.assertEqual(21, injected.count("<!-- formula-chart:"))
         self.assertEqual(injected, charts.inject_formula_figures(injected, html_mode=True))
 
 

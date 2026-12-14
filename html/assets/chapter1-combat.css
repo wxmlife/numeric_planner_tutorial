@@ -148,7 +148,7 @@ article > p[id^="exercise-"]:target > strong:first-child {
     color: var(--blue);
 }
 
-.combat-tuning-lab :is(.workspace, .views, .meters, .duel-control-grid) {
+.combat-tuning-lab :is(.workspace, .chart-pair, .meters, .duel-control-grid) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
@@ -317,7 +317,7 @@ article > p[id^="exercise-"]:target > strong:first-child {
 .combat-tuning-lab .guard.pass::before { content: "✓ "; font-weight: 700; }
 .combat-tuning-lab .guard.fail::before { content: "× "; font-weight: 700; }
 .combat-tuning-lab .error { color: var(--fail); }
-.combat-tuning-lab .error:empty { display: none; }
+.combat-tuning-lab :is(.error, .note):empty { display: none; }
 .combat-tuning-lab .status { margin-top: 8px; font-size: 13px; font-weight: 600; }
 .combat-tuning-lab .sequence { margin: 8px 0; font-size: 13px; }
 .combat-tuning-lab .journey { margin: 8px 0 10px; }
@@ -422,14 +422,124 @@ article > p[id^="exercise-"]:target > strong:first-child {
 .combat-tuning-lab .is-hit .duel-avatar { transform: translateY(-5px); }
 .combat-tuning-lab .is-dead .duel-avatar { background: #64748b; }
 .combat-tuning-lab .duel-comparison { font-weight: 600; font-size: 16px; }
-.combat-tuning-lab .duel-outcome {
-    padding: 9px;
-    background: var(--wash);
-    border-left: 3px solid var(--orange);
+
+/* 两图始终在题干下可见。先估计，主动读数或调参后才出现精确值。 */
+@media (scripting: enabled) {
+    .combat-tuning-lab .mode:not(.show-readings) .reading { visibility: hidden; }
+    .combat-tuning-lab .mode:not(.show-readings) :is(.stats, #damage-meters .meter:nth-child(2) strong, [id$="-sample-note"], p.reading) {
+        display: none;
+    }
 }
 
-.combat-tuning-lab .duel-math { padding-block: 4px; }
-.combat-tuning-lab .duel-math[open] { padding-bottom: 14px; }
+.combat-tuning-lab .experiment-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+}
+
+.combat-tuning-lab .experiment-controls .control { flex: 1 1 190px; min-width: 0; margin: 0; }
+.combat-tuning-lab .experiment-actions { margin: 0; flex: 0 1 204px; }
+.combat-tuning-lab .experiment-controls .actions:not(.experiment-actions) { flex: 1 0 100%; margin: 0; }
+.combat-tuning-lab .experiment-controls .sequence { flex-basis: 100%; margin: 0; }
+.combat-tuning-lab .duel-controls .experiment-actions { margin-top: 10px; }
+.combat-tuning-lab #damage-model-value { display: none; }
+.combat-tuning-lab #damage-target { color: var(--blue); font-size: 14px; margin-inline-start: 8px; }
+.combat-tuning-lab .experiment-check {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto;
+    gap: 6px 16px;
+    padding: 10px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+.combat-tuning-lab .experiment-check strong { color: var(--ink); }
+.combat-tuning-lab [id$="-checks"] { grid-column: 1 / -1; }
+.combat-tuning-lab #armor-endpoints { font-size: 13px; margin-block: 8px; }
+.combat-tuning-lab [data-read][aria-pressed="false"],
+.combat-tuning-lab [data-play]:enabled, article button.try-example:enabled {
+    color: white;
+    background: #185eab;
+    border-color: #185eab;
+}
+article button.try-example {
+    margin-block: 12px;
+    border: 1px solid;
+    border-radius: 8px;
+    padding: 9px 14px;
+    min-height: 44px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.combat-tuning-lab .damage-scale, .combat-tuning-lab .damage-ticks {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+}
+.combat-tuning-lab .damage-scale { padding-top: 4px; }
+.combat-tuning-lab .damage-plot {
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    padding: 11px 0 8px;
+}
+.combat-tuning-lab .damage-ticks {
+    flex-direction: column;
+    height: 116px;
+    text-align: right;
+    line-height: 0;
+    padding-right: 6px;
+}
+.combat-tuning-lab .damage-groups {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px 58px);
+}
+.combat-tuning-lab button.damage-group {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.combat-tuning-lab .damage-columns {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 3px;
+    height: 116px;
+    outline: 1px solid transparent;
+}
+.combat-tuning-lab .damage-columns span {
+    width: 32%;
+    max-width: 28px;
+    border-radius: 3px 3px 0 0;
+    background: var(--blue);
+}
+.combat-tuning-lab .damage-columns span + span { background: var(--orange); }
+.combat-tuning-lab .damage-group > span:last-child {
+    display: block;
+    border-top: 1px solid var(--muted);
+    background: var(--paper);
+    line-height: 32px;
+}
+.combat-tuning-lab .damage-group:is(:hover,:focus-visible,[aria-pressed="true"]) > span:last-child {
+    color: var(--blue);
+    background: var(--soft);
+    font-weight: 700;
+    border-color: currentColor;
+}
+.combat-tuning-lab #damage-probe { min-height: 3.1em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.combat-tuning-lab #damage-comparison .legend { margin-top: 5px; }
+
+@container (max-width: 500px) {
+    .combat-tuning-lab .experiment-check { grid-template-columns: 1fr; }
+    .combat-tuning-lab .experiment-actions { flex-basis: 100%; }
+    .combat-tuning-lab #damage-target { display: block; margin: 0; }
+}
 .combat-tuning-lab .armor-duel .stats strong { font-size: 24px; }
 
 @container (min-width: 460px) {
@@ -448,16 +558,12 @@ article > p[id^="exercise-"]:target > strong:first-child {
 }
 
 @container (min-width: 660px) {
-    .combat-tuning-lab .workspace {
-        grid-template-columns: minmax(236px, 34%) minmax(0, 1fr);
-        align-items: start;
-    }
-    .combat-tuning-lab .views { display: contents; }
-    .combat-tuning-lab .player { grid-column: 1 / -1; }
+    .combat-tuning-lab .chart-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .combat-tuning-lab .rotation-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @container (max-width: 380px) {
-    .combat-tuning-lab :is(.controls, .view) { padding-inline: 10px; }
+    .combat-tuning-lab :is(.controls, .view) { padding: 10px; }
     .combat-tuning-lab button { padding-inline: 6px; }
     .combat-tuning-lab .duel-presets > span { flex-basis: 100%; }
     .combat-tuning-lab .duel-hero { padding: 9px 6px; }
@@ -470,4 +576,54 @@ article > p[id^="exercise-"]:target > strong:first-child {
 @media (prefers-reduced-motion: reduce) {
     .combat-tuning-lab .duel-hero :is(.duel-avatar, .meter-fill) { transition: none; }
     .combat-tuning-lab .is-hit .duel-avatar { transform: none; }
+}
+
+/* 试算格的书写顺序按同一档防御连续排列，较窄的屏幕把每档排成一行。 */
+.combat-tuning-lab .estimate-grid {
+    display: grid;
+    grid-template-columns: 52px repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-block: 10px;
+}
+.combat-tuning-lab .estimate-row {
+    display: grid;
+    grid-template-rows: 24px repeat(2, 44px);
+    gap: 6px;
+    align-items: center;
+    text-align: center;
+    font-size: 13px;
+}
+.combat-tuning-lab .estimate-row label { position: relative; min-width: 0; }
+.combat-tuning-lab .estimate-row input {
+    width: 100%;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding-inline: 6px 20px;
+    background: var(--wash);
+    color: var(--ink);
+    font-size: 16px;
+    text-align: center;
+}
+.combat-tuning-lab .estimate-row label span {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 700;
+    pointer-events: none;
+}
+.combat-tuning-lab .estimate-row [aria-invalid="true"] { border-color: var(--fail); }
+.combat-tuning-lab .estimate-row [aria-invalid="true"] + span { color: var(--fail); }
+.combat-tuning-lab .estimate-row [aria-invalid="false"] + span { color: var(--pass); }
+.combat-tuning-lab .estimate-footer {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+}
+@container (max-width: 530px) {
+    .combat-tuning-lab .estimate-grid { grid-template-columns: 1fr; }
+    .combat-tuning-lab .estimate-row { grid-template-columns: 40px repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
 }

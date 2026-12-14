@@ -626,8 +626,9 @@ const chapterScenarios = [
         key: 'chapter1',
         pageName: 'chapter1.html',
         assetSubdir: 'chapter1',
-        figureCount: 29,
-        frameCount: 29,
+        svgCount: 29, // The eight exercises use live lab charts in place of embedded answer SVGs.
+        figureCount: 21,
+        frameCount: 21,
         imageCount: 0,
         firstGraphic: 'iframe',
         noXAxis: new Set(['rotation-and-stat-dps.svg', 'weighted-combat-power.svg']),
@@ -959,7 +960,8 @@ async function verifyChapterScenario(browser, baseUrl, scenario) {
     const svgPage = await browser.newPage({ viewport: { width: 960, height: 680 }, javaScriptEnabled: false });
     const svgDirectory = path.join(repoRoot, 'html', 'assets', 'formula-charts', scenario.assetSubdir);
     const svgNames = fs.readdirSync(svgDirectory).filter((name) => name.endsWith('.svg')).sort();
-    assert(svgNames.length === scenario.figureCount, `${prefix}: expected ${scenario.figureCount} SVG files, received ${svgNames.length}`);
+    const svgCount = scenario.svgCount ?? scenario.figureCount;
+    assert(svgNames.length === svgCount, `${prefix}: expected ${svgCount} SVG files, received ${svgNames.length}`);
     for (const svgName of svgNames) {
         const svgUrl = `${baseUrl}/html/assets/formula-charts/${scenario.assetSubdir}/${svgName}`;
         const result = await inspectStandaloneSvg(svgPage, svgUrl);
