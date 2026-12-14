@@ -922,11 +922,6 @@ blockquote {
     }
 }
 
-/* 脚本关闭时也容纳练习5展开的公式与战斗记录；启用后由消息精确回缩。 */
-.combat-tuning-lab[data-mode="armor"] .curve-tuning-lab__frame {
-    height: 3500px;
-}
-
 @media print {
     .formula-chart {
         width: 100%;
@@ -986,12 +981,6 @@ blockquote {
     height: 1200px;
 }
 
-/* Keep the combat lesson readable without scripts; the embedded lab reports
-   its measured content height when interactive controls are available. */
-.combat-tuning-lab .curve-tuning-lab__frame {
-    height: 1400px;
-}
-
 .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
     height: 990px;
 }
@@ -1047,10 +1036,6 @@ blockquote {
         height: 2300px;
     }
 
-    .combat-tuning-lab .curve-tuning-lab__frame {
-        height: 2350px;
-    }
-
     .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {
         height: 1900px;
     }
@@ -1077,10 +1062,6 @@ blockquote {
 
     .probability-tuning-lab .curve-tuning-lab__frame {
         height: 2300px;
-    }
-
-    .combat-tuning-lab .curve-tuning-lab__frame {
-        height: 2350px;
     }
 
     .curve-tuning-lab[data-mode="enhancement"] .curve-tuning-lab__frame {

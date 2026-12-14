@@ -3,6 +3,7 @@ const path = require('node:path');
 const os = require('node:os');
 const http = require('node:http');
 const {spawnSync} = require('node:child_process');
+const {pathToFileURL} = require('node:url');
 const root = path.resolve(__dirname, '..');
 
 function playwright() {
@@ -27,6 +28,58 @@ function compare(actual, expected, label) {
     } else assert(actual === expected, `${label}: ${actual} != ${expected}`);
 }
 
+async function checkChapter(page, modes) {
+    const state = await page.evaluate(modes => {
+        const chapters = [...document.querySelectorAll('#sidebar .tree-link')].map(a => a.getAttribute('href'))
+            .filter(href => /^chapter\d+\.html$/.test(href));
+        const answers = [...document.querySelectorAll('main > article details')]
+            .filter(d => !d.closest('.combat-tuning-lab') && d.querySelector('summary')?.textContent.trim() === '参考答案');
+        const before = (a, b) => !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+        return {
+            chapters,
+            answers:answers.length, open:answers.filter(a => a.open).length,
+            charts:document.querySelectorAll('main > article .formula-chart').length,
+            labs:document.querySelectorAll('main > article .combat-tuning-lab').length,
+            detached:document.querySelectorAll('.combat-tuning-lab iframe, .combat-tuning-lab .tabs, [href*="combat-tuning-lab.html"]').length,
+            placeholders:/@@(?:NAV|SECTIONS|CONFIG)@@/.test(document.body.innerText),
+            exercises:modes.map((mode, i) => {
+                const anchor = document.getElementById('exercise-' + (i + 1));
+                const lab = document.querySelector('.combat-tuning-lab[data-mode="' + mode + '"]');
+                const controls = document.getElementById(mode);
+                return before(anchor, lab) && lab.contains(controls) && !!controls.querySelector('button') &&
+                    !!controls.querySelector('svg') && before(lab, answers[i]) && !!answers[i].querySelector('.formula-chart') &&
+                    (i === modes.length - 1 || before(answers[i], document.getElementById('exercise-' + (i + 2))));
+            })
+        };
+    }, modes);
+    compare(state.chapters, Array.from({length:17}, (_, i) => 'chapter' + (i + 1) + '.html'), 'book chapters');
+    assert(state.answers === 8 && !state.open && state.charts === 29 && state.labs === 8 && !state.detached &&
+        !state.placeholders && state.exercises.every(Boolean), 'question → inline lab → collapsed answer: ' + JSON.stringify(state));
+}
+
+async function checkEntry(page, entry, chapter, anchor) {
+    await page.goto(entry);
+    const expected = new URL(chapter);
+    await page.waitForURL(u => u.protocol === expected.protocol && u.host === expected.host &&
+        u.pathname === expected.pathname && u.hash === anchor);
+    await page.waitForFunction(anchor => {
+        const question = document.querySelector(anchor);
+        if (!question) return false;
+        const rect = question.getBoundingClientRect();
+        return scrollY > 0 && rect.top >= -1 && rect.top < innerHeight && !!window.CombatLab;
+    }, anchor, {timeout:5000});
+    assert(await page.locator('#sidebar .tree-link[href="chapter17.html"]').count() === 1, entry + ' must preserve the book');
+    assert(!/@@(?:NAV|SECTIONS|CONFIG)@@/.test(await page.locator('body').innerText()), entry + ' unresolved template');
+}
+
+async function chooseExercise(page, chapter, number) {
+    const hash = '#exercise-' + number;
+    await page.locator('main a[href="chapter1.html' + hash + '"]').click();
+    await page.waitForURL(chapter + hash);
+    const box = await page.locator(hash).boundingBox();
+    assert(box && box.y >= -1 && box.y < page.viewportSize().height, 'exercise shortcut must land on question ' + number);
+}
+
 async function main() {
     const server = http.createServer((request, response) => {
         const requested = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname));
@@ -39,15 +92,19 @@ async function main() {
     });
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
     const base = `http://127.0.0.1:${server.address().port}`;
-    const url = base + '/html/assets/formula-charts/chapter1/combat-tuning-lab.html';
+    const url = base + '/html/chapter1.html';
     const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
     const browser = await chromium.launch({headless:true, executablePath:process.env.CHROME_PATH || (fs.existsSync(chrome) ? chrome : undefined)});
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    await page.route('https://**/*', route => route.abort());
     const modes = ['damage','equipment','cooldown','weights','armor','prd','rotation','diagnosis'];
     try {
-        await page.goto(url + '#damage');
+        await page.goto(base + '/html/index.html');
+        await page.locator('#sidebar .tree-link[href="chapter1.html"]').click();
+        await page.waitForURL(url);
+        await checkChapter(page, modes);
         const python = spawnSync('python3', ['-c', `import json\nfrom tools.generate_chapter1_combat_lab import CONFIG,evaluate_mode\ncases=[]\nfor mode,cfg in CONFIG.items():\n choices=[('default',cfg['defaults']),('preset',cfg['preset'])]\n if mode!='rotation':\n  choices += [('min',{c[0]:c[2] for c in cfg['controls']}),('max',{c[0]:c[3] for c in cfg['controls']})]\n else:\n  choices += [('invalid',{'sequence':['S']}),('overflow',{'sequence':['G','F','F','G']})]\n for label,values in choices: cases.append({'mode':mode,'label':label,'values':values,'result':evaluate_mode(mode,values)})\nprint(json.dumps(cases))`], {cwd:root, encoding:'utf8'});
         assert(python.status === 0, python.stderr);
         const cases = JSON.parse(python.stdout);
@@ -59,33 +116,46 @@ async function main() {
         for (const width of [1280, 375, 320]) {
             await page.setViewportSize({width, height:900});
             for (const mode of modes) {
-                await page.goto(url + '#' + mode);
+                const otherExercises = () => page.evaluate(mode => JSON.stringify(Object.entries(CombatLab.state)
+                    .filter(([key]) => key !== mode)), mode);
+                const previous = await otherExercises();
                 await page.locator(`[data-preset="${mode}"]`).click();
                 assert((await page.locator(`#${mode}-status`).textContent()).startsWith(mode === 'armor' ? '原题条件通过' : '双重通过'), mode + ' preset');
                 await page.locator(`[data-step="${mode}"]`).click();
                 assert(await page.locator(`#${mode}-history li`).count() === 1, mode + ' first step');
                 await page.locator(`[data-play="${mode}"]`).click();
-                await page.locator(`#${mode} .history`).evaluate(element => element.open = true);
-                if (mode === 'armor') await page.locator('#armor-math').evaluate(element => element.open = true);
+                await page.locator(`#${mode} .history summary`).click();
+                if (mode === 'armor') {
+                    await page.locator('#armor-math summary').click();
+                    // The disclosure can still have its previous desktop viewBox until the resize observer fires.
+                    await page.waitForFunction(() => {
+                        const svg = document.getElementById('armor-reduction-chart');
+                        return Math.abs(svg.viewBox.baseVal.width - svg.getBoundingClientRect().width) < 1;
+                    }, null, {timeout:3000});
+                }
+                assert(previous === await otherExercises(), `${mode} must not change the other seven exercises`);
                 const geometry = await page.evaluate(mode => {
                     const section = document.getElementById(mode);
+                    const lab = section.closest('.combat-tuning-lab');
                     return {
                         width:innerWidth, scroll:document.documentElement.scrollWidth,
-                        height:document.querySelector('.lab').getBoundingClientRect().height,
+                        height:lab.getBoundingClientRect().height,
+                        overflow:lab.scrollWidth > lab.clientWidth + 1 || lab.scrollHeight > lab.clientHeight + 1,
                         small:[...section.querySelectorAll('button,input,select')].filter(e => e.getBoundingClientRect().height < 44).length,
                         font:Math.min(...[...section.querySelectorAll('svg text')].filter(e => e.getBoundingClientRect().width > 0).map(e => parseFloat(getComputedStyle(e).fontSize) * e.getScreenCTM().a)),
                         history:section.querySelector('.history ol').clientHeight,
                         meters:section.querySelectorAll('[role="progressbar"]').length
                     };
                 }, mode);
-                assert(geometry.scroll <= width, `${mode}/${width} horizontal overflow: ${JSON.stringify(geometry)}`);
+                assert(!geometry.overflow && geometry.scroll <= width, `${mode}/${width} inline overflow: ${JSON.stringify(geometry)}`);
                 assert(geometry.height < (mode === 'armor' ? 3500 : 2350), `${mode}/${width} too tall: ${JSON.stringify(geometry)}`);
                 assert(geometry.small === 0 && geometry.font >= 11 && geometry.history <= 170 && geometry.meters === 2, `${mode}/${width} readability: ${JSON.stringify(geometry)}`);
-                if (['rotation','diagnosis','equipment','armor'].includes(mode) && [320,375,1280].includes(width)) await page.screenshot({path:`/tmp/chapter1-lab-${mode}-${width}.png`, fullPage:true});
+                if (['rotation','diagnosis','equipment','armor'].includes(mode)) await page.locator('#' + mode).screenshot({path:`/tmp/chapter1-lab-${mode}-${width}.png`});
+                await page.locator(`#${mode} .history summary`).click();
+                if (mode === 'armor') await page.locator('#armor-math summary').click();
             }
         }
 
-        await page.goto(url + '#damage');
         await page.locator('[data-preset="damage"]').click();
         await page.locator('#damage-floor').focus();
         await page.keyboard.press('ArrowLeft');
@@ -95,7 +165,9 @@ async function main() {
         assert((await page.locator('#damage-player-guard').getAttribute('class')).includes('fail'), '8% damage hit count fails');
         assert(await page.locator('#damage-history li').textContent() === '尚无记录', 'parameter change must reset');
 
-        await page.goto(url + '#armor');
+        await page.locator('[data-step="damage"]').click();
+        const firstRecord = await page.locator('#damage-history li').textContent();
+        assert(firstRecord !== '尚无记录', 'damage replay starts in chapter');
         const setArmor = async (key, value) => page.locator('#armor-' + key).evaluate((element, next) => {
             element.value = next;
             element.dispatchEvent(new Event('input', {bubbles:true}));
@@ -160,7 +232,13 @@ async function main() {
         duel = await duelSnapshot();
         assert(duel.time === 0 && await page.locator('#armor-defense').inputValue() === '300', 'restart preserves the selected defense');
 
-        await page.goto(url + '#rotation');
+        assert(await page.locator('#damage-floor').inputValue() === '8' &&
+            await page.locator('#damage-history li').textContent() === firstRecord, 'duel changes must preserve the first exercise');
+        assert(page.url() === url && page.context().pages().length === 1, 'playback should not leave the chapter or open a tab');
+        await chooseExercise(page, url, 1);
+        await chooseExercise(page, url, 5);
+        assert(await page.locator('#damage-floor').inputValue() === '8' &&
+            await page.locator('#armor-defense').inputValue() === '300', 'question shortcuts must retain the current attempts');
         await page.locator('[data-clear]').click();
         await page.locator('[data-action="S"]').click();
         assert((await page.locator('#rotation-error').textContent()).includes('需要3资源'), 'illegal action reason');
@@ -171,7 +249,6 @@ async function main() {
         const replay = await page.evaluate(() => CombatLab.state.rotation.journey);
         assert(replay.time === 10 && replay.resource === 0 && replay.total === 1800 && replay.records.length === 8, 'closed repeatable cycle replay');
 
-        await page.goto(url + '#prd');
         await page.locator('[data-preset="prd"]').click();
         const prd = await page.evaluate(() => {
             const s = CombatLab.state.prd, j = s.journey;
@@ -192,7 +269,6 @@ async function main() {
             return {same:JSON.stringify(a)===JSON.stringify(b),different:JSON.stringify(a)!==JSON.stringify(c),a:forced.totalA,b:forced.totalB};
         });
         assert(random.same && random.different && random.a === 1200 && random.b === 2000, 'seed and shared random comparison');
-        await page.goto(url + '#equipment');
         await page.locator('[data-preset="equipment"]').click();
         const status = await page.locator('#equipment-status').textContent();
         await page.locator('[data-play="equipment"]').click();
@@ -200,27 +276,30 @@ async function main() {
         assert(await page.locator('#equipment-status').textContent() === status, 'sample cannot change theory acceptance');
         assert(await page.locator('#equipment-history li').textContent() === '尚无记录', 'new sample clears playback');
 
-        const nojs = await browser.newContext({javaScriptEnabled:false, viewport:{width:320,height:900}});
+        const nojs = await browser.newContext({javaScriptEnabled:false});
         const staticPage = await nojs.newPage();
-        for (const mode of modes) {
-            await staticPage.goto(url + '#' + mode);
-            assert(await staticPage.locator('#' + mode).isVisible(), mode + ' no-script mode');
-            assert(await staticPage.locator(`#${mode} button`).first().isDisabled(), mode + ' no-script button');
-            assert((await staticPage.locator(`#${mode}-primary`).textContent()).length > 0, mode + ' no-script value');
-            const geometry = await staticPage.evaluate(mode => {
-                const svg=document.querySelector('#'+mode+' svg'),box=svg.viewBox.baseVal;
-                const texts=[...svg.querySelectorAll('text')];
-                return {overflow:document.documentElement.scrollWidth > innerWidth,
-                    font:Math.min(...texts.map(e => parseFloat(getComputedStyle(e).fontSize)*e.getScreenCTM().a)),
-                    clipped:texts.filter(e=>{const b=e.getBBox();return b.x<-.5||b.y<-.5||b.x+b.width>box.width+.5||b.y+b.height>box.height+.5;}).map(e=>e.textContent)};
-            },mode);
-            assert(!geometry.overflow && geometry.font >= 11 && geometry.clipped.length===0, mode + ' no-script readability: ' + JSON.stringify(geometry));
+        await staticPage.route('https://**/*', route => route.abort());
+        await staticPage.goto(url + '#exercise-5');
+        await checkChapter(staticPage, modes);
+        await chooseExercise(staticPage, url, 7);
+        for (const width of [1280, 375, 320]) {
+            await staticPage.setViewportSize({width, height:900});
+            for (const mode of modes) {
+                assert(await staticPage.locator('#' + mode).isVisible(), mode + ' no-script mode');
+                assert(await staticPage.locator(`#${mode} button`).first().isDisabled(), mode + ' no-script button');
+                assert((await staticPage.locator(`#${mode}-primary`).textContent()).length > 0, mode + ' no-script value');
+                const geometry = await staticPage.evaluate(mode => {
+                    const svg=document.querySelector('#'+mode+' svg'),box=svg.viewBox.baseVal;
+                    const texts=[...svg.querySelectorAll('text')];
+                    return {overflow:document.documentElement.scrollWidth > innerWidth,
+                        font:Math.min(...texts.map(e => parseFloat(getComputedStyle(e).fontSize)*e.getScreenCTM().a)),
+                        clipped:texts.filter(e=>{const b=e.getBBox();return b.x<-.5||b.y<-.5||b.x+b.width>box.width+.5||b.y+b.height>box.height+.5;}).map(e=>e.textContent)};
+                },mode);
+                assert(!geometry.overflow && geometry.font >= 11 && geometry.clipped.length===0, mode + '/' + width + ' no-script readability: ' + JSON.stringify(geometry));
+            }
         }
-        await staticPage.locator('[href="#armor"]').click();
-        assert(await staticPage.locator('#armor').isVisible(), 'no-script navigation');
         await nojs.close();
 
-        await page.goto(url+'#diagnosis');
         await page.locator('[data-reset="diagnosis"]').click();
         await page.locator('[data-step="diagnosis"]').click(); // t=0, initial skill spends 30.
         await page.locator('[data-step="diagnosis"]').click(); // t=1.
@@ -232,40 +311,41 @@ async function main() {
         await page.locator('[data-play="diagnosis"]').click();
         assert((await page.locator('#diagnosis-history li').last().textContent()).includes('死亡，不再等待'),'death stops waiting interpretation');
 
-        if (process.env.CHAPTER1_LAB_SKIP_EMBEDDED !== '1') {
-            for (const js of [true,false]) for (const width of [1280,375,320]) {
-                const context = await browser.newContext({javaScriptEnabled:js,viewport:{width,height:900}});
-                const p = await context.newPage();
-                await p.route('https://**/*', route => route.abort());
-                await p.goto(base + '/html/chapter1.html');
-                const frames = p.locator('.combat-tuning-lab iframe');
-                assert(await frames.count() === 8, 'eight embedded labs');
-                for (let i=0;i<8;i++) { await frames.nth(i).scrollIntoViewIfNeeded(); await frames.nth(i).contentFrame().locator('.lab').waitFor(); }
-                if (js) {
-                    const armor = p.locator('.combat-tuning-lab[data-mode="armor"] iframe').contentFrame();
-                    await armor.locator('#armor-defense').evaluate(element => { element.value = 500; element.dispatchEvent(new Event('input', {bubbles:true})); });
-                    await armor.locator('[data-play="armor"]').click();
-                    await armor.locator('#armor-math').evaluate(element => element.open = true);
-                    await armor.locator('#armor .history').evaluate(element => element.open = true);
-                    await p.waitForTimeout(200);
-                }
-                const geometry = await p.evaluate(() => [...document.querySelectorAll('.combat-tuning-lab iframe')].map(frame => {
-                    const doc=frame.contentDocument,win=frame.contentWindow,style=win.getComputedStyle(doc.body);
-                    const mode=doc.getElementById(win.location.hash.slice(1));
-                    return {mode:mode.id,height:frame.clientHeight,content:doc.querySelector('.lab').getBoundingClientRect().height+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom),
-                        width:doc.documentElement.clientWidth,scroll:doc.documentElement.scrollWidth,
-                        font:Math.min(...[...mode.querySelectorAll('svg text')].filter(e=>e.getBoundingClientRect().width>0).map(e=>parseFloat(win.getComputedStyle(e).fontSize)*e.getScreenCTM().a))};
-                }));
-                for (const g of geometry) {
-                    assert(g.height+2 >= g.content && g.scroll <= g.width && g.font >= 11, `${width}/${js} embedded clipping/font ${JSON.stringify(g)}`);
-                    if (js) assert(g.height <= Math.max(620,g.content)+20, `${width} iframe excess space ${JSON.stringify(g)}`);
-                }
-                assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), width + ' chapter overflow');
-                await context.close();
-            }
+        // A learner can review the matching answer directly below a completed exercise.
+        const answers = page.locator('main > article details').filter({has:page.locator('summary', {hasText:/^参考答案$/})});
+        await answers.nth(4).locator('summary').click();
+        const chart = answers.nth(4).locator('.formula-chart iframe');
+        await chart.scrollIntoViewIfNeeded();
+        await chart.contentFrame().locator('svg').waitFor();
+        assert(await page.locator('#armor-defense').inputValue() === '300', 'answer must not reset duel controls');
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'open answer should fit mobile width');
+        await answers.nth(4).locator('summary').click();
+
+        // Old bookmarks and the previously exposed template must land back in the full book.
+        await page.setViewportSize({width:1280, height:900});
+        const oldLab = 'assets/formula-charts/chapter1/combat-tuning-lab.html';
+        const template = 'tools/chapter1_combat_lab_template.html';
+        const file = relative => pathToFileURL(path.join(root, relative)).href;
+        for (const address of [relative => base + '/' + relative, file]) {
+            const chapter = address('html/chapter1.html');
+            await checkEntry(page, address(template), chapter, '#_3');
+            await chooseExercise(page, chapter, 5);
+            await checkEntry(page, address(template) + '#armor', chapter, '#exercise-5');
+            await checkEntry(page, address(oldLab) + '#armor', chapter, '#exercise-5');
+            await checkEntry(page, address('html/' + oldLab) + '?v=eb51a96#armor', chapter, '#exercise-5');
+            await checkChapter(page, modes);
+            await page.locator('[data-defense="500"]').click();
+            await page.locator('[data-play="armor"]').click();
+            const result = await duelSnapshot();
+            assert(result.theory.ttk === 13 && result.done && result.time === 5, chapter + ' duel should run inline after redirect');
+            await page.locator('#sidebar .tree-link[href="chapter2.html"]').click();
+            await page.waitForURL(address('html/chapter2.html'));
+            await page.locator('#sidebar .tree-link[href="chapter1.html"]').click();
+            await page.waitForURL(chapter);
+            await checkChapter(page, modes);
         }
         assert(errors.length === 0, errors.join('\n'));
-        console.log(`Chapter 1 combat lab: ${cases.length} Python/JS cases, eight tasks, two-hero armor duel, theoretical/actual kill time, playback pause/reset, keyboard, seeds, PRD reset, rotation replay, 320/375/1280 and no-script checks passed. ` + (process.env.CHAPTER1_LAB_SKIP_EMBEDDED === '1' ? 'Embedded explicitly skipped.' : 'Embedded passed.'));
+        console.log(`Chapter 1: ${cases.length} Python/JS cases, eight inline exercises with independent state, duel timing and replay, keyboard, seeds, PRD reset, rotation, 320/375/1280, static charts, 17-chapter navigation and file/HTTP redirects passed.`);
     } finally {
         await browser.close();
         await new Promise(resolve => server.close(resolve));

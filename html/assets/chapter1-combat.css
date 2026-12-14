@@ -1,0 +1,473 @@
+/* 章内跳转保留全书导航，直接落在题干开头。 */
+.chapter-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 22px;
+    margin: 0 0 1rem;
+    font-size: 15px;
+}
+
+.chapter-jumps a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--formula-chart-accent-text);
+    text-underline-offset: 4px;
+}
+
+.chapter-jumps.exercise-jumps {
+    container-type: inline-size;
+    gap: 0 12px;
+    padding-block: 4px;
+    border-block: 1px solid var(--border-color);
+}
+
+.chapter-jumps.exercise-jumps a {
+    flex-basis: calc(25% - 9px);
+    font-variant-numeric: tabular-nums;
+}
+
+/* 从书签直接到某道题时，窄屏上仍可返回全书目录，或跳到另一题。 */
+.chapter-location { display: none; }
+
+@media (max-width: 768px) {
+    html { scroll-padding-top: 52px; }
+    .content { padding-top: 54px; }
+    .chapter-jumps.chapter-overview {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 10;
+        justify-content: space-between;
+        gap: 4px;
+        margin: 0;
+        padding-inline: 16px;
+        font-size: 14px;
+        background: var(--bg-color);
+        border-bottom: 1px solid var(--border-color);
+    }
+    .chapter-location { display: inline; color: var(--primary-color); font-weight: 600; }
+}
+
+@container (max-width: 500px) {
+    .chapter-jumps.exercise-jumps a { flex-basis: calc(50% - 6px); }
+}
+
+article > p[id^="exercise-"] {
+    margin-top: 2.25rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--border-color);
+    scroll-margin-top: 16px;
+}
+
+article > h3 + p[id^="exercise-"] {
+    margin-top: 1rem;
+    padding-top: 0;
+    border: 0;
+}
+
+article > p[id^="exercise-"] > strong:first-child {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--primary-color);
+    font-size: 18px;
+}
+
+article > p[id^="exercise-"]:target > strong:first-child {
+    color: var(--formula-chart-accent-text);
+}
+
+/* 习题使用正文的行宽，侧栏展开时也按可用空间排版。 */
+.combat-tuning-lab {
+    --ink: var(--primary-color, #203451);
+    --muted: #50627a;
+    --blue: #185eab;
+    --teal: #08776e;
+    --orange: #995009;
+    --line: #d9e3ef;
+    --paper: var(--bg-color, #fff);
+    --wash: #f4f7fb;
+    --soft: #edf5ff;
+    --warm: #fff3ec;
+    --track: #e1e9f2;
+    --fail: #a13528;
+    --pass: #07624b;
+    --pass-bg: #e6f6ef;
+    --fail-bg: #fff0ed;
+    --action: #1863bc;
+    --opponent: #b75531;
+    --focus: #8058d0;
+    container-type: inline-size;
+    margin: 1.25rem 0 1.5rem;
+    color: var(--ink);
+    font-size: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+    .combat-tuning-lab {
+        color-scheme: dark;
+        --muted: #b7c7d9;
+        --blue: #8dc1ff;
+        --teal: #6dd6c6;
+        --orange: #ffbd77;
+        --line: #41536a;
+        --paper: #202833;
+        --wash: #283443;
+        --soft: #243d5e;
+        --warm: #422e29;
+        --track: #455363;
+        --fail: #ffb7a9;
+        --pass: #8fe4c6;
+        --pass-bg: #193b34;
+        --fail-bg: #462a2b;
+        --opponent: #bf5b36;
+        --focus: #caadff;
+    }
+}
+
+.combat-tuning-lab :is(h4, h5, p) {
+    margin: 0;
+    color: inherit;
+}
+
+.combat-tuning-lab h4 {
+    margin-bottom: 5px;
+    font-size: 18px;
+    line-height: 1.45;
+}
+
+.combat-tuning-lab h5 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.combat-tuning-lab .task {
+    margin-bottom: 12px;
+    color: var(--blue);
+}
+
+.combat-tuning-lab :is(.workspace, .views, .meters, .duel-control-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.combat-tuning-lab :is(.controls, .view) {
+    min-width: 0;
+    padding: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.combat-tuning-lab :is(.controls, .duel-controls) {
+    border-top: 3px solid var(--blue);
+}
+
+.combat-tuning-lab :is(.player, .duel-arena) {
+    border-top: 3px solid var(--teal);
+}
+
+.combat-tuning-lab .formula {
+    margin-bottom: 10px;
+    padding: 8px 10px;
+    font-size: 13px;
+    background: var(--wash);
+    border-radius: 6px;
+}
+
+.combat-tuning-lab .control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+    align-items: baseline;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.combat-tuning-lab .control label {
+    font-weight: 600;
+}
+
+.combat-tuning-lab .control output {
+    color: var(--blue);
+    font-variant-numeric: tabular-nums;
+}
+
+.combat-tuning-lab .control :is(input, select) {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    accent-color: var(--blue);
+}
+
+.combat-tuning-lab .control select {
+    margin: 5px 0;
+    padding: 6px;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.combat-tuning-lab button {
+    min-height: 44px;
+    min-width: 0;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--blue);
+    background: var(--soft);
+    cursor: pointer;
+}
+
+.combat-tuning-lab button:enabled:hover {
+    border-color: var(--blue);
+}
+
+.combat-tuning-lab :is(button, input, select, summary):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.combat-tuning-lab button:disabled {
+    color: var(--muted);
+    background: var(--wash);
+    cursor: default;
+}
+
+.combat-tuning-lab :is(.actions, .stats, .duel-fighters, .duel-playback) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.combat-tuning-lab .player-actions [data-sample] {
+    grid-column: 1 / -1;
+}
+
+.combat-tuning-lab .stats {
+    margin: 4px 0 8px;
+}
+
+.combat-tuning-lab .stats span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.combat-tuning-lab .stats strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 21px;
+    font-variant-numeric: tabular-nums;
+}
+
+.combat-tuning-lab .chart {
+    display: block;
+    width: 100%;
+    height: 198px;
+}
+
+/* 静态图基于 300 宽的视口，脚本会按实际容器宽度重排刻度。 */
+.combat-tuning-lab .chart text {
+    font-size: 16px;
+    fill: var(--muted);
+}
+
+.combat-tuning-lab .chart .axis { stroke: var(--muted); }
+.combat-tuning-lab .chart .grid { stroke: var(--line); }
+.combat-tuning-lab .series { fill: none; stroke-width: 2.5; }
+.combat-tuning-lab .series-0 { stroke: var(--blue); }
+.combat-tuning-lab .series-1 { stroke: var(--orange); stroke-dasharray: 6 4; }
+.combat-tuning-lab .series-2 { stroke: var(--teal); stroke-dasharray: 3 3; }
+.combat-tuning-lab .legend-0 { color: var(--blue); }
+.combat-tuning-lab .legend-1 { color: var(--orange); }
+.combat-tuning-lab .legend-2 { color: var(--teal); }
+
+.combat-tuning-lab :is(.legend, .note, .history) {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.combat-tuning-lab .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+}
+
+.combat-tuning-lab .guard {
+    padding: 7px 9px;
+    margin-top: 6px;
+    font-size: 13px;
+    border-radius: 6px;
+}
+
+.combat-tuning-lab .guard.pass { color: var(--pass); background: var(--pass-bg); }
+.combat-tuning-lab .guard.fail { color: var(--fail); background: var(--fail-bg); }
+.combat-tuning-lab .guard.pass::before { content: "✓ "; font-weight: 700; }
+.combat-tuning-lab .guard.fail::before { content: "× "; font-weight: 700; }
+.combat-tuning-lab .error { color: var(--fail); }
+.combat-tuning-lab .error:empty { display: none; }
+.combat-tuning-lab .status { margin-top: 8px; font-size: 13px; font-weight: 600; }
+.combat-tuning-lab .sequence { margin: 8px 0; font-size: 13px; }
+.combat-tuning-lab .journey { margin: 8px 0 10px; }
+.combat-tuning-lab .meters { gap: 7px; }
+
+.combat-tuning-lab .meter-label {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.combat-tuning-lab .meter-track {
+    margin-top: 3px;
+    height: 9px;
+    border-radius: 5px;
+    overflow: hidden;
+    background: var(--track);
+}
+
+.combat-tuning-lab .meter-fill { height: 100%; background: var(--blue); }
+.combat-tuning-lab .meter:nth-child(2) .meter-fill { background: var(--teal); }
+.combat-tuning-lab #equipment .meter:nth-child(2) .meter-fill { background: var(--orange); }
+
+.combat-tuning-lab summary {
+    padding: 10px 0;
+    min-height: 44px;
+    color: var(--blue);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.combat-tuning-lab .history ol {
+    margin: 0;
+    padding-left: 26px;
+    max-height: 170px;
+    overflow-y: auto;
+}
+
+.combat-tuning-lab .history li {
+    margin: 0;
+    padding: 3px 0;
+}
+
+.combat-tuning-lab .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* 护甲题两条血条并列，屏幕变窄时按钮换行，保持两位英雄对齐。 */
+.combat-tuning-lab .armor-duel > .view { margin-top: 12px; }
+.combat-tuning-lab .duel-control-grid { gap: 0 24px; }
+.combat-tuning-lab .duel-presets {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+.combat-tuning-lab :is(.duel-presets button[aria-pressed="true"], #armor-animate):enabled {
+    background: var(--action);
+    color: #fff;
+}
+
+.combat-tuning-lab .duel-hero {
+    padding: 12px;
+    background: var(--soft);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.combat-tuning-lab .duel-hero.opponent { background: var(--warm); }
+.combat-tuning-lab .duel-hero p { font-size: 13px; margin: 7px 0; }
+.combat-tuning-lab .duel-hero .meter-track { height: 13px; }
+.combat-tuning-lab .duel-hero .meter-fill { transition: width 0.25s ease; }
+.combat-tuning-lab .duel-hero .meter-label strong { margin-left: auto; }
+.combat-tuning-lab .duel-hit { color: var(--fail); font-weight: 600; }
+
+.combat-tuning-lab .duel-avatar {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 10px auto;
+    border-radius: 50%;
+    background: var(--action);
+    color: #fff;
+    font-weight: 700;
+    font-size: 24px;
+    transition: transform 0.2s;
+}
+
+.combat-tuning-lab .opponent :is(.duel-avatar, .meter-fill) { background: var(--opponent); }
+.combat-tuning-lab .is-hit .duel-avatar { transform: translateY(-5px); }
+.combat-tuning-lab .is-dead .duel-avatar { background: #64748b; }
+.combat-tuning-lab .duel-comparison { font-weight: 600; font-size: 16px; }
+.combat-tuning-lab .duel-outcome {
+    padding: 9px;
+    background: var(--wash);
+    border-left: 3px solid var(--orange);
+}
+
+.combat-tuning-lab .duel-math { padding-block: 4px; }
+.combat-tuning-lab .duel-math[open] { padding-bottom: 14px; }
+.combat-tuning-lab .armor-duel .stats strong { font-size: 24px; }
+
+@container (min-width: 460px) {
+    .combat-tuning-lab .duel-control-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .combat-tuning-lab .duel-playback { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .combat-tuning-lab .player-actions:has([data-sample]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .combat-tuning-lab .player-actions [data-sample] { grid-column: auto; }
+}
+
+@container (max-width: 480px) {
+    .combat-tuning-lab .duel-hero .meter-label {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        text-align: left;
+    }
+}
+
+@container (min-width: 660px) {
+    .combat-tuning-lab .workspace {
+        grid-template-columns: minmax(236px, 34%) minmax(0, 1fr);
+        align-items: start;
+    }
+    .combat-tuning-lab .views { display: contents; }
+    .combat-tuning-lab .player { grid-column: 1 / -1; }
+}
+
+@container (max-width: 380px) {
+    .combat-tuning-lab :is(.controls, .view) { padding-inline: 10px; }
+    .combat-tuning-lab button { padding-inline: 6px; }
+    .combat-tuning-lab .duel-presets > span { flex-basis: 100%; }
+    .combat-tuning-lab .duel-hero { padding: 9px 6px; }
+    .combat-tuning-lab .duel-hero :is(p, .meter-label) { font-size: 12px; }
+    .combat-tuning-lab .duel-avatar { width: 46px; height: 46px; font-size: 21px; }
+    .combat-tuning-lab .duel-comparison { font-size: 14px; }
+    .combat-tuning-lab .meter-label strong { margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .combat-tuning-lab .duel-hero :is(.duel-avatar, .meter-fill) { transition: none; }
+    .combat-tuning-lab .is-hit .duel-avatar { transform: none; }
+}

@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <base href="./">
     <title>第1章：战斗数值系统</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/highlight.css">
+    <link rel="stylesheet" href="assets/chapter1-combat.css">
     <script src="assets/script.js" defer></script>
+    <script src="assets/chapter1-combat.js" defer></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
         window.MathJax = {
@@ -183,6 +184,7 @@
         <main class="content">
             <article>
 <h1 id="1">第1章：战斗数值系统</h1>
+<nav class="chapter-jumps chapter-overview" aria-label="阅读导航"><a href="index.html">全书目录</a><span class="chapter-location">第 1 章</span><a href="chapter1.html#_3">本章 8 道互动练习 ↓</a></nav>
 <p>战斗系统是游戏的核心玩法载体，而战斗数值则是这个系统的灵魂。从最简单的&quot;石头剪刀布&quot;到复杂的MMORPG战斗，背后都有一套精密的数学模型在支撑。本章将深入探讨战斗数值系统的设计原理，从基础伤害公式到概率机制，从属性体系到技能平衡，帮助你建立完整的战斗数值设计方法论。</p>
 <p>建议按“读懂公式和坐标 → 预测结果 → 调参数或安排动作 → 体验一场战斗 → 对照折叠答案”的顺序学习。图中的教学参数会写清楚，实验室同时检查数值目标和玩家等待、伤害或资源条件；单场幸运结果不代表长期设计合格。新增调参范围属于教学挑战，不是通用的游戏平衡标准。</p>
 <h2 id="_1">学习目标</h2>
@@ -734,17 +736,43 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 <li>DPS计算：$\text{DPS} = \frac{\text{TotalDamage}}{\text{Time}}$</li>
 </ul>
 <h2 id="_3">练习题</h2>
+<p>先读题，在题目下方调参数、看回放，再展开参考答案对照图解。</p>
+<nav class="chapter-jumps exercise-jumps" aria-label="跳到本章习题">
+<a href="chapter1.html#exercise-1">1 伤害对比</a>
+<a href="chapter1.html#exercise-2">2 暴击期望</a>
+<a href="chapter1.html#exercise-3">3 技能冷却</a>
+<a href="chapter1.html#exercise-4">4 属性权重</a>
+<a href="chapter1.html#exercise-5">5 护甲对决</a>
+<a href="chapter1.html#exercise-6">6 伪随机</a>
+<a href="chapter1.html#exercise-7">7 技能循环</a>
+<a href="chapter1.html#exercise-8">8 平衡诊断</a>
+</nav>
 <h3 id="_4">基础题（帮助熟悉材料）</h3>
-<p><strong>题目1：伤害公式对比</strong>
+<p id="exercise-1"><strong>题目1：伤害公式对比</strong>
 给定攻击力1000，分别计算在带10%最低伤害保护的减法模型和乘法模型下，防御力为0、500、1000、2000时的伤害值。两种模型在高防御时分别会发生什么？如果要判断战斗是否过慢，还需要哪些条件？</p>
 
 <!-- combat-lab:damage -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="damage">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" title="第一章互动练习 · 1 伤害与击杀" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="damage" data-config="{&quot;name&quot;:&quot;1 伤害与击杀&quot;,&quot;controls&quot;:[[&quot;model&quot;,&quot;使用的伤害模型&quot;,0,1,1,&quot;&quot;],[&quot;floor&quot;,&quot;最低伤害比例&quot;,5,20,1,&quot;%&quot;]],&quot;defaults&quot;:{&quot;model&quot;:0,&quot;floor&quot;:10},&quot;preset&quot;:{&quot;model&quot;:0,&quot;floor&quot;:10}}">
+<section class="mode" id="damage" aria-labelledby="damage-heading">
+<h4 id="damage-heading">伤害大于零，还要看打几次才能赢</h4><p class="task"><strong>本题目标：</strong>教学挑战：ATK=1000，对手DEF=2000、HP=1000。把每击伤害调到80–120，并在12次命中内击败。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">最低伤害减法：max(ATK−DEF, ATK×保底比例)；乘法：ATK×100/(100+DEF)</p><div class="control"><label for="damage-model">使用的伤害模型</label><output id="damage-model-value" for="damage-model">最低伤害减法</output><select disabled id="damage-model"><option value="0">最低伤害减法</option><option value="1">乘法防御</option></select></div><div class="control"><label for="damage-floor">最低伤害比例</label><output id="damage-floor-value" for="damage-floor">10 %</output><input disabled id="damage-floor" type="range" min="5" max="20" step="1" value="10"></div>
+<div class="actions"><button disabled data-preset="damage">查看可行方案</button><button disabled data-reset="damage">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>每击伤害</span><strong id="damage-primary">100.00</strong></div><div><span>理论击杀次数</span><strong id="damage-secondary">10 次</strong></div></div>
+<svg id="damage-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="每击伤害随敌人防御 DEF变化">
+<text x="3" y="19">每击伤害</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,34.00 48.17,35.16 49.35,36.32 50.52,37.48 51.70,38.64 52.88,39.80 54.05,40.96 55.23,42.12 56.40,43.28 57.58,44.44 58.75,45.60 59.92,46.76 61.10,47.92 62.27,49.08 63.45,50.24 64.62,51.40 65.80,52.56 66.97,53.72 68.15,54.88 69.33,56.04 70.50,57.20 71.67,58.36 72.85,59.52 74.03,60.68 75.20,61.84 76.38,63.00 77.55,64.16 78.72,65.32 79.90,66.48 81.08,67.64 82.25,68.80 83.42,69.96 84.60,71.12 85.78,72.28 86.95,73.44 88.12,74.60 89.30,75.76 90.47,76.92 91.65,78.08 92.83,79.24 94.00,80.40 95.17,81.56 96.35,82.72 97.53,83.88 98.70,85.04 99.88,86.20 101.05,87.36 102.22,88.52 103.40,89.68 104.58,90.84 105.75,92.00 106.92,93.16 108.10,94.32 109.28,95.48 110.45,96.64 111.62,97.80 112.80,98.96 113.97,100.12 115.15,101.28 116.33,102.44 117.50,103.60 118.67,104.76 119.85,105.92 121.03,107.08 122.20,108.24 123.38,109.40 124.55,110.56 125.72,111.72 126.90,112.88 128.07,114.04 129.25,115.20 130.43,116.36 131.60,117.52 132.78,118.68 133.95,119.84 135.12,121.00 136.30,122.16 137.47,123.32 138.65,124.48 139.82,125.64 141.00,126.80 142.18,127.96 143.35,129.12 144.53,130.28 145.70,131.44 146.88,132.60 148.05,133.76 149.22,134.92 150.40,136.08 151.57,137.24 152.75,138.40 153.93,138.40 155.10,138.40 156.28,138.40 157.45,138.40 158.62,138.40 159.80,138.40 160.97,138.40 162.15,138.40 163.32,138.40 164.50,138.40 165.68,138.40 166.85,138.40 168.03,138.40 169.20,138.40 170.38,138.40 171.55,138.40 172.72,138.40 173.90,138.40 175.07,138.40 176.25,138.40 177.43,138.40 178.60,138.40 179.78,138.40 180.95,138.40 182.12,138.40 183.30,138.40 184.47,138.40 185.65,138.40 186.82,138.40 188.00,138.40 189.18,138.40 190.35,138.40 191.53,138.40 192.70,138.40 193.88,138.40 195.05,138.40 196.22,138.40 197.40,138.40 198.57,138.40 199.75,138.40 200.93,138.40 202.10,138.40 203.28,138.40 204.45,138.40 205.62,138.40 206.80,138.40 207.97,138.40 209.15,138.40 210.32,138.40 211.50,138.40 212.68,138.40 213.85,138.40 215.03,138.40 216.20,138.40 217.38,138.40 218.55,138.40 219.72,138.40 220.90,138.40 222.07,138.40 223.25,138.40 224.43,138.40 225.60,138.40 226.78,138.40 227.95,138.40 229.12,138.40 230.30,138.40 231.47,138.40 232.65,138.40 233.82,138.40 235.00,138.40 236.18,138.40 237.35,138.40 238.53,138.40 239.70,138.40 240.88,138.40 242.05,138.40 243.22,138.40 244.40,138.40 245.57,138.40 246.75,138.40 247.93,138.40 249.10,138.40 250.28,138.40 251.45,138.40 252.62,138.40 253.80,138.40 254.97,138.40 256.15,138.40 257.32,138.40 258.50,138.40 259.68,138.40 260.85,138.40 262.02,138.40 263.20,138.40 264.38,138.40 265.55,138.40 266.73,138.40 267.90,138.40 269.07,138.40 270.25,138.40 271.43,138.40 272.60,138.40 273.77,138.40 274.95,138.40 276.12,138.40 277.30,138.40 278.48,138.40 279.65,138.40 280.82,138.40 282.00,138.40" fill="none"/><polyline class="series series-1" points="47.00,34.00 48.17,44.55 49.35,53.33 50.52,60.77 51.70,67.14 52.88,72.67 54.05,77.50 55.23,81.76 56.40,85.56 57.58,88.95 58.75,92.00 59.92,94.76 61.10,97.27 62.27,99.57 63.45,101.67 64.62,103.60 65.80,105.38 66.97,107.04 68.15,108.57 69.33,110.00 70.50,111.33 71.67,112.58 72.85,113.75 74.03,114.85 75.20,115.88 76.38,116.86 77.55,117.78 78.72,118.65 79.90,119.47 81.08,120.26 82.25,121.00 83.42,121.71 84.60,122.38 85.78,123.02 86.95,123.64 88.12,124.22 89.30,124.78 90.47,125.32 91.65,125.83 92.83,126.33 94.00,126.80 95.17,127.25 96.35,127.69 97.53,128.11 98.70,128.52 99.88,128.91 101.05,129.29 102.22,129.65 103.40,130.00 104.58,130.34 105.75,130.67 106.92,130.98 108.10,131.29 109.28,131.59 110.45,131.88 111.62,132.15 112.80,132.42 113.97,132.69 115.15,132.94 116.33,133.19 117.50,133.43 118.67,133.66 119.85,133.89 121.03,134.11 122.20,134.32 123.38,134.53 124.55,134.74 125.72,134.94 126.90,135.13 128.07,135.32 129.25,135.50 130.43,135.68 131.60,135.85 132.78,136.02 133.95,136.19 135.12,136.35 136.30,136.51 137.47,136.67 138.65,136.82 139.82,136.97 141.00,137.11 142.18,137.25 143.35,137.39 144.53,137.53 145.70,137.66 146.88,137.79 148.05,137.92 149.22,138.04 150.40,138.16 151.57,138.28 152.75,138.40 153.93,138.51 155.10,138.63 156.28,138.74 157.45,138.85 158.62,138.95 159.80,139.06 160.97,139.16 162.15,139.26 163.32,139.36 164.50,139.45 165.68,139.55 166.85,139.64 168.03,139.73 169.20,139.82 170.38,139.91 171.55,140.00 172.72,140.09 173.90,140.17 175.07,140.25 176.25,140.33 177.43,140.41 178.60,140.49 179.78,140.57 180.95,140.65 182.12,140.72 183.30,140.79 184.47,140.87 185.65,140.94 186.82,141.01 188.00,141.08 189.18,141.15 190.35,141.21 191.53,141.28 192.70,141.34 193.88,141.41 195.05,141.47 196.22,141.53 197.40,141.59 198.57,141.65 199.75,141.71 200.93,141.77 202.10,141.83 203.28,141.89 204.45,141.94 205.62,142.00 206.80,142.05 207.97,142.11 209.15,142.16 210.32,142.21 211.50,142.27 212.68,142.32 213.85,142.37 215.03,142.42 216.20,142.47 217.38,142.52 218.55,142.56 219.72,142.61 220.90,142.66 222.07,142.70 223.25,142.75 224.43,142.80 225.60,142.84 226.78,142.88 227.95,142.93 229.12,142.97 230.30,143.01 231.47,143.05 232.65,143.10 233.82,143.14 235.00,143.18 236.18,143.22 237.35,143.26 238.53,143.29 239.70,143.33 240.88,143.37 242.05,143.41 243.22,143.45 244.40,143.48 245.57,143.52 246.75,143.56 247.93,143.59 249.10,143.63 250.28,143.66 251.45,143.70 252.62,143.73 253.80,143.76 254.97,143.80 256.15,143.83 257.32,143.86 258.50,143.89 259.68,143.93 260.85,143.96 262.02,143.99 263.20,144.02 264.38,144.05 265.55,144.08 266.73,144.11 267.90,144.14 269.07,144.17 270.25,144.20 271.43,144.23 272.60,144.26 273.77,144.29 274.95,144.31 276.12,144.34 277.30,144.37 278.48,144.40 279.65,144.42 280.82,144.45 282.00,144.48" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">500</text><text x="42" y="39.00" text-anchor="end">1000</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">2000</text><text x="282" y="193" text-anchor="end">敌人防御 DEF</text></svg><div id="damage-legend" class="legend"><span class="legend-0">━━ 最低伤害减法</span><span class="legend-1">┄┄ 乘法防御</span></div><p id="damage-comparison" class="note">原题四档防御的每击伤害：<br>DEF 0：减法 1000.00 / 乘法 1000.00<br>DEF 500：减法 500.00 / 乘法 166.67<br>DEF 1000：减法 100.00 / 乘法 90.91<br>DEF 2000：减法 100.00 / 乘法 47.62</p>
+<p id="damage-design-guard" class="guard pass">数值目标：通过</p>
+<p id="damage-player-guard" class="guard pass">玩家要求：通过</p>
+<p id="damage-status" class="status">双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="damage-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="damage-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="damage">前进一步</button><button disabled data-play="damage">体验完整过程</button></div>
+<p id="damage-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="damage-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">固定每秒命中一次，首次命中在第1秒。中间伤害不取整；击杀次数向上取整。原题四档防御的两模型结果在图中同时保留。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="damage-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:damage -->
 
 <p><em>提示：考虑加法模型需要设置最小伤害。</em></p>
@@ -776,7 +804,7 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </figure>
 </details>
 
-<p><strong>题目2：暴击期望值</strong>
+<p id="exercise-2"><strong>题目2：暴击期望值</strong>
 角色基础攻击力为1000，有两种装备选择：</p>
 <ul>
 <li>装备A：+200攻击力</li>
@@ -785,12 +813,27 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 <p>哪种装备提供更高的期望伤害？</p>
 
 <!-- combat-lab:equipment -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="equipment">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" title="第一章互动练习 · 2 装备与暴击" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="equipment" data-config="{&quot;name&quot;:&quot;2 装备与暴击&quot;,&quot;controls&quot;:[[&quot;attack&quot;,&quot;装备A增加攻击&quot;,0,400,10,&quot;点&quot;],[&quot;crit&quot;,&quot;装备B增加暴击率&quot;,0,40,1,&quot;个百分点&quot;]],&quot;defaults&quot;:{&quot;attack&quot;:200,&quot;crit&quot;:20},&quot;preset&quot;:{&quot;attack&quot;:200,&quot;crit&quot;:30}}">
+<section class="mode" id="equipment" aria-labelledby="equipment-heading">
+<h4 id="equipment-heading">均值更高，不代表每一场都打得更多</h4><p class="task"><strong>本题目标：</strong>教学挑战：让装备B的期望伤害≥A且≤1800；B在3击内至少暴击一次的概率≥90%。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">E_A=(1000+攻击加成)×1.3；E_B=1000×(1+0.3+暴击加成)；3击至少一暴=1−(1−p)³</p><div class="control"><label for="equipment-attack">装备A增加攻击</label><output id="equipment-attack-value" for="equipment-attack">200 点</output><input disabled id="equipment-attack" type="range" min="0" max="400" step="10" value="200"></div><div class="control"><label for="equipment-crit">装备B增加暴击率</label><output id="equipment-crit-value" for="equipment-crit">20 个百分点</output><input disabled id="equipment-crit" type="range" min="0" max="40" step="1" value="20"></div>
+<div class="actions"><button disabled data-preset="equipment">查看可行方案</button><button disabled data-reset="equipment">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>装备A期望伤害</span><strong id="equipment-primary">1560</strong></div><div><span>装备B期望伤害</span><strong id="equipment-secondary">1500</strong></div></div>
+<svg id="equipment-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="理论累计伤害随命中次数变化">
+<text x="3" y="19">理论累计伤害</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 70.50,138.40 94.00,126.80 117.50,115.20 141.00,103.60 164.50,92.00 188.00,80.40 211.50,68.80 235.00,57.20 258.50,45.60 282.00,34.00" fill="none"/><polyline class="series series-1" points="47.00,150.00 70.50,138.85 94.00,127.69 117.50,116.54 141.00,105.38 164.50,94.23 188.00,83.08 211.50,71.92 235.00,60.77 258.50,49.62 282.00,38.46" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">7800</text><text x="42" y="39.00" text-anchor="end">1.6万</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">10</text><text x="282" y="193" text-anchor="end">命中次数</text></svg><div id="equipment-legend" class="legend"><span class="legend-0">━━ 装备A理论期望</span><span class="legend-1">┄┄ 装备B理论期望</span></div>
+<p id="equipment-design-guard" class="guard fail">数值目标：尚未通过</p>
+<p id="equipment-player-guard" class="guard fail">玩家要求：尚未通过</p>
+<p id="equipment-status" class="status">尚未双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="equipment-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="equipment-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="equipment">前进一步</button><button disabled data-play="equipment">体验完整过程</button><button disabled data-sample="equipment">换一个样本</button></div>
+<p id="equipment-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="equipment-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">原题基础暴击30%、暴击总倍率2。暴击加成单位是百分点。A/B的10击使用相同随机数作公平对照，单场结果不用于理论验收。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="equipment-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:equipment -->
 
 <p><em>提示：使用期望伤害公式计算。</em></p>
@@ -812,7 +855,7 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </figure>
 </details>
 
-<p><strong>题目3：技能CD与DPS</strong>
+<p id="exercise-3"><strong>题目3：技能CD与DPS</strong>
 角色基础每击伤害100，普攻间隔1秒。某技能基础CD为10秒，伤害系数500%，角色有30% CD缩减。假设技能不挤占普攻、资源充足、没有其他伤害加成，计算：</p>
 <ol>
 <li>实际CD是多少？</li>
@@ -820,12 +863,27 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </ol>
 
 <!-- combat-lab:cooldown -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="cooldown">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" title="第一章互动练习 · 3 冷却与DPS" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="cooldown" data-config="{&quot;name&quot;:&quot;3 冷却与DPS&quot;,&quot;controls&quot;:[[&quot;cdr&quot;,&quot;冷却缩减&quot;,0,60,1,&quot;%&quot;]],&quot;defaults&quot;:{&quot;cdr&quot;:30},&quot;preset&quot;:{&quot;cdr&quot;:30}}">
+<section class="mode" id="cooldown" aria-labelledby="cooldown-heading">
+<h4 id="cooldown-heading">持续输出与开场多打一发，要分开看</h4><p class="task"><strong>本题目标：</strong>教学挑战：技能持续DPS达到70–90，相邻两次技能的等待不超过7秒。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">CD=10×(1−CDR)；技能持续DPS=500/CD；总持续DPS=100+500/CD</p><div class="control"><label for="cooldown-cdr">冷却缩减</label><output id="cooldown-cdr-value" for="cooldown-cdr">30 %</output><input disabled id="cooldown-cdr" type="range" min="0" max="60" step="1" value="30"></div>
+<div class="actions"><button disabled data-preset="cooldown">查看可行方案</button><button disabled data-reset="cooldown">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>技能持续DPS</span><strong id="cooldown-primary">71.43</strong></div><div><span>两次技能间隔</span><strong id="cooldown-secondary">7.00 秒</strong></div></div>
+<svg id="cooldown-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="累计伤害随时间 / 秒变化">
+<text x="3" y="19">累计伤害</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 47.00,150.00 47.00,137.35 54.83,137.35 54.83,135.24 62.67,135.24 62.67,133.13 70.50,133.13 70.50,131.02 78.33,131.02 78.33,128.91 86.17,128.91 86.17,126.80 94.00,126.80 94.00,124.69 101.83,124.69 101.83,112.04 109.67,112.04 109.67,109.93 117.50,109.93 117.50,107.82 125.33,107.82 125.33,105.71 133.17,105.71 133.17,103.60 141.00,103.60 141.00,101.49 148.83,101.49 148.83,99.38 156.67,99.38 156.67,86.73 164.50,86.73 164.50,84.62 172.33,84.62 172.33,82.51 180.17,82.51 180.17,80.40 188.00,80.40 188.00,78.29 195.83,78.29 195.83,76.18 203.67,76.18 203.67,74.07 211.50,74.07 211.50,61.42 219.33,61.42 219.33,59.31 227.17,59.31 227.17,57.20 235.00,57.20 235.00,55.09 242.83,55.09 242.83,52.98 250.67,52.98 250.67,50.87 258.50,50.87 258.50,48.76 266.33,48.76 266.33,36.11 274.17,36.11 274.17,34.00 282.00,34.00 282.00,34.00" fill="none"/><polyline class="series series-1" points="47.00,150.00 282.00,41.53" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">2750</text><text x="42" y="39.00" text-anchor="end">5500</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">30</text><text x="282" y="193" text-anchor="end">时间 / 秒</text></svg><div id="cooldown-legend" class="legend"><span class="legend-0">━━ 实际累计（含首发）</span><span class="legend-1">┄┄ 持续DPS×时间</span></div>
+<p id="cooldown-design-guard" class="guard pass">数值目标：通过</p>
+<p id="cooldown-player-guard" class="guard pass">玩家要求：通过</p>
+<p id="cooldown-status" class="status">双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="cooldown-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="cooldown-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="cooldown">前进一步</button><button disabled data-play="cooldown">体验完整过程</button></div>
+<p id="cooldown-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="cooldown-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">每击100、普攻间隔1秒；技能500伤害，不占普攻且资源充足。回放[0,30)秒，t=0同时普攻和放技能，t=30不再攻击。首发爆发使窗口DPS不同于持续DPS。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="cooldown-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:cooldown -->
 
 <p><em>提示：技能DPS = 技能伤害 / 实际CD</em></p>
@@ -850,7 +908,7 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </figure>
 </details>
 
-<p><strong>题目4：属性权重计算</strong>
+<p id="exercise-4"><strong>题目4：属性权重计算</strong>
 某角色当前属性：ATK=1000，暴击率=30%，暴击总倍率=2。假设命中和攻击间隔不变。
 计算增加以下属性对DPS的提升：</p>
 <ul>
@@ -859,12 +917,27 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </ul>
 
 <!-- combat-lab:weights -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="weights">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" title="第一章互动练习 · 4 属性预算" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="weights" data-config="{&quot;name&quot;:&quot;4 属性预算&quot;,&quot;controls&quot;:[[&quot;attack_points&quot;,&quot;分配给攻击的预算&quot;,0,100,10,&quot;点&quot;]],&quot;defaults&quot;:{&quot;attack_points&quot;:100},&quot;preset&quot;:{&quot;attack_points&quot;:100}}">
+<section class="mode" id="weights" aria-labelledby="weights-heading">
+<h4 id="weights-heading">同样100点预算，分给攻击还是暴击</h4><p class="task"><strong>本题目标：</strong>教学挑战：相对原期望1300提升至少9.5%；不暴击时也要打出至少1090伤害。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">攻击=1000+x；暴击率=30%+(100−x)×0.1个百分点；期望=攻击×(1+暴击率)</p><div class="control"><label for="weights-attack_points">分配给攻击的预算</label><output id="weights-attack_points-value" for="weights-attack_points">100 点</output><input disabled id="weights-attack_points" type="range" min="0" max="100" step="10" value="100"></div>
+<div class="actions"><button disabled data-preset="weights">查看可行方案</button><button disabled data-reset="weights">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>期望提升</span><strong id="weights-primary">10.00%</strong></div><div><span>不暴击伤害</span><strong id="weights-secondary">1100</strong></div></div>
+<svg id="weights-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="单击期望伤害随分给攻击的预算变化">
+<text x="3" y="19">单击期望伤害</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,36.43 70.50,36.12 94.00,35.82 117.50,35.53 141.00,35.27 164.50,35.01 188.00,34.78 211.50,34.56 235.00,34.36 258.50,34.17 282.00,34.00" fill="none"/><polyline class="series series-1" points="47.00,44.55 282.00,44.55" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">715</text><text x="42" y="39.00" text-anchor="end">1430</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">100</text><text x="282" y="193" text-anchor="end">分给攻击的预算</text></svg><div id="weights-legend" class="legend"><span class="legend-0">━━ 分配后的期望</span><span class="legend-1">┄┄ 原值1300</span></div>
+<p id="weights-design-guard" class="guard pass">数值目标：通过</p>
+<p id="weights-player-guard" class="guard pass">玩家要求：通过</p>
+<p id="weights-status" class="status">双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="weights-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="weights-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="weights">前进一步</button><button disabled data-play="weights">体验完整过程</button><button disabled data-sample="weights">换一个样本</button></div>
+<p id="weights-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="weights-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">每点预算换1攻击或0.1个百分点暴击，总预算固定100。本题成本是教学假设，不是所有游戏的通用属性价值；总暴击倍率固定2。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="weights-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:weights -->
 
 <p><em>提示：分别计算提升前后的期望伤害。</em></p>
@@ -888,7 +961,7 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 </details>
 
 <h3 id="_5">挑战题（深度思考与实践）</h3>
-<p><strong>题目5：设计伤害公式</strong>
+<p id="exercise-5"><strong>题目5：设计伤害公式</strong>
 为一款MOBA游戏设计伤害公式，要求：</p>
 <ol>
 <li>在常规正护甲50–500区间内，减伤率保持20%–80%</li>
@@ -903,12 +976,45 @@ DPS = 1650% / 10s = 165%武器伤害/秒
 <p>这一体验用于理解公式的战斗效果；本题是否合格仍按上面三项数学条件判断，不要求我方获胜，也不另设击杀次数上限。</p>
 
 <!-- combat-lab:armor -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="armor">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" title="第一章互动练习 · 5 护甲曲线与英雄对决" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>使用题目5的参考公式，观察对方护甲提高后，理论击败时间与实际对决结果怎样变化。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="armor" data-config="{&quot;name&quot;:&quot;5 护甲曲线与英雄对决&quot;,&quot;controls&quot;:[[&quot;k&quot;,&quot;护甲曲线常数 K&quot;,50,300,5,&quot;点&quot;],[&quot;defense&quot;,&quot;对方英雄护甲&quot;,-100,500,10,&quot;点&quot;]],&quot;defaults&quot;:{&quot;k&quot;:150,&quot;defense&quot;:100},&quot;preset&quot;:{&quot;k&quot;:150,&quot;defense&quot;:100}}">
+<section class="mode armor-duel" id="armor" aria-labelledby="armor-heading">
+<h4 id="armor-heading">对方防御提高，我还能在倒下前击败他吗？</h4>
+<p class="task">练习5 · 使用参考答案的防御模型，把护甲变化变成一场双英雄对决。</p>
+<div class="duel-controls view"><div class="duel-control-grid"><div class="control"><label for="armor-k">护甲曲线常数 K</label><output id="armor-k-value" for="armor-k">150 点</output><input disabled id="armor-k" type="range" min="50" max="300" step="5" value="150"></div><div class="control"><label for="armor-defense">对方英雄护甲</label><output id="armor-defense-value" for="armor-defense">100 点</output><input disabled id="armor-defense" type="range" min="-100" max="500" step="10" value="100"></div></div>
+<p class="note">先保持 K=150，把对方护甲从100调到300、500；再改K，观察同样护甲在不同设计下能挡多少伤害。K同时作用于双方。</p>
+<div class="duel-presets"><span>对方护甲：</span><button disabled data-defense="100">100 · 原来</button><button disabled data-defense="300">300 · 提高</button><button disabled data-defense="500">500 · 更高</button></div></div>
+<div class="view duel-arena"><h5>两位玩家的英雄，使用同一套战斗规则</h5>
+<p class="note">双方均为生命3000、攻击1000、每秒1次攻击；首次在第1秒同时命中。无暴击、闪避、技能或回血。</p>
+<div class="duel-fighters">
+<div class="duel-hero" id="armor-player"><h5>我的英雄</h5><div class="duel-avatar" aria-hidden="true">我</div><p>护甲 <strong>100</strong> · 固定</p><div id="armor-player-health"><div class="meter"><div class="meter-label"><span>剩余生命</span><strong>3000 / 3000</strong></div><div class="meter-track" role="progressbar" aria-label="剩余生命" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="3000"><div class="meter-fill" style="width:100%"></div></div></div></div><p id="armor-player-hit" class="duel-hit">等待交锋</p></div>
+<div class="duel-hero opponent" id="armor-opponent"><h5>对方英雄</h5><div class="duel-avatar" aria-hidden="true">敌</div><p>护甲 <strong id="armor-opponent-defense">100</strong> · 可调</p><div id="armor-opponent-health"><div class="meter"><div class="meter-label"><span>剩余生命</span><strong>3000 / 3000</strong></div><div class="meter-track" role="progressbar" aria-label="剩余生命" aria-valuemin="0" aria-valuemax="3000" aria-valuenow="3000"><div class="meter-fill" style="width:100%"></div></div></div></div><p id="armor-opponent-hit" class="duel-hit">等待交锋</p></div>
+</div>
+<p id="armor-journey" class="journey" aria-live="polite">第0秒，双方生命均为3000。启用脚本后可播放对决。</p>
+<div class="duel-playback"><button disabled id="armor-animate">播放对决</button><button disabled data-step="armor">前进1秒</button><button disabled data-play="armor">直接看结果</button><button disabled id="armor-restart">重新对决</button></div>
+<p id="armor-sample-note" class="note">每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。</p>
+<details class="history"><summary>逐秒战斗记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></div>
+<div class="view duel-results"><h5>防御提高，究竟多撑了多久？</h5>
+<p id="armor-comparison" class="duel-comparison">对方护甲100时，我需要5秒；当前护甲100，仍需5秒。</p>
+<div class="stats"><div><span>我击败对方 · 理论所需</span><strong id="armor-primary">5 秒</strong></div><div><span>对方击败我 · 理论所需</span><strong id="armor-secondary">5 秒</strong></div></div>
+<p id="armor-outcome" class="duel-outcome">预计第5秒双方同时倒下，平局。</p>
+<p id="armor-damage-explanation" class="note">K=150、对方护甲100 → 减伤40% → 我的每击伤害600 → 3000÷600=5次，即5秒。</p>
+<svg id="armor-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="理论击败时间 / 秒随对方护甲 A变化">
+<text x="3" y="19">理论击败时间 / 秒</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,123.23 86.56,123.23 86.56,114.31 106.14,114.31 106.14,105.38 125.72,105.38 125.72,96.46 145.31,96.46 145.31,87.54 164.89,87.54 164.89,78.62 184.47,78.62 184.47,69.69 204.06,69.69 204.06,60.77 223.64,60.77 223.64,51.85 243.22,51.85 243.22,42.92 262.81,42.92 262.81,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">6.5</text><text x="42" y="39.00" text-anchor="end">13</text><text x="47.00" y="170" text-anchor="start">-100</text><text x="282.00" y="170" text-anchor="end">500</text><text x="282" y="193" text-anchor="end">对方护甲 A</text></svg><div id="armor-legend" class="legend">━━ 我能持续攻击时，需要的时间</div>
+<p class="note">图里的时间假设我能一直攻击。真实对决中，自己先倒下就无法完成击败。台阶表示必须打完整次数，不能打半次。</p></div>
+<details id="armor-math" class="view duel-math"><summary>对照原题与参考答案：这条曲线怎样才算合格？</summary>
+<p class="formula">公式35 · 护甲减伤 ：R=A/(K+|A|)<br>每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉×1秒。</p>
+<svg id="armor-reduction-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="减伤 / %（负数为易伤）随护甲 A变化">
+<text x="3" y="19">减伤 / %（负数为易伤）</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 50.92,147.58 54.83,144.96 58.75,142.09 62.67,138.95 66.58,135.50 70.50,131.68 74.42,127.44 78.33,122.71 82.25,117.38 86.17,111.33 90.08,105.29 94.00,99.96 97.92,95.22 101.83,90.98 105.75,87.17 109.67,83.71 113.58,80.58 117.50,77.71 121.42,75.08 125.33,72.67 129.25,70.44 133.17,68.37 137.08,66.45 141.00,64.67 144.92,63.00 148.83,61.44 152.75,59.98 156.67,58.61 160.58,57.31 164.50,56.10 168.42,54.94 172.33,53.86 176.25,52.82 180.17,51.85 184.08,50.92 188.00,50.03 191.92,49.19 195.83,48.39 199.75,47.62 203.67,46.89 207.58,46.19 211.50,45.52 215.42,44.88 219.33,44.26 223.25,43.67 227.17,43.10 231.08,42.55 235.00,42.03 238.92,41.52 242.83,41.03 246.75,40.56 250.67,40.11 254.58,39.67 258.50,39.24 262.42,38.83 266.33,38.44 270.25,38.05 274.17,37.68 278.08,37.32 282.00,36.97" fill="none"/><polyline class="series series-1" points="105.75,92.00 282.00,92.00" fill="none"/><polyline class="series series-2" points="105.75,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">-40</text><text x="42" y="97.00" text-anchor="end">20</text><text x="42" y="39.00" text-anchor="end">80</text><text x="47.00" y="170" text-anchor="start">-100</text><text x="282.00" y="170" text-anchor="end">500</text><text x="282" y="193" text-anchor="end">护甲 A</text></svg><div id="armor-reduction-legend" class="legend"></div>
+<p id="armor-design-guard" class="guard pass">正护甲50–500的减伤在20%–80%内。</p>
+<p class="note">K&gt;0时，该公式支持负护甲易伤；零点减伤为0，左右斜率均为1/K。</p>
+<p class="note">原题只要求曲线条件，125≤K≤200都正确。对决用于观察体验，胜负和击败时间不额外计分。</p>
+</details><p id="armor-status" class="status">原题条件通过：K=150符合125≤K≤200。对决结果不影响本题判断。</p>
+<div class="actions"><button disabled data-preset="armor">载入参考答案 K=150</button><button disabled data-reset="armor">恢复初始对决</button></div>
+<p class="note assumptions">双方HP3000、ATK1000，我方护甲固定100，对方护甲可调；两人每秒同时命中一次，首次在第1秒，无暴击、闪避、技能或回血。K对双方共用。理论击败时间假设能一直攻击；实际有人倒下就停止，同秒互杀为平局。原题验收只看曲线条件，不额外限制击杀次数。 修改参数会重新开始对决。</p></section>
+<p id="armor-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:armor -->
 
 <p><em>提示：可以参考英雄联盟的护甲公式，考虑分段函数。</em></p>
@@ -953,7 +1059,7 @@ $$\text{DamageReduction} = \begin{cases}
 <p>调整K会同时改变双方的减伤和掉血速度。公式合格与对决胜负是两个问题：<strong>125≤K≤200都符合题目的数学要求，包括K=125</strong>；不能因为某一场我方落败或击杀较慢就判公式不合格。若游戏另有战斗时长目标，应先把目标明确写进题设，再增加验收条件。</p>
 </details>
 
-<p><strong>题目6：概率系统优化</strong>
+<p id="exercise-6"><strong>题目6：概率系统优化</strong>
 游戏中有一个30%触发率的被动技能，玩家抱怨&quot;经常10次都不触发&quot;。请设计一个伪随机系统，要求：</p>
 <ol>
 <li>长期期望仍是30%</li>
@@ -962,12 +1068,27 @@ $$\text{DamageReduction} = \begin{cases}
 </ol>
 
 <!-- combat-lab:prd -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="prd">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" title="第一章互动练习 · 6 PRD与重置" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="prd" data-config="{&quot;name&quot;:&quot;6 PRD与重置&quot;,&quot;controls&quot;:[[&quot;c&quot;,&quot;首次触发概率 C&quot;,5,20,0.01,&quot;%&quot;],[&quot;rate&quot;,&quot;每秒尝试次数&quot;,0.5,2,0.1,&quot;次/秒&quot;]],&quot;defaults&quot;:{&quot;c&quot;:11.89,&quot;rate&quot;:1},&quot;preset&quot;:{&quot;c&quot;:11.89,&quot;rate&quot;:1.6}}">
+<section class="mode" id="prd" aria-labelledby="prd-heading">
+<h4 id="prd-heading">保留30%长期触发率，限制连续失败</h4><p class="task"><strong>本题目标：</strong>教学挑战：长期触发率29.9%–30.1%，最多连续失败7次；最坏等待不超过5秒。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">前7次 h(n)=min(nC,1)，第8次100%；长期触发率=1/E[X]，成功后回到第1次</p><div class="control"><label for="prd-c">首次触发概率 C</label><output id="prd-c-value" for="prd-c">11.89 %</output><input disabled id="prd-c" type="range" min="5" max="20" step="0.01" value="11.89"></div><div class="control"><label for="prd-rate">每秒尝试次数</label><output id="prd-rate-value" for="prd-rate">1 次/秒</output><input disabled id="prd-rate" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+<div class="actions"><button disabled data-preset="prd">查看可行方案</button><button disabled data-reset="prd">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>长期触发率</span><strong id="prd-primary">29.995%</strong></div><div><span>最坏等待</span><strong id="prd-secondary">8.00 秒</strong></div></div>
+<svg id="prd-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="累计首次触发 / %随本轮尝试次数变化">
+<text x="3" y="19">累计首次触发 / %</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 76.38,136.21 105.75,111.90 135.12,84.11 164.50,60.28 193.88,44.66 223.25,37.05 252.62,34.51 282.00,34.00" fill="none"/><polyline class="series series-1" points="47.00,150.00 76.38,115.20 105.75,90.84 135.12,73.79 164.50,61.85 193.88,53.50 223.25,47.65 252.62,43.55 282.00,40.69" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">50</text><text x="42" y="39.00" text-anchor="end">100</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">8</text><text x="282" y="193" text-anchor="end">本轮尝试次数</text></svg><div id="prd-legend" class="legend"><span class="legend-0">━━ 当前PRD＋第8次保底</span><span class="legend-1">┄┄ 独立30%（无保底）</span></div>
+<p id="prd-design-guard" class="guard pass">数值目标：通过</p>
+<p id="prd-player-guard" class="guard fail">玩家要求：尚未通过</p>
+<p id="prd-status" class="status">尚未双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="prd-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="prd-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="prd">前进一步</button><button disabled data-play="prd">体验完整过程</button><button disabled data-sample="prd">换一个样本</button></div>
+<p id="prd-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="prd-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">C是首次概率。精确C约11.89351008%，界面11.89%有取整误差。独立30%作为累计触发概率对照；每次尝试时间为1÷每秒尝试次数。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="prd-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:prd -->
 
 <p><em>提示：使用PRD算法，需要计算初始概率C。</em></p>
@@ -1002,7 +1123,7 @@ $$\text{DamageReduction} = \begin{cases}
 </figure>
 </details>
 
-<p><strong>题目7：战斗节奏设计</strong>
+<p id="exercise-7"><strong>题目7：战斗节奏设计</strong>
 用以下三个技能安排循环，所有伤害系数都相对于同一个基础伤害：</p>
 <ul>
 <li>生成技能G：占用2秒，开始时进入4秒CD，结束时造成200%伤害并生成3资源。</li>
@@ -1019,12 +1140,29 @@ $$\text{DamageReduction} = \begin{cases}
 <p>给出具体的技能序列和时间轴。</p>
 
 <!-- combat-lab:rotation -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="rotation">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" title="第一章互动练习 · 7 编排技能循环" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="rotation" data-config="{&quot;name&quot;:&quot;7 编排技能循环&quot;,&quot;controls&quot;:[],&quot;defaults&quot;:{&quot;sequence&quot;:[]},&quot;preset&quot;:{&quot;sequence&quot;:[&quot;G&quot;,&quot;S&quot;,&quot;F&quot;,&quot;G&quot;,&quot;F&quot;,&quot;S&quot;,&quot;F&quot;,&quot;F&quot;]}}">
+<section class="mode" id="rotation" aria-labelledby="rotation-heading">
+<h4 id="rotation-heading">把10秒排满，但别透支资源或冷却</h4><p class="task"><strong>本题目标：</strong>教学挑战：10秒内至少1800%伤害，结束资源为0；所有动作合法，下一轮也能按同样次序重复。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">G：2秒/200%/+3资源/CD4秒；S：1秒/500%/−3资源/CD5秒；F：1秒/100%/无CD</p><div class="actions rotation-actions"><button disabled data-action="G">G 生成 · 2秒</button><button disabled data-action="S">S 消耗 · 1秒</button><button disabled data-action="F">F 填充 · 1秒</button><button disabled data-action="W">W 等待 · 1秒</button></div>
+<p id="rotation-sequence" class="sequence">尚未编排动作</p><p id="rotation-error" class="error" role="alert"></p>
+<div class="actions"><button disabled data-undo>撤回一步</button><button disabled data-clear>清空编排</button></div>
+<div class="actions"><button disabled data-preset="rotation">查看可行方案</button><button disabled data-reset="rotation">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>已排总时长</span><strong id="rotation-primary">0 秒</strong></div><div><span>已排伤害</span><strong id="rotation-secondary">0%</strong></div></div>
+<svg id="rotation-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="资源 / 点随时间 / 秒变化">
+<text x="3" y="19">资源 / 点</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 282.00,150.00" fill="none"/><polyline class="series series-1" points="47.00,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">2.5</text><text x="42" y="39.00" text-anchor="end">5</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">10</text><text x="282" y="193" text-anchor="end">时间 / 秒</text></svg><div id="rotation-legend" class="legend"><span class="legend-0">━━ 已编排的资源变化</span><span class="legend-1">┄┄ 资源上限5</span></div>
+<p id="rotation-design-guard" class="guard fail">数值目标：尚未通过</p>
+<p id="rotation-player-guard" class="guard fail">玩家要求：尚未通过</p>
+<p id="rotation-status" class="status">尚未双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="rotation-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="rotation-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="rotation">前进一步</button><button disabled data-play="rotation">体验完整过程</button></div>
+<p id="rotation-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="rotation-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">初始资源0、上限5。CD从动作开始计；S开始扣资源，G结束产资源，所有伤害在动作结束结算。等待W占1秒。最优性仅针对这组固定规则。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="rotation-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:rotation -->
 
 <p><em>提示：考虑技能CD和资源生成/消耗的平衡。</em></p>
@@ -1103,7 +1241,7 @@ $$\text{DamageReduction} = \begin{cases}
 </figure>
 </details>
 
-<p><strong>题目8：平衡性问题诊断</strong>
+<p id="exercise-8"><strong>题目8：平衡性问题诊断</strong>
 某游戏中战士职业胜率只有42%，数据显示：</p>
 <ul>
 <li>平均输出伤害：其他职业的85%</li>
@@ -1114,12 +1252,27 @@ $$\text{DamageReduction} = \begin{cases}
 <p>请分析问题所在并提出3个具体的数值调整方案。</p>
 
 <!-- combat-lab:diagnosis -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="diagnosis">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" title="第一章互动练习 · 8 诊断战斗瓶颈" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+<div class="combat-tuning-lab" data-mode="diagnosis" data-config="{&quot;name&quot;:&quot;8 诊断战斗瓶颈&quot;,&quot;controls&quot;:[[&quot;cdr&quot;,&quot;技能CD降低&quot;,0,30,1,&quot;%&quot;],[&quot;regen&quot;,&quot;资源回复提高&quot;,0,60,5,&quot;%&quot;],[&quot;skill&quot;,&quot;技能伤害提高&quot;,0,30,1,&quot;%&quot;]],&quot;defaults&quot;:{&quot;cdr&quot;:0,&quot;regen&quot;:0,&quot;skill&quot;:0},&quot;preset&quot;:{&quot;cdr&quot;:20,&quot;regen&quot;:30,&quot;skill&quot;:0}}">
+<section class="mode" id="diagnosis" aria-labelledby="diagnosis-heading">
+<h4 id="diagnosis-heading">冷却变短了，为什么技能仍然放不出来</h4><p class="task"><strong>本题目标：</strong>教学挑战：持续DPS调到95–105，持续两次技能间隔不超过12秒。先只改CD，再试资源回复。</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">间隔=max(CD,30/回资源速度)；持续DPS=50+技能伤害/间隔</p><div class="control"><label for="diagnosis-cdr">技能CD降低</label><output id="diagnosis-cdr-value" for="diagnosis-cdr">0 %</output><input disabled id="diagnosis-cdr" type="range" min="0" max="30" step="1" value="0"></div><div class="control"><label for="diagnosis-regen">资源回复提高</label><output id="diagnosis-regen-value" for="diagnosis-regen">0 %</output><input disabled id="diagnosis-regen" type="range" min="0" max="60" step="5" value="0"></div><div class="control"><label for="diagnosis-skill">技能伤害提高</label><output id="diagnosis-skill-value" for="diagnosis-skill">0 %</output><input disabled id="diagnosis-skill" type="range" min="0" max="30" step="1" value="0"></div>
+<div class="actions"><button disabled data-preset="diagnosis">查看可行方案</button><button disabled data-reset="diagnosis">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
+<div class="stats"><div><span>持续DPS</span><strong id="diagnosis-primary">85.00</strong></div><div><span>持续技能间隔</span><strong id="diagnosis-secondary">14.29 秒</strong></div></div>
+<svg id="diagnosis-chart" class="chart" viewBox="0 0 300 198" role="img" aria-label="实际累计伤害随时间 / 秒（14秒死亡）变化">
+<text x="3" y="19">实际累计伤害</text><line class="axis" x1="47" y1="34" x2="47" y2="150"/><line class="axis" x1="47" y1="150" x2="282" y2="150"/>
+<polyline class="series series-0" points="47.00,150.00 47.00,150.00 47.00,96.83 63.79,96.83 63.79,92.00 80.57,92.00 80.57,87.17 97.36,87.17 97.36,82.33 114.14,82.33 114.14,77.50 130.93,77.50 130.93,72.67 147.71,72.67 147.71,67.83 164.50,67.83 164.50,63.00 181.29,63.00 181.29,58.17 198.07,58.17 198.07,53.33 214.86,53.33 214.86,48.50 231.64,48.50 231.64,43.67 248.43,43.67 248.43,38.83 265.21,38.83 265.21,34.00 282.00,34.00 282.00,34.00" fill="none"/><polyline class="series series-1" points="47.00,150.00 47.00,150.00 47.00,96.83 63.79,96.83 63.79,92.00 80.57,92.00 80.57,87.17 97.36,87.17 97.36,82.33 114.14,82.33 114.14,77.50 130.93,77.50 130.93,72.67 147.71,72.67 147.71,67.83 164.50,67.83 164.50,63.00 181.29,63.00 181.29,58.17 198.07,58.17 198.07,53.33 214.86,53.33 214.86,48.50 231.64,48.50 231.64,43.67 248.43,43.67 248.43,38.83 265.21,38.83 265.21,34.00 282.00,34.00 282.00,34.00" fill="none"/><text x="42" y="155.00" text-anchor="end">0</text><text x="42" y="97.00" text-anchor="end">600</text><text x="42" y="39.00" text-anchor="end">1200</text><text x="47.00" y="170" text-anchor="start">0</text><text x="282.00" y="170" text-anchor="end">14</text><text x="282" y="193" text-anchor="end">时间 / 秒（14秒死亡）</text></svg><div id="diagnosis-legend" class="legend"><span class="legend-0">━━ 当前方案的战斗累计</span><span class="legend-1">┄┄ 原值的战斗累计</span></div>
+<p id="diagnosis-design-guard" class="guard fail">数值目标：尚未通过</p>
+<p id="diagnosis-player-guard" class="guard fail">玩家要求：尚未通过</p>
+<p id="diagnosis-status" class="status">尚未双重通过：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="diagnosis-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<div id="diagnosis-meters" class="meters"></div>
+<div class="actions player-actions"><button disabled data-step="diagnosis">前进一步</button><button disabled data-play="diagnosis">体验完整过程</button></div>
+<p id="diagnosis-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
+<details class="history"><summary>查看本次完整记录</summary><ol id="diagnosis-history"><li>尚无记录</li></ol></details></div></div></div>
+<p class="note assumptions">教学模型：普攻50/秒，技能500、CD10秒、耗30、回2.1/秒。战斗初始资源30/上限60，HP840、每秒承伤60，回放[0,14)秒；技能不占普攻。原题42%胜率须实测，不能由本模型推算。 修改参数会清空回放。题目目标均为教学约束。</p></section>
+<p id="diagnosis-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>
 <!-- /combat-lab:diagnosis -->
 
 <p><em>提示：考虑职业定位和实际表现的差距。</em></p>

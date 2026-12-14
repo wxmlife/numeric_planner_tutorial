@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成第一章八种战斗调参练习及无脚本快照。"""
+"""将八道战斗调参练习直接编入第一章，并兼容旧书签。"""
 from __future__ import annotations
 
 import argparse
@@ -15,7 +15,8 @@ except ModuleNotFoundError:
     from chapter1_combat_model import CONFIG, MODES, evaluate_mode, rotation_optimum
 
 ASSET_NAME = 'combat-tuning-lab.html'
-TEMPLATE_PATH = Path(__file__).with_name('chapter1_combat_lab_template.html')
+ROOT = Path(__file__).resolve().parents[1]
+CHAPTER_URL = 'https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html'
 
 
 def snapshot(mode: str, r: dict) -> tuple[str, str, str, str]:
@@ -64,9 +65,12 @@ def plot_data(mode: str, v: dict, r: dict) -> dict:
         points, previous = [], None
         for armor in range(-100, 501):
             time = math.ceil(3000 / (1000 * (1 - armor / (v['k'] + abs(armor)))) - 1e-10)
-            if previous is not None:
-                points.append([armor, previous])
-            points.append([armor, time])
+            if previous != time:
+                if previous is not None:
+                    points.append([armor, previous])
+                points.append([armor, time])
+            elif armor == 500:
+                points.append([armor, time])
             previous = time
         return dict(x='对方护甲 A', y='理论击败时间 / 秒', series=[dict(label='我能持续攻击时，需要的时间', points=points)])
     if mode == 'prd':
@@ -131,28 +135,28 @@ def _armor_section() -> str:
         value = cfg['defaults'][key]
         controls.append(f'''<div class="control"><label for="armor-{key}">{label}</label><output id="armor-{key}-value" for="armor-{key}">{value} {unit}</output><input disabled id="armor-{key}" type="range" min="{low}" max="{high}" step="{step}" value="{value}"></div>''')
     return f'''<section class="mode armor-duel" id="armor" aria-labelledby="armor-heading">
-<h2 id="armor-heading">对方防御提高，我还能在倒下前击败他吗？</h2>
+<h4 id="armor-heading">对方防御提高，我还能在倒下前击败他吗？</h4>
 <p class="task">练习5 · 使用参考答案的防御模型，把护甲变化变成一场双英雄对决。</p>
 <div class="duel-controls view"><div class="duel-control-grid">{''.join(controls)}</div>
 <p class="note">先保持 K=150，把对方护甲从100调到300、500；再改K，观察同样护甲在不同设计下能挡多少伤害。K同时作用于双方。</p>
 <div class="duel-presets"><span>对方护甲：</span><button disabled data-defense="100">100 · 原来</button><button disabled data-defense="300">300 · 提高</button><button disabled data-defense="500">500 · 更高</button></div></div>
-<article class="view duel-arena"><h3>两位玩家的英雄，使用同一套战斗规则</h3>
+<div class="view duel-arena"><h5>两位玩家的英雄，使用同一套战斗规则</h5>
 <p class="note">双方均为生命3000、攻击1000、每秒1次攻击；首次在第1秒同时命中。无暴击、闪避、技能或回血。</p>
 <div class="duel-fighters">
-<div class="duel-hero" id="armor-player"><h3>我的英雄</h3><div class="duel-avatar" aria-hidden="true">我</div><p>护甲 <strong>100</strong> · 固定</p><div id="armor-player-health">{initial_health}</div><p id="armor-player-hit" class="duel-hit">等待交锋</p></div>
-<div class="duel-hero opponent" id="armor-opponent"><h3>对方英雄</h3><div class="duel-avatar" aria-hidden="true">敌</div><p>护甲 <strong id="armor-opponent-defense">100</strong> · 可调</p><div id="armor-opponent-health">{initial_health}</div><p id="armor-opponent-hit" class="duel-hit">等待交锋</p></div>
+<div class="duel-hero" id="armor-player"><h5>我的英雄</h5><div class="duel-avatar" aria-hidden="true">我</div><p>护甲 <strong>100</strong> · 固定</p><div id="armor-player-health">{initial_health}</div><p id="armor-player-hit" class="duel-hit">等待交锋</p></div>
+<div class="duel-hero opponent" id="armor-opponent"><h5>对方英雄</h5><div class="duel-avatar" aria-hidden="true">敌</div><p>护甲 <strong id="armor-opponent-defense">100</strong> · 可调</p><div id="armor-opponent-health">{initial_health}</div><p id="armor-opponent-hit" class="duel-hit">等待交锋</p></div>
 </div>
 <p id="armor-journey" class="journey" aria-live="polite">第0秒，双方生命均为3000。启用脚本后可播放对决。</p>
 <div class="duel-playback"><button disabled id="armor-animate">播放对决</button><button disabled data-step="armor">前进1秒</button><button disabled data-play="armor">直接看结果</button><button disabled id="armor-restart">重新对决</button></div>
 <p id="armor-sample-note" class="note">每秒双方同时扣血；有人倒下即结束，同秒倒下算平局。</p>
-<details class="history"><summary>逐秒战斗记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></article>
-<article class="view duel-results"><h3>防御提高，究竟多撑了多久？</h3>
+<details class="history"><summary>逐秒战斗记录</summary><ol id="armor-history"><li>尚无记录</li></ol></details></div>
+<div class="view duel-results"><h5>防御提高，究竟多撑了多久？</h5>
 <p id="armor-comparison" class="duel-comparison">对方护甲100时，我需要5秒；当前护甲100，仍需5秒。</p>
 <div class="stats"><div><span>我击败对方 · 理论所需</span><strong id="armor-primary">{result['ttk']} 秒</strong></div><div><span>对方击败我 · 理论所需</span><strong id="armor-secondary">{result['enemy_ttk']} 秒</strong></div></div>
 <p id="armor-outcome" class="duel-outcome">预计第5秒双方同时倒下，平局。</p>
 <p id="armor-damage-explanation" class="note">K=150、对方护甲100 → 减伤40% → 我的每击伤害600 → 3000÷600=5次，即5秒。</p>
 {chart_markup('armor', data)}<div id="armor-legend" class="legend">━━ 我能持续攻击时，需要的时间</div>
-<p class="note">图里的时间假设我能一直攻击。真实对决中，自己先倒下就无法完成击败。台阶表示必须打完整次数，不能打半次。</p></article>
+<p class="note">图里的时间假设我能一直攻击。真实对决中，自己先倒下就无法完成击败。台阶表示必须打完整次数，不能打半次。</p></div>
 <details id="armor-math" class="view duel-math"><summary>对照原题与参考答案：这条曲线怎样才算合格？</summary>
 <p class="formula">公式35 · 护甲减伤 ：R=A/(K+|A|)<br>每击伤害=1000×(1−R)；理论击败时间=⌈3000/每击伤害⌉×1秒。</p>
 {chart_markup('armor-reduction', armor_reduction_data(cfg['defaults']['k']))}<div id="armor-reduction-legend" class="legend"></div>
@@ -192,55 +196,88 @@ def _section(mode: str) -> str:
         rows = '<br>'.join(f'DEF {entry["defense"]}：减法 {entry["protected"]:.2f} / 乘法 {entry["multiplicative"]:.2f}' for entry in result['comparison'])
         comparison = f'<p id="damage-comparison" class="note">原题四档防御的每击伤害：<br>{rows}</p>'
     return f'''<section class="mode" id="{mode}" aria-labelledby="{mode}-heading">
-<h2 id="{mode}-heading">{cfg['title']}</h2><p class="task"><strong>本题目标：</strong>{cfg['task']}</p>
-<div class="workspace"><aside class="controls"><h3>① 数值策划 · 调参数</h3><p class="formula">{cfg['formula']}</p>{''.join(controls)}
-<div class="actions"><button disabled data-preset="{mode}">查看可行方案</button><button disabled data-reset="{mode}">恢复题目原值</button></div></aside>
-<div class="views"><article class="view"><h3>② 看曲线，检查两项要求</h3>
+<h4 id="{mode}-heading">{cfg['title']}</h4><p class="task"><strong>本题目标：</strong>{cfg['task']}</p>
+<div class="workspace"><div class="controls"><h5>① 数值策划 · 调参数</h5><p class="formula">{cfg['formula']}</p>{''.join(controls)}
+<div class="actions"><button disabled data-preset="{mode}">查看可行方案</button><button disabled data-reset="{mode}">恢复题目原值</button></div></div>
+<div class="views"><div class="view"><h5>② 看曲线，检查两项要求</h5>
 <div class="stats"><div><span>{a}</span><strong id="{mode}-primary">{b}</strong></div><div><span>{c}</span><strong id="{mode}-secondary">{d}</strong></div></div>
 {chart_markup(mode, data)}<div id="{mode}-legend" class="legend">{legend}</div>{comparison}
 <p id="{mode}-design-guard" class="guard {'pass' if result['design_guard'] else 'fail'}">数值目标：{'通过' if result['design_guard'] else '尚未通过'}</p>
 <p id="{mode}-player-guard" class="guard {'pass' if result['player_guard'] else 'fail'}">玩家要求：{'通过' if result['player_guard'] else '尚未通过'}</p>
-<p id="{mode}-status" class="status">{'双重通过' if result['passed'] else '尚未双重通过'}：按理论规则验收，不靠一次幸运结果。</p></article>
-<article class="view player"><h3>③ 自己当一次玩家</h3><p id="{mode}-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
+<p id="{mode}-status" class="status">{'双重通过' if result['passed'] else '尚未双重通过'}：按理论规则验收，不靠一次幸运结果。</p></div>
+<div class="view player"><h5>③ 自己当一次玩家</h5><p id="{mode}-journey" class="journey">尚未开始。启用脚本后，按“前进一步”查看同一规则下的实际过程。</p>
 <div id="{mode}-meters" class="meters"></div>
 <div class="actions player-actions"><button disabled data-step="{mode}">前进一步</button><button disabled data-play="{mode}">体验完整过程</button>{random_button}</div>
 <p id="{mode}-sample-note" class="note">理论快照可直接阅读；逐步回放需要 JavaScript。</p>
-<details class="history"><summary>查看本次完整记录</summary><ol id="{mode}-history"><li>尚无记录</li></ol></details></article></div></div>
+<details class="history"><summary>查看本次完整记录</summary><ol id="{mode}-history"><li>尚无记录</li></ol></details></div></div></div>
 <p class="note assumptions">{cfg['note']} 修改参数会清空回放。题目目标均为教学约束。</p></section>'''
 
 
-def render_lab() -> str:
-    config = json.dumps(CONFIG, ensure_ascii=False, separators=(',', ':'))
-    nav = ''.join(f'<a href="#{mode}" data-mode="{mode}">{CONFIG[mode]["name"]}</a>' for mode in MODES)
-    return TEMPLATE_PATH.read_text().replace('@@NAV@@', nav).replace('@@SECTIONS@@', '\n'.join(_section(m) for m in MODES)).replace('@@CONFIG@@', config)
+def chapter_redirect(target: str) -> str:
+    """旧实验链接保留原题号，直接打开带有全书目录的第一章。"""
+    modes = json.dumps(MODES, separators=(',', ':'))
+    return f'''<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第一章 · 战斗数值系统</title>
+<noscript><meta http-equiv="refresh" content="0; url={target}#_3"></noscript>
+</head>
+<body>
+<p><a href="{target}#_3">进入第一章练习题</a></p>
+<script>
+const mode = location.hash.slice(1);
+const number = {modes}.indexOf(mode) + 1;
+const anchor = number ? 'exercise-' + number : /^exercise-[1-8]$/.test(mode) ? mode : '_3';
+location.replace('{target}#' + anchor);
+</script>
+</body>
+</html>
+'''
 
 
-def generate_assets(outputs: list[Path]) -> None:
-    document = render_lab()
-    for directory in outputs:
-        directory.mkdir(parents=True, exist_ok=True)
-        (directory / ASSET_NAME).write_text(document)
+def write_redirects() -> None:
+    for legacy, target in (
+        ('tools/chapter1_combat_lab_template.html', '../html/chapter1.html'),
+        (f'assets/formula-charts/chapter1/{ASSET_NAME}', '../../../html/chapter1.html'),
+        (f'html/assets/formula-charts/chapter1/{ASSET_NAME}', '../../../chapter1.html'),
+    ):
+        (ROOT / legacy).write_text(chapter_redirect(target))
 
 
 def simulator_markup(mode: str, *, html_mode: bool = False) -> str:
     if mode not in MODES:
         raise ValueError('unknown mode')
-    source = f'assets/formula-charts/chapter1/{ASSET_NAME}#{mode}'
-    caption = '使用题目5的参考公式，观察对方护甲提高后，理论击败时间与实际对决结果怎样变化。' if mode == 'armor' else '先达到题目目标，再逐步体验同一规则下的战斗。'
-    return f'''<!-- combat-lab:{mode} -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="{mode}">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="{source}" title="第一章互动练习 · {CONFIG[mode]['name']}" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>{caption}<a href="{source}" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
-<!-- /combat-lab:{mode} -->'''
+    number = MODES.index(mode) + 1
+    cfg = CONFIG[mode]
+    if html_mode:
+        settings = {key: cfg[key] for key in ('name', 'controls', 'defaults', 'preset')}
+        config = html.escape(json.dumps(settings, ensure_ascii=False, separators=(',', ':')), quote=True)
+        content = f'''<div class="combat-tuning-lab" data-mode="{mode}" data-config="{config}">
+{_section(mode)}
+<p id="{mode}-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+</div>'''
+    else:
+        content = f'[在第一章体验第{number}题 · {cfg["name"].split(" ", 1)[-1]}]({CHAPTER_URL}#exercise-{number})'
+    return f'<!-- combat-lab:{mode} -->\n{content}\n<!-- /combat-lab:{mode} -->'
 
 
 def inject_simulators(document: str, *, html_mode: bool) -> str:
     result = document
     for mode in MODES:
         result = re.sub(r'\n*<!-- combat-lab:' + mode + r' -->.*?<!-- /combat-lab:' + mode + r' -->\n*', '\n\n', result, flags=re.S)
+    if html_mode:
+        # 普通教程外壳也能直接生成可操作的章节，已有的引用不重复写入。
+        head, closing_tag, body = result.partition('</head>')
+        if closing_tag:
+            if 'href="assets/chapter1-combat.css"' not in head:
+                head += '    <link rel="stylesheet" href="assets/chapter1-combat.css">\n'
+            if 'src="assets/chapter1-combat.js"' not in head:
+                head += '    <script src="assets/chapter1-combat.js" defer></script>\n'
+            result = head + closing_tag + body
+        for number in range(1, len(MODES) + 1):
+            result = result.replace(f'<p><strong>题目{number}：', f'<p id="exercise-{number}"><strong>题目{number}：')
     for number, mode in reversed(list(enumerate(MODES, 1))):
         start = result.find(f'题目{number}：')
         hint = result.find('提示', start)
@@ -255,23 +292,22 @@ def inject_simulators(document: str, *, html_mode: bool) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--sync-docs', action='store_true')
-    args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    generate_assets([root / 'assets/formula-charts/chapter1', root / 'html/assets/formula-charts/chapter1'])
-    if args.sync_docs:
-        try:
-            from tools.formula_chart_core import article_inner_bounds
-        except ModuleNotFoundError:
-            from formula_chart_core import article_inner_bounds
-        md, page, cache = root / 'chapter1.md', root / 'html/chapter1.html', root / 'cache/conversion_cache.json'
-        md.write_text(inject_simulators(md.read_text(), html_mode=False))
-        page.write_text(inject_simulators(page.read_text(), html_mode=True))
-        a, b = article_inner_bounds(page.read_text())
-        data = json.loads(cache.read_text())
-        data['chapter1.md'] = {'hash': hashlib.md5(md.read_bytes()).hexdigest(), 'content': page.read_text()[a:b].strip()}
-        cache.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
-    print('Generated eight Chapter 1 combat labs.')
+    parser.add_argument('--sync-docs', action='store_true', help=argparse.SUPPRESS)
+    parser.parse_args()  # 保留旧脚本的 --sync-docs 参数。
+    root = ROOT
+    write_redirects()
+    try:
+        from tools.formula_chart_core import article_inner_bounds
+    except ModuleNotFoundError:
+        from formula_chart_core import article_inner_bounds
+    md, page, cache = root / 'chapter1.md', root / 'html/chapter1.html', root / 'cache/conversion_cache.json'
+    md.write_text(inject_simulators(md.read_text(), html_mode=False))
+    page.write_text(inject_simulators(page.read_text(), html_mode=True))
+    a, b = article_inner_bounds(page.read_text())
+    data = json.loads(cache.read_text())
+    data['chapter1.md'] = {'hash': hashlib.md5(md.read_bytes()).hexdigest(), 'content': page.read_text()[a:b].strip()}
+    cache.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    print('已将 8 道互动练习写入第一章。')
     return 0
 
 

@@ -22,6 +22,9 @@
 ## 第一部分：基础系统
 
 ### [第1章：战斗数值系统](chapter1.md)
+
+[进入第一章的 8 道互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#_3) · [体验第 5 题的双英雄对决](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-5)
+
 **核心内容：** 伤害公式设计、属性体系、战斗节奏控制
 
 - 基础伤害公式：加法vs乘法模型

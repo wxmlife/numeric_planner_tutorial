@@ -5,6 +5,7 @@
 - [在线阅读](https://wxmlife.github.io/numeric_planner_tutorial/)
 - [教程目录](index.md)
 - [第一章：战斗数值系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html)
+- [第一章互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#_3) · [第 5 题护甲对决](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-5)
 - [第五章：游戏经济系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter5.html)
 - [第六章：抽卡与掉落系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter6.html)
 
@@ -14,7 +15,7 @@
 
 ## 本地阅读
 
-在项目根目录运行：
+直接打开 [全书目录](html/index.html) 或 [第一章](html/chapter1.html)，就能在各题下方调参和回放。也可以在项目根目录运行
 
 ```bash
 python3 -m http.server 8000 --directory html

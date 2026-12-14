@@ -189,15 +189,38 @@ class CombatModelTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 lab.evaluate_mode(mode, values)
 
-    def test_generated_resources_are_identical_and_modes_have_static_snapshots(self):
+    def test_chapter_contains_each_generated_interactive_section_and_static_snapshot(self):
         lab = self.model()
-        document = lab.render_lab()
+        document = (ROOT / 'html/chapter1.html').read_text()
         self.assertNotIn('@@', document)
         for mode in lab.MODES:
+            self.assertIn(lab.simulator_markup(mode, html_mode=True), document)
             self.assertIn(f'id="{mode}-chart"', document)
             self.assertIn(f'id="{mode}-status"', document)
-        for folder in ('assets', 'html/assets'):
-            self.assertEqual(document, (ROOT / folder / 'formula-charts/chapter1/combat-tuning-lab.html').read_text())
+        self.assertEqual(document, lab.inject_simulators(document, html_mode=True))
+
+    def test_old_entry_points_take_readers_to_the_complete_chapter(self):
+        for file, target in (
+            ('tools/chapter1_combat_lab_template.html', '../html/chapter1.html'),
+            ('assets/formula-charts/chapter1/combat-tuning-lab.html', '../../../html/chapter1.html'),
+            ('html/assets/formula-charts/chapter1/combat-tuning-lab.html', '../../../chapter1.html'),
+        ):
+            source = (ROOT / file).read_text()
+            self.assertNotIn('@@', source, file)
+            self.assertIn(f'href="{target}#_3"', source)
+            self.assertIn('location.replace', source)
+            self.assertNotIn('class="tabs"', source)
+            self.assertEqual((ROOT / file).parent.joinpath(target).resolve(), ROOT / 'html/chapter1.html')
+
+    def test_regenerating_the_chapter_restores_interaction_dependencies(self):
+        lab = self.model()
+        source = (ROOT / 'html/chapter1.html').read_text()
+        bare = '\n'.join(line for line in source.split('\n') if 'assets/chapter1-combat.' not in line)
+        regenerated = lab.inject_simulators(bare, html_mode=True)
+        head = regenerated.split('</head>')[0]
+        self.assertEqual(head.count('href="assets/chapter1-combat.css"'), 1)
+        self.assertEqual(head.count('src="assets/chapter1-combat.js" defer'), 1)
+        self.assertEqual(lab.inject_simulators(regenerated, html_mode=True), regenerated)
 
     def test_injection_is_idempotent_and_follows_complete_question(self):
         lab = self.model()

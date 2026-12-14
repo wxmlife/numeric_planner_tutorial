@@ -441,8 +441,11 @@ async function assertEmbeddedTouchTooltipInteraction(page, chapterUrl) {
         tooltipBox.x >= viewportBox.x - 1 && tooltipBox.x + tooltipBox.width <= viewportBox.x + viewportBox.width + 1,
         `embedded touch tap leaves its callout clipped: ${JSON.stringify({ viewportBox, tooltipBox })}`,
     );
-    await page.touchscreen.tap(8, 8);
+    // Tap the chapter margin next to the chart. The top-left corner can
+    // activate the mobile book navigation via Chrome's touch hit testing.
+    await page.touchscreen.tap(Math.floor(viewportBox.x / 3), Math.round(viewportBox.y + viewportBox.height / 2));
     await page.waitForTimeout(200);
+    assert(page.url() === chapterUrl, 'tapping the margin navigated away from the lesson');
     const hidden = await tooltip.evaluate((node) => {
         const style = getComputedStyle(node);
         return style.visibility === 'hidden' && Number(style.opacity) === 0;

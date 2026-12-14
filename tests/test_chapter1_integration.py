@@ -22,13 +22,21 @@ class ChapterParser(HTMLParser):
         self.answer_charts = 0
         self.chart_count = 0
         self.links = []
+        self.details_stack = []
+        self.ids = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if 'id' in attrs:
+            self.ids.append(attrs['id'])
         if tag == 'details':
-            self.in_answer += 1
-            self.answer_count += 1
-            self.open_answers += 'open' in attrs
+            # The simulator's log and explanation are disclosures, not answers.
+            answer = 'history' not in attrs.get('class', '').split() and attrs.get('id') != 'armor-math'
+            self.details_stack.append(answer)
+            if answer:
+                self.in_answer += 1
+                self.answer_count += 1
+                self.open_answers += 'open' in attrs
         if tag == 'figure' and 'formula-chart' in attrs.get('class', '').split():
             self.chart_count += 1
             self.answer_charts += bool(self.in_answer)
@@ -37,7 +45,7 @@ class ChapterParser(HTMLParser):
                 self.links.append(attrs[key])
 
     def handle_endtag(self, tag):
-        if tag == 'details':
+        if tag == 'details' and self.details_stack.pop():
             self.in_answer -= 1
 
 
@@ -51,6 +59,30 @@ class Chapter1IntegrationTests(unittest.TestCase):
         self.assertEqual(0, parser.in_answer)
         self.assertEqual(8, parser.answer_charts)
         self.assertEqual(29, parser.chart_count)
+        self.assertEqual(8, document.count('<summary>参考答案</summary>'))
+        self.assertFalse(parser.details_stack)
+        self.assertEqual(len(parser.ids), len(set(parser.ids)))
+
+    def test_exercises_work_in_the_chapter_without_a_second_document(self):
+        document = (ROOT / 'html/chapter1.html').read_text()
+        self.assertNotIn('combat-tuning-lab.html', document)
+        self.assertNotIn('单独打开实验室', document)
+        self.assertEqual(1, document.count('src="assets/chapter1-combat.js"'))
+        self.assertEqual(1, document.count('href="assets/chapter1-combat.css"'))
+        self.assertEqual(1, document.count('<article>'))
+        for n in range(1, 18):
+            self.assertIn(f'href="chapter{n}.html" class="tree-link"', document)
+        for number, mode in enumerate(MODES, 1):
+            start = document.index(f'id="exercise-{number}"')
+            answer = document.index('<summary>参考答案</summary>', start)
+            section = document[start:answer]
+            self.assertIn(f'题目{number}：', section)
+            self.assertIn(f'id="{mode}-chart"', section)
+            self.assertIn(f'data-step="{mode}"', section)
+            self.assertIn(f'data-play="{mode}"', section)
+            self.assertNotIn('<iframe', section)
+            self.assertEqual(section.count('<!-- combat-lab:'), 1)
+            self.assertIn('答案图解', document[answer:document.index('</details>', answer)])
 
     def test_each_exercise_has_its_own_lab_after_the_complete_question(self):
         for filename in ('chapter1.md', 'html/chapter1.html'):
@@ -74,7 +106,6 @@ class Chapter1IntegrationTests(unittest.TestCase):
         self.assertEqual([f.strip() for f in formulas], [f.strip() for f in html_formulas])
         sources = list((ROOT / 'assets/formula-charts/chapter1').glob('*.svg'))
         self.assertEqual(29, len(sources))
-        sources.append(ROOT / 'assets/formula-charts/chapter1/combat-tuning-lab.html')
         for source in sources:
             self.assertEqual(source.read_bytes(), (ROOT / 'html' / source.relative_to(ROOT)).read_bytes())
         cache = json.loads((ROOT / 'cache/conversion_cache.json').read_text())['chapter1.md']

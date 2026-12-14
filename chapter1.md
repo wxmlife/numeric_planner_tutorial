@@ -1,5 +1,7 @@
 # 第1章：战斗数值系统
 
+[全书目录](index.md) · [本章 8 道互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#_3)
+
 战斗系统是游戏的核心玩法载体，而战斗数值则是这个系统的灵魂。从最简单的"石头剪刀布"到复杂的MMORPG战斗，背后都有一套精密的数学模型在支撑。本章将深入探讨战斗数值系统的设计原理，从基础伤害公式到概率机制，从属性体系到技能平衡，帮助你建立完整的战斗数值设计方法论。
 
 建议按“读懂公式和坐标 → 预测结果 → 调参数或安排动作 → 体验一场战斗 → 对照折叠答案”的顺序学习。图中的教学参数会写清楚，实验室同时检查数值目标和玩家等待、伤害或资源条件；单场幸运结果不代表长期设计合格。新增调参范围属于教学挑战，不是通用的游戏平衡标准。
@@ -660,18 +662,15 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 
 ## 练习题
 
+先读题，在教程网页的题目下方调参数、看回放，再展开参考答案对照图解。
+
 ### 基础题（帮助熟悉材料）
 
 **题目1：伤害公式对比**
 给定攻击力1000，分别计算在带10%最低伤害保护的减法模型和乘法模型下，防御力为0、500、1000、2000时的伤害值。两种模型在高防御时分别会发生什么？如果要判断战斗是否过慢，还需要哪些条件？
 
 <!-- combat-lab:damage -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="damage">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" title="第一章互动练习 · 1 伤害与击杀" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#damage" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第1题 · 伤害与击杀](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-1)
 <!-- /combat-lab:damage -->
 
 *提示：考虑加法模型需要设置最小伤害。*
@@ -710,12 +709,7 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 哪种装备提供更高的期望伤害？
 
 <!-- combat-lab:equipment -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="equipment">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" title="第一章互动练习 · 2 装备与暴击" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#equipment" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第2题 · 装备与暴击](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-2)
 <!-- /combat-lab:equipment -->
 
 *提示：使用期望伤害公式计算。*
@@ -746,12 +740,7 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 2. 长时间持续使用时，该技能对总DPS的贡献是多少？
 
 <!-- combat-lab:cooldown -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="cooldown">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" title="第一章互动练习 · 3 冷却与DPS" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#cooldown" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第3题 · 冷却与DPS](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-3)
 <!-- /combat-lab:cooldown -->
 
 *提示：技能DPS = 技能伤害 / 实际CD*
@@ -782,12 +771,7 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 - +10个百分点暴击率
 
 <!-- combat-lab:weights -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="weights">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" title="第一章互动练习 · 4 属性预算" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#weights" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第4题 · 属性预算](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-4)
 <!-- /combat-lab:weights -->
 
 *提示：分别计算提升前后的期望伤害。*
@@ -833,12 +817,7 @@ $$\text{DPS}_{\text{new}} = \text{DPS}_{\text{base}} + \sum_{i} \text{StatValue}
 这一体验用于理解公式的战斗效果；本题是否合格仍按上面三项数学条件判断，不要求我方获胜，也不另设击杀次数上限。
 
 <!-- combat-lab:armor -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="armor">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" title="第一章互动练习 · 5 护甲曲线与英雄对决" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>使用题目5的参考公式，观察对方护甲提高后，理论击败时间与实际对决结果怎样变化。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#armor" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第5题 · 护甲曲线与英雄对决](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-5)
 <!-- /combat-lab:armor -->
 
 *提示：可以参考英雄联盟的护甲公式，考虑分段函数。*
@@ -893,12 +872,7 @@ $$\text{DamageReduction} = \begin{cases}
 3. 给出具体的概率递增方案
 
 <!-- combat-lab:prd -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="prd">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" title="第一章互动练习 · 6 PRD与重置" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#prd" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第6题 · PRD与重置](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-6)
 <!-- /combat-lab:prd -->
 
 *提示：使用PRD算法，需要计算初始概率C。*
@@ -947,12 +921,7 @@ $$\text{DamageReduction} = \begin{cases}
 给出具体的技能序列和时间轴。
 
 <!-- combat-lab:rotation -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="rotation">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" title="第一章互动练习 · 7 编排技能循环" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#rotation" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第7题 · 编排技能循环](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-7)
 <!-- /combat-lab:rotation -->
 
 *提示：考虑技能CD和资源生成/消耗的平衡。*
@@ -998,12 +967,7 @@ G的开始时刻为0、4秒，S为2、7秒，都满足CD。下一周期G从10秒
 请分析问题所在并提出3个具体的数值调整方案。
 
 <!-- combat-lab:diagnosis -->
-<figure class="curve-tuning-lab combat-tuning-lab" data-mode="diagnosis">
-  <div class="curve-tuning-lab__viewport">
-    <iframe class="curve-tuning-lab__frame" src="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" title="第一章互动练习 · 8 诊断战斗瓶颈" loading="lazy"></iframe>
-  </div>
-  <figcaption><span class="curve-tuning-lab__badge">互动练习</span>先达到题目目标，再逐步体验同一规则下的战斗。<a href="assets/formula-charts/chapter1/combat-tuning-lab.html#diagnosis" target="_blank" rel="noopener">单独打开实验室</a></figcaption>
-</figure>
+[在第一章体验第8题 · 诊断战斗瓶颈](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-8)
 <!-- /combat-lab:diagnosis -->
 
 *提示：考虑职业定位和实际表现的差距。*
