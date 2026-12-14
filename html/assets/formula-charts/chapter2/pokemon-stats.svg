@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" role="img" aria-labelledby="title desc" data-formulas="26,27,28">
   <title id="title">宝可梦属性由哪些数值共同组成</title>
-  <desc id="desc">非HP、HP属性随等级变化及差异来源分解。参数：示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。。公式26·非HP属性：属性=⌊(核心项×等级/100+5)×性格⌋，核心项=2×种族值+IV+⌊EV/4⌋；再由等级与性格共同决定属性；公式27·HP属性：HP=⌊核心项×等级/100+等级+10⌋，HP额外加入等级和10点常数，不乘性格；公式28·属性差来源：差异≈2种族差+EV差/4+IV差，这是忽略等级、性格和取整的近似分解。怎么看：先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。。一句话结论：HP比非HP多等级与10点常数；种族、个体和努力值的影响还会被等级、性格与取整改变。</desc>
+  <desc id="desc">非HP、HP属性随等级变化及差异来源分解。参数：示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。。公式26·非HP属性：属性=⌊(核心项×等级/100+5)×性格⌋，核心项=2×种族值+IV+⌊EV/4⌋；再由等级与性格共同决定属性；公式27·HP属性：HP=⌊核心项×等级/100+等级+10⌋，HP额外加入等级和10点常数，不乘性格；公式28·属性差来源：差异≈2种族差+EV差/4+IV差，这是忽略等级、性格和取整的近似分解。怎么看：先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。。一句话结论：本例的核心项相同、性格修正为 1，HP 比非 HP 多“等级 + 5”点。到 100 级，两者相差 105 点。</desc>
   <defs>
     <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
       <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#14213D" flood-opacity="0.08"/>
@@ -75,17 +75,17 @@
   <g data-role="stacked-component-legend" data-label-placement="legend" data-component="种族×2">
   <rect x="639.333" y="280" width="11" height="11" rx="3" fill="#F16B5B"/>
   <text x="655.333" y="290" font-size="10" font-weight="700" fill="#A9362B" text-anchor="start" data-role="stacked-component-label">种族×2</text>
-  <text x="742.667" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">200</text>
+  <text x="732.333" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">200</text>
   </g>
   <g data-role="stacked-component-legend" data-label-placement="legend" data-component="IV">
   <rect x="750.667" y="280" width="11" height="11" rx="3" fill="#E6A817"/>
   <text x="766.667" y="290" font-size="10" font-weight="700" fill="#795100" text-anchor="start" data-role="stacked-component-label">IV</text>
-  <text x="854" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">31</text>
+  <text x="843.667" y="290" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">31</text>
   </g>
   <g data-role="stacked-component-legend" data-label-placement="legend" data-component="EV÷4">
   <rect x="639.333" y="299" width="11" height="11" rx="3" fill="#7A5AF8"/>
   <text x="655.333" y="309" font-size="10" font-weight="700" fill="#5137B8" text-anchor="start" data-role="stacked-component-label">EV÷4</text>
-  <text x="742.667" y="309" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">63</text>
+  <text x="732.333" y="309" font-size="10" font-weight="700" fill="#14213D" text-anchor="end" data-role="stacked-component-value">63</text>
   </g>
   <rect x="653.333" y="344" width="132.426" height="36" rx="3" fill="#F16B5B"/>
   <rect x="785.76" y="344" width="20.526" height="36" rx="3" fill="#E6A817"/>
@@ -99,6 +99,6 @@
   <g data-section="takeaway">
   <line x1="42" y1="610" x2="42" y2="660" stroke="#2F80ED" stroke-width="4"/>
   <text x="58" y="621" font-size="12" font-weight="750" fill="#1557A6" text-anchor="start">一句话结论</text>
-  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">HP比非HP多等级与10点常数；种族、个体和努力值的影响还会被等级、性格与取整改变。</text>
+  <text x="58" y="643" font-size="12.5" font-weight="550" fill="#14213D" text-anchor="start">本例的核心项相同、性格修正为 1，HP 比非 HP 多“等级 + 5”点。到 100 级，两者相差 105 点。</text>
   </g>
 </svg>

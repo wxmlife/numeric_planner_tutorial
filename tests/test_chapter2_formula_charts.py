@@ -327,6 +327,10 @@ class Chapter2SvgGenerationTests(unittest.TestCase):
 
         self.assertEqual(["按原式分段（纵轴压缩到0–90k）"], [node.text for node in titles])
         self.assertEqual({"1–10级", "11–30级", "31–60级"}, {node.text for node in labels})
+        starts = [node for node in root.iter() if node.attrib.get("data-role") == "segment-start"]
+        boundaries = [node.text for node in root.iter() if node.attrib.get("data-role") == "segment-boundary"]
+        self.assertEqual([self.charts.TEAL, self.charts.CORAL], [point.attrib["fill"] for point in starts])
+        self.assertEqual(["10→11", "30→31"], boundaries)
         self.assertTrue(polylines)
         first_curve_y = min(
             float(point.split(",")[1])
@@ -514,6 +518,18 @@ class Chapter2SvgGenerationTests(unittest.TestCase):
         self.assertEqual(1, len(set(fills[9:10])))
         self.assertEqual(3, len({fills[0], fills[4], fills[9]}))
 
+    def test_cost_labels_never_cover_a_neighboring_value(self) -> None:
+        spec = next(spec for spec in self.charts.chapter2_chart_specs() if spec.slug == "enhancement-investment")
+        root = self._root(self.charts.render_chapter2_chart(spec))
+        backgrounds = [
+            node.find("{http://www.w3.org/2000/svg}rect")
+            for node in root.iter() if node.attrib.get("data-role") == "bar-value-label"
+        ]
+        self.assertEqual(len(backgrounds), 10)
+        for previous, current in zip(backgrounds, backgrounds[1:]):
+            end = float(previous.attrib["x"]) + float(previous.attrib["width"])
+            self.assertLessEqual(end, float(current.attrib["x"]) + 0.01)
+
     def test_decimal_ticks_and_numeric_tokens_remain_readable(self) -> None:
         choice = next(
             spec for spec in self.charts.chapter2_chart_specs()
@@ -662,8 +678,12 @@ class Chapter2DocumentInjectionTests(unittest.TestCase):
                 once = self.charts.inject_formula_figures(source, html_mode=html_mode)
                 twice = self.charts.inject_formula_figures(once, html_mode=html_mode)
                 self.assertEqual(once, twice)
-                self.assertEqual(27, once.count("<!-- formula-chart:"))
+                self.assertEqual(23, once.count("<!-- formula-chart:"))
                 for spec in self.charts.chapter2_chart_specs():
+                    if spec.slug.startswith("exercise-"):
+                        self.assertNotIn(f"<!-- formula-chart:{spec.slug} -->", once)
+                        self.assertNotIn(f"assets/formula-charts/chapter2/{spec.slug}.svg", once)
+                        continue
                     self.assertEqual(1, once.count(f"<!-- formula-chart:{spec.slug} -->"))
                     self.assertEqual(
                         2,
@@ -703,22 +723,24 @@ class Chapter2DocumentInjectionTests(unittest.TestCase):
         chart = injected_html.index("<!-- formula-chart:enhancement-investment -->")
         self.assertLess(list_end, chart)
 
-    def test_exercise_answer_charts_remain_inside_their_details(self) -> None:
-        exercise_slugs = {
-            "exercise-weighted-power",
-            "exercise-log-growth",
-            "exercise-route-balance",
-            "exercise-rebirth",
-        }
+    def test_legacy_answer_figures_are_removed_without_dropping_exercise_formulas(self) -> None:
+        specs = {spec.slug: spec for spec in self.charts.chapter2_chart_specs()}
         for source, html_mode in ((self.markdown, False), (self.html, True)):
-            injected = self.charts.inject_formula_figures(source, html_mode=html_mode)
-            for slug in exercise_slugs:
-                with self.subTest(html_mode=html_mode, slug=slug):
-                    marker = injected.index(f"<!-- formula-chart:{slug} -->")
-                    details_start = injected.rfind("<details>", 0, marker)
-                    details_end = injected.find("</details>", marker)
-                    self.assertGreaterEqual(details_start, 0)
-                    self.assertGreater(details_end, marker)
+            with self.subTest(html_mode=html_mode):
+                clean = self.charts.remove_answer_figures(source)
+                stale = clean
+                for number, slug in [(3, "weighted-power"), (5, "log-growth"),
+                                     (6, "route-balance"), (7, "rebirth")]:
+                    answer = stale.index("<summary>参考答案</summary>", stale.index(f"题目{number}："))
+                    pos = stale.index("</details>", answer)
+                    old_chart = self.charts.formula_figure_markup(specs[f"exercise-{slug}"])
+                    stale = stale[:pos] + old_chart + "\n" + stale[pos:]
+                self.assertEqual(clean, self.charts.remove_answer_figures(stale))
+                injected = self.charts.inject_formula_figures(stale, html_mode=html_mode)
+                self.assertNotIn("<!-- formula-chart:exercise-", injected)
+                self.assertEqual(8, injected.count("<summary>参考答案</summary>"))
+                self.assertEqual(49, len(self.charts._chapter_formula_matches(injected, html_mode=html_mode)))
+                self.assertEqual(injected, self.charts.inject_formula_figures(injected, html_mode=html_mode))
 
     def test_reinjection_replaces_stale_figure_markup(self) -> None:
         injected = self.charts.inject_formula_figures(self.markdown, html_mode=False)
@@ -764,15 +786,15 @@ class Chapter2DocumentInjectionTests(unittest.TestCase):
 
             self.assertEqual(0, result.returncode, result.stderr)
             self.assertIn("Generated 27 SVG charts", result.stdout)
-            self.assertIn("Injected 27 chart figures", result.stdout)
-            self.assertEqual(27, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
-            self.assertEqual(27, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertIn("Injected 23 chart figures", result.stdout)
+            self.assertEqual(23, markdown.read_text(encoding="utf-8").count("<!-- formula-chart:"))
+            self.assertEqual(23, html_document.read_text(encoding="utf-8").count("<!-- formula-chart:"))
             linked = temporary_root / "assets/formula-charts/chapter2/experience-models.svg"
             self.assertTrue(linked.is_file())
 
             cache_entry = json.loads(conversion_cache.read_text(encoding="utf-8"))["chapter2.md"]
             self.assertEqual(hashlib.md5(markdown.read_bytes()).hexdigest(), cache_entry["hash"])
-            self.assertEqual(27, cache_entry["content"].count("<!-- formula-chart:"))
+            self.assertEqual(23, cache_entry["content"].count("<!-- formula-chart:"))
 
 
 if __name__ == "__main__":

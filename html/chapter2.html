@@ -3,7 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <base href="./">
     <title>第2章：角色成长与等级系统</title>
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/highlight.css">
@@ -26,6 +25,13 @@
             }
         };
     </script>
+    <!-- growth-assets -->
+    <link rel="stylesheet" href="assets/chapter2-growth.css?v=1">
+    <script src="assets/chapter2-pace.js?v=1" defer></script>
+    <script src="assets/chapter2-basics.js?v=1" defer></script>
+    <script src="assets/chapter2-advanced.js?v=1" defer></script>
+    <script src="assets/chapter2-growth.js?v=1" defer></script>
+    <!-- /growth-assets -->
 </head>
 <body>
     <div class="container">
@@ -183,6 +189,7 @@
         <main class="content">
             <article>
                 <h1 id="2">第2章：角色成长与等级系统</h1>
+<nav class="growth-nav" aria-label="第二章导航"><a href="index.html">全书目录</a><span>第 2 章</span><a href="chapter2.html#29">本章 8 道互动练习 ↓</a></nav>
 <p>角色成长系统是游戏数值设计的核心支柱之一，它决定了玩家的长期目标和游戏节奏。一个优秀的成长系统能够在数十甚至数百小时的游戏时间里持续给予玩家成就感和新鲜感。本章将深入探讨经验曲线设计、属性成长模型、战力评估体系以及转生突破等进阶机制的数值原理，帮助读者掌握设计平衡且富有深度的角色成长系统的方法论。</p>
 <h2 id="21">2.1 引言与学习目标</h2>
 <h3 id="_1">角色成长系统的核心作用</h3>
@@ -367,7 +374,7 @@ $$g_i = \begin{cases}
 <p><strong>幂函数成长</strong>（前期慢后期快）：
 $$\text{Attr}_n = \text{Base} \times (1 + \alpha \times n^{\beta})$$
 其中 $\alpha$ 控制增长幅度，$\beta$ 控制曲线形状（通常1.5-2.5）</p>
-<p><strong>对数成长</strong>（前期快后期慢，带上限）：
+<p><strong>对数成长</strong>（前期快后期慢，无固定上限）：
 $$\text{Attr}_n = \text{Base} + k \times \log(1 + \gamma \times n)$$
 <strong>平方根成长</strong>（递减收益）：
 $$\text{Attr}_n = \text{Base} + k \times \sqrt{n}$$</p>
@@ -1355,29 +1362,112 @@ $$\text{下次奖励时间} = T_{base} \times (1 + 0.1 \times \sqrt{\text{当前
 </code></pre></div>
 
 <h2 id="29">2.9 练习题</h2>
-<p>本章练习题分为基础题和挑战题两部分，旨在帮助读者巩固角色成长系统的设计原理并提升实践能力。</p>
+<p>先猜结果，再看图调参。试算时可以只填一格，回放时可以逐步前进或拖动进度条。最后展开参考答案，核对自己的推导。开放题允许多种方案，实验室会单独说明示例的检查条件。</p>
+
+<!-- growth-links -->
+<nav class="growth-links" aria-label="选择练习题"><a href="chapter2.html#exercise-1">1 经验曲线</a><a href="chapter2.html#exercise-2">2 属性成长</a><a href="chapter2.html#exercise-3">3 战力权重</a><a href="chapter2.html#exercise-4">4 突破材料</a><a href="chapter2.html#exercise-5">5 长期成长</a><a href="chapter2.html#exercise-6">6 路线平衡</a><a href="chapter2.html#exercise-7">7 转生收益</a><a href="chapter2.html#exercise-8">8 成长诊断</a></nav>
+<!-- /growth-links -->
+
 <h3 id="_43">基础题（理解与应用）</h3>
-<h4 id="1">题目1：经验曲线设计</h4>
+<h4 id="exercise-1"><span id="1"></span>题目1：经验曲线设计</h4>
 <p>某休闲RPG计划设置50级等级上限，目标让普通玩家在30天内达到满级，每日游戏时间2小时。请设计一个合理的经验需求曲线。</p>
+
+<!-- growth-lab:1 -->
+<section class="growth-lab" data-growth="1" aria-labelledby="growth-1-title">
+<h5 id="growth-1-title">每天玩两小时，第 30 天能到 50 级吗？</h5>
+<p class="g-guide">先估算第一天能升几级。固定前期参数，只调后期增量，看看哪些天的进度会变。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">从 1 级开始。升到下一级的经验 = 起步值 + 每级增量 ×（当前等级 − 1）。从 30 级起，再加后期增量 ×（当前等级 − 29）。经验可以跨级、跨天结转。</p>
+
+<div class="g-fields"><label><span>起步值</span><output>800经验</output><input type="range" data-key="base" disabled min="200" max="1600" step="50" value="800"></label><label><span>每级增量</span><output>260经验</output><input type="range" data-key="slope" disabled min="50" max="400" step="10" value="260"></label><label><span>后期增量</span><output>600经验</output><input type="range" data-key="late" disabled min="0" max="1200" step="20" value="600"></label><label><span>每小时获得</span><output>6300经验</output><input type="range" data-key="rate" disabled min="3000" max="10000" step="100" value="6300"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>每升一级要多少经验？</h6><div class="g-graphic"><div class="g-axis"><span>所需经验</span><span>→ 当前等级</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="每升一级要多少经验？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="每升一级要多少经验？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">1.5万</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">3万</text><text x="55" y="163" text-anchor="start">1</text><text x="118.25" y="163" text-anchor="middle">13</text><text x="181.5" y="163" text-anchor="middle">25</text><text x="244.75" y="163" text-anchor="middle">37</text><text x="308" y="163" text-anchor="end">49</text><polyline class="g-line g-color-0" points="55.00,138.61 60.27,137.51 65.54,136.41 70.81,135.31 76.08,134.21 81.35,133.11 86.63,132.01 91.90,130.91 97.17,129.81 102.44,128.71 107.71,127.61 112.98,126.51 118.25,125.41 123.52,124.30 128.79,123.20 134.06,122.10 139.33,121.00 144.60,119.90 149.88,118.80 155.15,117.70 160.42,116.60 165.69,115.50 170.96,114.40 176.23,113.30 181.50,112.20 186.77,111.10 192.04,110.00 197.31,108.90 202.58,107.79 207.85,104.15 213.13,100.51 218.40,96.87 223.67,93.23 228.94,89.59 234.21,85.95 239.48,82.31 244.75,78.67 250.02,75.03 255.29,71.39 260.56,67.75 265.83,64.11 271.10,60.47 276.38,56.83 281.65,53.18 286.92,49.54 292.19,45.90 297.46,42.26 302.73,38.62 308.00,34.98"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 单级需求</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>每天结束时，玩家升到了几级？</h6><div class="g-graphic"><div class="g-axis"><span>等级</span><span>→ 游戏天数</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="每天结束时，玩家升到了几级？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="每天结束时，玩家升到了几级？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">25</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">50</text><text x="55" y="163" text-anchor="start">0</text><text x="118.25" y="163" text-anchor="middle">10</text><text x="181.5" y="163" text-anchor="middle">20</text><text x="244.75" y="163" text-anchor="middle">30</text><text x="308" y="163" text-anchor="end">40</text><polyline class="g-line g-color-0" points="55.00,139.46 61.33,121.68 67.65,111.52 73.97,103.90 80.30,96.28 86.63,91.20 92.95,86.12 99.28,81.04 105.60,75.96 111.92,70.88 118.25,68.34 124.58,63.26 130.90,60.72 137.22,58.18 143.55,55.64 149.88,53.10 156.20,50.56 162.53,48.02 168.85,45.48 175.18,45.48 181.50,42.94 187.82,40.40 194.15,37.86 200.47,37.86 206.80,35.32 213.13,32.78 219.45,32.78 225.78,30.24 232.10,30.24 238.43,27.70 244.75,25.16 251.07,25.16 257.40,22.62 263.73,22.62 270.05,20.08 276.38,20.08 282.70,17.54 289.02,17.54 295.35,15.00"/><polyline class="g-line g-color-1" points="55.00,15.00 308.00,15.00"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 玩家等级</span><span class="g-color-1">┄┄ 满级线</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>第 1 天结束<strong>8 级</strong></div><div>第 30 天结束<strong>46 级</strong></div><div>达到 50 级<strong>38 天</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>升到 10 级累计经验<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>满级所需天数<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">从 1 级出发。今天能玩 2 小时，先猜猜能到几级。</p><div class="g-meters"><div><div class="g-meter-label"><span>角色等级</span><b>1级</b></div>
+            <div class="g-track"><i style="width:2%"></i></div></div><div><div class="g-meter-label"><span>累计经验</span><b>0</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="38" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >再玩一天</button><button type="button" disabled data-do="play" >玩到满级</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>原题要求 30 天内满级。另试一个节奏目标，让玩家首日至少到 10 级，第 28 至 30 天满级。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：考虑前期留存和后期延长的平衡。</p>
 <details>
 <summary>参考答案</summary>
-<p>使用分段函数设计：</p>
-<ul>
-<li>1-10级：线性增长，每级需要 $100 \times n$ 经验</li>
-<li>11-30级：二次增长，每级需要 $50 \times n^2$ 经验  </li>
-<li>31-50级：指数增长，每级需要 $1000 \times 1.15^{n-30}$ 经验</li>
-</ul>
-<p>时间分配：</p>
-<ul>
-<li>1-10级：2小时（首日完成）</li>
-<li>11-30级：20小时（10天）</li>
-<li>31-50级：38小时（19天）</li>
-</ul>
-<p>每小时经验获取：当前等级 × 100</p>
+
+<p>一种做法是先定每日经验，再反推 49 次升级需要多少经验。角色从 1 级开始，每天玩 2 小时，每小时拿 6300 经验。30 天的总预算是 30 × 2 × 6300 = 378000 经验。</p>
+<p>设 L 是升级前的等级。每次所需经验为 600 + 200 × (L − 1) + 540 × max(0, L − 29)。前 29 次每次比上次多 200 经验，从 30 级升 31 级起，每次比上次多 740 经验。</p>
+<p>先看第一天。前 9 次升级合计 9 × 600 + 200 × (0 + … + 8) = 12600，正好升到 10 级。</p>
+<p>再看全程。49 次共需 49 × 600 + 200 × 1176 + 540 × 210 = 378000 经验。其中 1176 是 0 到 48 的和，210 是 1 到 20 的和。经验可以结转，满级时间正好是 60 小时，也就是第 30 天。</p>
+<p>这只是一组可行参数。要让前期升级更快，可以降低起步值，再调高后期增量，观察玩家在哪些天升不了一级。</p>
+<button class="growth-example" disabled data-example="1">在第 1 题试用示例参数</button>
 </details>
-<h4 id="2_1">题目2：属性成长计算</h4>
+<h4 id="exercise-2"><span id="2_1"></span>题目2：属性成长计算</h4>
 <p>某角色基础攻击力100，每级成长20点，在20级、40级、60级有突破，突破分别提供+50、+100、+200额外攻击力。装备提供30%攻击力加成。计算60级时的最终攻击力。</p>
+
+<!-- growth-lab:2 -->
+<section class="growth-lab" data-growth="2" aria-labelledby="growth-2-title">
+<h5 id="growth-2-title">从 19 级升到 20 级，这一跳多了什么？</h5>
+<p class="g-guide">拖动观察等级，在每次突破前后各停一次。把装备加成调到零，再穿回来，比较两条线。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">1 级有 100 攻击。20、40、60 级分别再加 50、100、200。先合计基础、升级和已解锁的突破，再算装备加成。回放从 1 级开始。</p>
+
+<div class="g-fields"><label><span>观察等级</span><output>1级</output><input type="range" data-key="level" disabled min="1" max="60" step="1" value="1"></label><label><span>每级成长</span><output>20点</output><input type="range" data-key="growth" disabled min="10" max="40" step="1" value="20"></label><label><span>装备加成</span><output>30%</output><input type="range" data-key="gear" disabled min="0" max="50" step="5" value="30"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>穿装备前后，攻击如何变化？</h6><div class="g-graphic"><div class="g-axis"><span>攻击力</span><span>→ 等级</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="穿装备前后，攻击如何变化？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="穿装备前后，攻击如何变化？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">1250</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">2500</text><text x="55" y="163" text-anchor="start">1</text><text x="119.32203389830508" y="163" text-anchor="middle">16</text><text x="183.64406779661016" y="163" text-anchor="middle">31</text><text x="243.67796610169492" y="163" text-anchor="middle">45</text><text x="308" y="163" text-anchor="end">60</text><polyline class="g-line g-color-0" points="55.00,136.92 59.29,135.90 63.58,134.89 67.86,133.87 72.15,132.86 76.44,131.84 80.73,130.82 85.02,129.81 89.31,128.79 93.59,127.78 97.88,126.76 102.17,125.74 106.46,124.73 110.75,123.71 115.03,122.70 119.32,121.68 123.61,120.66 127.90,119.65 132.19,118.63 136.47,115.08 140.76,114.06 145.05,113.04 149.34,112.03 153.63,111.01 157.92,110.00 162.20,108.98 166.49,107.96 170.78,106.95 175.07,105.93 179.36,104.92 183.64,103.90 187.93,102.88 192.22,101.87 196.51,100.85 200.80,99.84 205.08,98.82 209.37,97.80 213.66,96.79 217.95,95.77 222.24,89.68 226.53,88.66 230.81,87.64 235.10,86.63 239.39,85.61 243.68,84.60 247.97,83.58 252.25,82.56 256.54,81.55 260.83,80.53 265.12,79.52 269.41,78.50 273.69,77.48 277.98,76.47 282.27,75.45 286.56,74.44 290.85,73.42 295.14,72.40 299.42,71.39 303.71,70.37 308.00,59.20"/><polyline class="g-line g-color-1" points="55.00,135.40 59.29,134.08 63.58,132.75 67.86,131.43 72.15,130.11 76.44,128.79 80.73,127.47 85.02,126.15 89.31,124.83 93.59,123.51 97.88,122.19 102.17,120.87 106.46,119.55 110.75,118.23 115.03,116.90 119.32,115.58 123.61,114.26 127.90,112.94 132.19,111.62 136.47,107.00 140.76,105.68 145.05,104.36 149.34,103.04 153.63,101.72 157.92,100.39 162.20,99.07 166.49,97.75 170.78,96.43 175.07,95.11 179.36,93.79 183.64,92.47 187.93,91.15 192.22,89.83 196.51,88.51 200.80,87.19 205.08,85.87 209.37,84.55 213.66,83.22 217.95,81.90 222.24,73.98 226.53,72.66 230.81,71.34 235.10,70.02 239.39,68.70 243.68,67.37 247.97,66.05 252.25,64.73 256.54,63.41 260.83,62.09 265.12,60.77 269.41,59.45 273.69,58.13 277.98,56.81 282.27,55.49 286.56,54.17 290.85,52.85 295.14,51.53 299.42,50.20 303.71,48.88 308.00,34.35"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 装备前</span><span class="g-color-1">┄┄ 装备后</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>1 级的攻击来自哪里？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>点</span><span>100</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>基础</span><span class="g-track"><i style="width:100%"></i></span>
+                <strong class="g-reading">100</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>升级</span><span class="g-track"><i style="width:0%"></i></span>
+                <strong class="g-reading">0</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>突破</span><span class="g-track"><i style="width:0%"></i></span>
+                <strong class="g-reading">0</strong></button><button type="button" class="g-bar g-color-0" disabled data-bar="3">
+                <span>装备</span><span class="g-track"><i style="width:30%"></i></span>
+                <strong class="g-reading">30</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>装备前攻击<strong>100 点</strong></div><div>装备后攻击<strong>130 点</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>60 级成长量<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>60 级装备前<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>60 级装备后<input disabled data-guess="2" inputmode="decimal" autocomplete="off" placeholder="保留 2 位小数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">角色从 1 级开始。先穿好装备，再升一级，留意攻击的变化。</p><div class="g-meters"><div><div class="g-meter-label"><span>当前等级</span><b>1级</b></div>
+            <div class="g-track"><i style="width:1.6666666666666667%"></i></div></div><div><div class="g-meter-label"><span>完成突破</span><b>0次</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="59" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >升一级</button><button type="button" disabled data-do="play" >升到 60 级</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>观察等级和回放同步。试算按当前参数算到 60 级。核对原题时，设每级成长 20 点、装备加成 30%。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：注意计算顺序。</p>
 <details>
 <summary>参考答案</summary>
@@ -1390,9 +1480,58 @@ $$\text{下次奖励时间} = T_{base} \times (1 + 0.1 \times \sqrt{\text{当前
 <li>装备加成：1630 × 1.3 = 2119</li>
 </ol>
 <p>最终攻击力：2119</p>
+<button class="growth-example" disabled data-example="2">在第 2 题试用示例参数</button>
 </details>
-<h4 id="3">题目3：战力权重设计</h4>
+<h4 id="exercise-3"><span id="3"></span>题目3：战力权重设计</h4>
 <p>设计一个战力计算公式，包含以下属性：攻击力、防御力、生命值、暴击率、暴击伤害。要求战力数值在1000-100000之间。</p>
+
+<!-- growth-lab:3 -->
+<section class="growth-lab" data-growth="3" aria-labelledby="growth-3-title">
+<h5 id="growth-3-title">改一项权重，谁的评分变得最多？</h5>
+<p class="g-guide">先让三个角色的评分都落在题目范围内，再看中期角色的五项贡献。改动权重后重放训练，比较评分与实际伤害。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">战力等于各属性乘其权重后相加。暴击率和暴击总倍率按小数代入。训练目标无防御，三人各打 10 次，依次固定为 1、3、5 次暴击，普通一击等于攻击力。</p>
+<div class="g-material"><table><thead><tr><th>阶段</th><th>初期</th><th>中期</th><th>后期</th></tr></thead><tbody><tr><td>攻击</td><td>200</td><td>2000</td><td>25000</td></tr><tr><td>防御</td><td>100</td><td>1500</td><td>20000</td></tr><tr><td>生命</td><td>2000</td><td>20000</td><td>300000</td></tr><tr><td>暴击率</td><td>10%</td><td>30%</td><td>50%</td></tr><tr><td>暴击总倍率</td><td>150%</td><td>150%</td><td>200%</td></tr></tbody></table></div>
+<div class="g-fields"><label><span>攻击权重</span><output>1.2</output><input type="range" data-key="atk" disabled min="0" max="2" step="0.1" value="1.2"></label><label><span>防御权重</span><output>1</output><input type="range" data-key="def" disabled min="0" max="2" step="0.1" value="1"></label><label><span>生命权重</span><output>0.22</output><input type="range" data-key="hp" disabled min="0" max="0.3" step="0.01" value="0.22"></label><label><span>暴击率权重</span><output>1000</output><input type="range" data-key="crit" disabled min="0" max="4000" step="100" value="1000"></label><label><span>暴击总倍率权重</span><output>600</output><input type="range" data-key="mult" disabled min="0" max="2000" step="100" value="600"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>三位角色的面板战力</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>点</span><span>15万</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>初期</span><span class="g-track"><i style="width:1.1866666666666668%"></i></span>
+                <strong class="g-reading">1780</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>中期</span><span class="g-track"><i style="width:6.333333333333333%"></i></span>
+                <strong class="g-reading">9500</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>后期</span><span class="g-track"><i style="width:78.46666666666667%"></i></span>
+                <strong class="g-reading">117700</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>中期角色的战力由哪些属性贡献？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>点</span><span>4500</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>攻击</span><span class="g-track"><i style="width:53.333333333333336%"></i></span>
+                <strong class="g-reading">2400</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>防御</span><span class="g-track"><i style="width:33.333333333333336%"></i></span>
+                <strong class="g-reading">1500</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>生命</span><span class="g-track"><i style="width:97.77777777777777%"></i></span>
+                <strong class="g-reading">4400</strong></button><button type="button" class="g-bar g-color-0" disabled data-bar="3">
+                <span>暴击率</span><span class="g-track"><i style="width:6.666666666666667%"></i></span>
+                <strong class="g-reading">300</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="4">
+                <span>暴击总倍率</span><span class="g-track"><i style="width:20%"></i></span>
+                <strong class="g-reading">900</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>最低战力<strong>1780 点</strong></div><div>最高战力<strong>117700 点</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>初期战力<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>中期战力<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>后期战力<input disabled data-guess="2" inputmode="decimal" autocomplete="off" placeholder="填整数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">三位角色来到训练场。记下每人的十击伤害，再改一个权重试试看。</p><div class="g-meters"><div><div class="g-meter-label"><span>面板战力</span><b>0点</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div><div><div class="g-meter-label"><span>十击伤害</span><b>0点</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="3" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >下一位试打</button><button type="button" disabled data-do="play" >三人都试打</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>用上表三个样本验算。五项权重都要为正，每位角色的战力都在 1000 到 100000 之间。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：考虑不同属性的价值差异。</p>
 <details>
 <summary>参考答案</summary>
@@ -1407,89 +1546,171 @@ $$CP = ATK \times 1.0 + DEF \times 0.8 + HP \times 0.1 + CritRate \times 2000 + 
 <li>暴击伤害：150% → 1500战力</li>
 <li>总战力：7300</li>
 </ul>
-<p>该公式确保早期角色约1000-5000战力，后期可达50000-100000。</p>
-
-<!-- formula-chart:exercise-weighted-power -->
-<figure class="formula-chart" data-formulas="44">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter2/exercise-weighted-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-exercise-weighted-power" aria-label="打开大图：练习答案的7300战力从哪里来">
-    <img src="assets/formula-charts/chapter2/exercise-weighted-power.svg" alt="五维属性在练习角色战力中的贡献堆叠条" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-exercise-weighted-power"><span>公式图解</span>暴击率按0.30、暴伤按1.50代入；使用答案给出的角色数值。</figcaption>
-</figure>
+<p>同一组权重代入题下的初期和后期样本，得到 2180 和 74000。三个样本都在要求的区间内。还要用实际属性上下界复查，不能据此保证所有角色都符合。改动权重只会改变面板评分，训练场的十击伤害不会随之改变。</p>
+<button class="growth-example" disabled data-example="3">在第 3 题试用示例参数</button>
 </details>
-<h4 id="4">题目4：突破材料规划</h4>
+<h4 id="exercise-4"><span id="4"></span>题目4：突破材料规划</h4>
 <p>设计一个5次突破的材料需求方案，保证玩家平均每周可完成一次突破（前期），后期逐渐放缓。</p>
+
+<!-- growth-lab:4 -->
+<section class="growth-lab" data-growth="4" aria-labelledby="growth-4-title">
+<h5 id="growth-4-title">下一次突破，还要等哪一种材料？</h5>
+<p class="g-guide">表中加粗的数字会跟着滑块变。按列累加需求，找出每次最晚凑齐的材料。试着只改一个数，观察后续等待时间。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">从空背包开始。每天领普通 10 个、稀有 2 个，偶数日另领史诗 1 个。当天够用就突破并扣料，余料留在背包里。横条越长，这次突破等得越久。</p>
+<div class="g-material"><table><thead><tr><th>突破次数</th><th>普通</th><th>稀有</th><th>史诗</th></tr></thead><tbody><tr><td>1</td><td><strong data-cost="first">40</strong></td><td>10</td><td>1</td></tr><tr><td>2</td><td>60</td><td><strong data-cost="second">12</strong></td><td>3</td></tr><tr><td>3</td><td>70</td><td><strong data-cost="third">14</strong></td><td>5</td></tr><tr><td>4</td><td>90</td><td>18</td><td><strong data-cost="fourth">5</strong></td></tr><tr><td>5</td><td>120</td><td>22</td><td><strong data-cost="fifth">5</strong></td></tr></tbody></table></div>
+<div class="g-fields"><label><span>第 1 次普通</span><output>40个</output><input type="range" data-key="first" disabled min="30" max="100" step="10" value="40"></label><label><span>第 2 次稀有</span><output>12个</output><input type="range" data-key="second" disabled min="10" max="30" step="2" value="12"></label><label><span>第 3 次稀有</span><output>14个</output><input type="range" data-key="third" disabled min="12" max="36" step="2" value="14"></label><label><span>第 4 次史诗</span><output>5个</output><input type="range" data-key="fourth" disabled min="3" max="15" step="1" value="5"></label><label><span>第 5 次史诗</span><output>5个</output><input type="range" data-key="fifth" disabled min="5" max="20" step="1" value="5"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>各材料的累计需求在哪天凑齐？</h6><div class="g-graphic"><div class="g-axis"><span>到货日</span><span>→ 突破次数</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="各材料的累计需求在哪天凑齐？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="各材料的累计需求在哪天凑齐？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">20</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">40</text><text x="55" y="163" text-anchor="start">1</text><text x="118.25" y="163" text-anchor="middle">2</text><text x="181.5" y="163" text-anchor="middle">3</text><text x="244.75" y="163" text-anchor="middle">4</text><text x="308" y="163" text-anchor="end">5</text><polyline class="g-line g-color-0" points="55.00,129.30 118.25,110.25 181.50,88.03 244.75,59.45 308.00,21.35"/><polyline class="g-line g-color-1" points="55.00,126.13 118.25,107.08 181.50,84.85 244.75,56.28 308.00,21.35"/><polyline class="g-line g-color-2" points="55.00,135.65 118.25,116.60 181.50,84.85 244.75,53.10 308.00,21.35"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 普通</span><span class="g-color-1">┄┄ 稀有</span><span class="g-color-2">··· 史诗</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>每次突破分别等了多久？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>天</span><span>10</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>第 1 次</span><span class="g-track"><i style="width:50%"></i></span>
+                <strong class="g-reading">5</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>第 2 次</span><span class="g-track"><i style="width:60%"></i></span>
+                <strong class="g-reading">6</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>第 3 次</span><span class="g-track"><i style="width:70%"></i></span>
+                <strong class="g-reading">7</strong></button><button type="button" class="g-bar g-color-0" disabled data-bar="3">
+                <span>第 4 次</span><span class="g-track"><i style="width:100%"></i></span>
+                <strong class="g-reading">10</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="4">
+                <span>第 5 次</span><span class="g-track"><i style="width:100%"></i></span>
+                <strong class="g-reading">10</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>前三次平均等待<strong>6 天</strong></div><div>全部完成<strong>第 38 天</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>第三次完成日<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>第五次完成日<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">背包是空的。领一天材料，看看三种库存怎样变化。</p><div class="g-meters"><div><div class="g-meter-label"><span>已突破</span><b>0次</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div><div><div class="g-meter-label"><span>备料进度</span><b>0%</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="38" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >领取一天</button><button type="button" disabled data-do="play" >领到第五次突破</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>本次练习把前期定为前三次，每次等 6 至 8 天，三次共 21 天。第四、五次的等待时间要比前一次更长。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：考虑材料获取的时间门限制。</p>
 <details>
 <summary>参考答案</summary>
-<p>材料需求设计：</p>
-<div class="codehilite"><pre><span></span><code>突破次数  普通材料  稀有材料  史诗材料  获取天数
-1        20       5        0        3
-2        40       10       1        5
-3        80       20       3        7
-4        160      40       5        14
-5        320      80       10       21
-</code></pre></div>
 
-<p>每日产出设定：</p>
-<ul>
-<li>普通材料：10-15个/天</li>
-<li>稀有材料：2-3个/天</li>
-<li>史诗材料：0.5个/天（副本限制）</li>
-</ul>
-<p>这样保证前3次突破在2周内完成，后2次需要1个月。</p>
+<p>先把前期定义为前三次突破，每次相隔 6 到 8 天，三次共 21 天。初始背包为空，每天领 10 个普通和 2 个稀有材料，每逢偶数日再领 1 个史诗材料。当天领取后扣除本次消耗，剩余材料留到下次。</p>
+<table class="growth-materials"><thead><tr><th>次数</th><th>普通</th><th>稀有</th><th>史诗</th><th>完成日</th><th>间隔</th></tr></thead><tbody><tr><td>1</td><td>60</td><td>10</td><td>1</td><td>6</td><td>6 天</td></tr><tr><td>2</td><td>60</td><td>16</td><td>3</td><td>13</td><td>7 天</td></tr><tr><td>3</td><td>70</td><td>16</td><td>5</td><td>21</td><td>8 天</td></tr><tr><td>4</td><td>90</td><td>18</td><td>7</td><td>32</td><td>11 天</td></tr><tr><td>5</td><td>120</td><td>22</td><td>8</td><td>48</td><td>16 天</td></tr></tbody></table>
+<p>逐列累加消耗。普通总量除以 10、稀有总量除以 2，分别向上取整。史诗总量乘 2，取这三个日期中最晚的一天。</p>
+<p>例如第三次累计要 190 个普通、42 个稀有和 9 个史诗，分别在第 19、21、18 天凑齐，所以第 21 天才能突破。最后两次的瓶颈换成了史诗材料，等待时间拉长到 11 天和 16 天。</p>
+<button class="growth-example" disabled data-example="4">在第 4 题试用示例参数</button>
 </details>
 <h3 id="_44">挑战题（设计与优化）</h3>
-<h4 id="5">题目5：防通胀等级系统</h4>
+<h4 id="exercise-5"><span id="5"></span>题目5：防通胀等级系统</h4>
 <p>设计一个可以无限扩展但不会数值通胀的等级系统。要求支持持续运营5年以上，每3个月开放一次等级上限。</p>
+
+<!-- growth-lab:5 -->
+<section class="growth-lab" data-growth="5" aria-labelledby="growth-5-title">
+<h5 id="growth-5-title">每三个月开一批新等级，五年后还能变强吗？</h5>
+<p class="g-guide">先看直接升级的曲线，再调每季级数和高等级效率。试一试封顶后，哪一季开始没有属性收益。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">从 50 级开始，每季升满新开放的等级。每百级新增等级分别按 100%、50%、25% 折算，超出 300 的部分按滑块折算。两条线都用 1000 × log₁₀(1 + 0.1 × 等级)，调整线代入折算等级后再封顶。</p>
+
+<div class="g-fields"><label><span>每季开放</span><output>20级</output><input type="range" data-key="step" disabled min="5" max="30" step="5" value="20"></label><label><span>300 级后效率</span><output>20%</output><input type="range" data-key="tail" disabled min="5" max="25" step="5" value="20"></label><label><span>属性上限</span><output></output><select disabled data-key="limit"><option value="0" selected>不封顶</option><option value="1">1200 点</option><option value="2">1400 点</option><option value="3">1600 点</option></select></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>每季升满后的属性</h6><div class="g-graphic"><div class="g-axis"><span>属性 / 点</span><span>→ 季度</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="每季升满后的属性，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="每季升满后的属性"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">1000</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">2000</text><text x="55" y="163" text-anchor="start">0</text><text x="118.25" y="163" text-anchor="middle">5</text><text x="181.5" y="163" text-anchor="middle">10</text><text x="244.75" y="163" text-anchor="middle">15</text><text x="308" y="163" text-anchor="end">20</text><polyline class="g-line g-color-0" points="55.00,92.59 67.65,84.65 80.30,78.50 92.95,73.47 105.60,69.22 118.25,65.54 130.90,62.29 143.55,59.38 156.20,56.76 168.85,54.36 181.50,52.15 194.15,50.11 206.80,48.20 219.45,46.42 232.10,44.75 244.75,43.17 257.40,41.68 270.05,40.27 282.70,38.92 295.35,37.64 308.00,36.41"/><polyline class="g-line g-color-1" points="55.00,92.59 67.65,84.65 80.30,78.50 92.95,74.65 105.60,72.35 118.25,70.22 130.90,68.25 143.55,66.41 156.20,65.11 168.85,64.28 181.50,63.46 194.15,62.68 206.80,61.91 219.45,61.24 232.10,60.65 244.75,60.08 257.40,59.52 270.05,58.97 282.70,58.44 295.35,57.91 308.00,57.39"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 直接按等级计算</span><span class="g-color-1">┄┄ 应用当前规则</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>这一季比上一季多了多少？</h6><div class="g-graphic"><div class="g-axis"><span>新增 / 点</span><span>→ 季度</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="这一季比上一季多了多少？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="这一季比上一季多了多少？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">75</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">150</text><text x="55" y="163" text-anchor="start">1</text><text x="121.57894736842105" y="163" text-anchor="middle">6</text><text x="188.1578947368421" y="163" text-anchor="middle">11</text><text x="241.42105263157896" y="163" text-anchor="middle">15</text><text x="308" y="163" text-anchor="end">20</text><polyline class="g-line g-color-0" points="55.00,36.22 68.32,59.95 81.63,90.61 94.95,111.34 108.26,113.70 121.58,115.72 134.89,117.48 148.21,124.62 161.53,130.86 174.84,131.18 188.16,131.49 201.47,131.79 214.79,133.04 228.11,134.22 241.42,134.38 254.74,134.53 268.05,134.68 281.37,134.83 294.68,134.96 308.00,135.09"/><polyline class="g-line g-color-1" points="55.00,140.31 308.00,140.31"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 当前规则的增量</span><span class="g-color-1">┄┄ 练习目标</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>五年后等级<strong>450 级</strong></div><div>五年后属性<strong>1332.44 点</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>五年后等级<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>折算等级<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="保留 2 位小数"></label><label>五年后属性<input disabled data-guess="2" inputmode="decimal" autocomplete="off" placeholder="保留 2 位小数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">我已达到 50 级，等下个季度开放新等级。</p><div class="g-meters"><div><div class="g-meter-label"><span>已过季度</span><b>0季</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div><div><div class="g-meter-label"><span>当前属性</span><b>778.151点</b></div>
+            <div class="g-track"><i style="width:40.95532896756019%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="20" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >体验下一季</button><button type="button" disabled data-do="play" >体验五年</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>教学检验只看这一项属性。设长期上限不超过 1400 点，前 20 季每季至少增加 2 点。封顶后还可以安排什么成长目标？</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：考虑对数增长或软上限机制。</p>
 <details>
 <summary>参考答案</summary>
-<p>核心设计：</p>
-<ol>
-<li>
-<p><strong>对数增长模型</strong>：
-$$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$</p>
-</li>
-<li>
-<p><strong>软上限递减</strong>：
-- 1-100级：100%效率
-- 101-200级：50%效率<br />
-- 201-300级：25%效率
-- 301+级：10%效率</p>
-</li>
-<li>
-<p><strong>横向扩展</strong>：
-每个版本不只提升等级上限，还增加新的成长维度：</p>
-</li>
-</ol>
-<ul>
-<li>1.0：基础等级</li>
-<li>2.0：觉醒等级（独立计算）</li>
-<li>3.0：共鸣等级（影响技能）</li>
-<li>4.0：超越等级（解锁特殊能力）</li>
-</ul>
-<ol start="4">
-<li><strong>相对值显示</strong>：
-战力显示为服务器排名百分比，而非绝对数值。</li>
-</ol>
-<p>这种设计可以保证数值增长始终在可控范围内。</p>
-
-<!-- formula-chart:exercise-log-growth -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="45">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-log-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-log-growth" title="交互图表：对数增长很慢，但并不等于有上限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-log-growth"><span>公式图解</span>严格按答案原式计算，并用更长等级范围检验‘不会通胀’的说法。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-log-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
+<p>先算有效等级，再把有效等级代入下式。</p>
+<p>$$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$</p>
+<p>前 100 级全部计入。第 101 至 200 级每级计 0.5 级，第 201 至 300 级每级计 0.25 级，再往后每级计 0.1 级。</p>
+<p>设计版本奖励时，可以把一部分成长放在新技能和新玩法上。例如觉醒时解锁一个技能槽，共鸣时让玩家在两种技能效果中任选一种。</p>
+<p>对数增长仍然没有固定上限，分段效率要按每一段新增的等级计算。举例从 50 级起，每季度加 15 级，五年开放 20 次，等级上限达到 350。有效等级为 100 + 100 × 0.5 + 100 × 0.25 + 50 × 0.1 = 180。代入上面的对数公式，得到约 1278.75 点。再设 1400 点的硬上限，超过后让新等级提供技能选择或玩法解锁。把面板战力换成百分比排名，只改变了显示方式，控制实际属性还得靠成长规则。</p>
+<button class="growth-example" disabled data-example="5">在第 5 题试用示例参数</button>
 </details>
-<h4 id="6">题目6：动态平衡的多路线成长</h4>
+<h4 id="exercise-6"><span id="6"></span>题目6：动态平衡的多路线成长</h4>
 <p>设计一个包含3条不同成长路线的系统，要求：</p>
 <ol>
 <li>每条路线有明显特色</li>
 <li>可以中途切换但有成本</li>
 <li>自动平衡机制防止某路线过强</li>
 </ol>
+
+<!-- growth-lab:6 -->
+<section class="growth-lab" data-growth="6" aria-labelledby="growth-6-title">
+<h5 id="growth-6-title">大家都选同一条路线时，转去冷门路线值得吗？</h5>
+<p class="g-guide">改动三条路线的人数，比较每周结算的经验倍率。从力量转线后，几天能补回损失的经验？第 8 天尝试转回力量。</p>
+<div class="g-panel g-controls">
+<p class="g-rules">选择率 = 路线人数 ÷ 总人数，经验倍率 = 1 + 补偿系数 ÷（选择率 + 0.5）。模拟中两周人数固定。角色 30 级，起始路线经验 1 万。每次转线花 3 万金币和 1 块石头，冷却 7 天。先转线再领 1000 × 倍率的经验，不取整。</p>
+<div class="g-material"><table><thead><tr><th>路线</th><th>角色特色</th><th>取舍</th></tr></thead><tbody><tr><td>力量</td><td>生命与物攻</td><td>魔攻较低</td></tr><tr><td>敏捷</td><td>攻速与暴击</td><td>生命较少</td></tr><tr><td>智力</td><td>魔法与控制</td><td>防御较低</td></tr></tbody></table></div>
+<div class="g-fields"><label><span>力量人数</span><output>65人</output><input type="range" data-key="power" disabled min="5" max="100" step="5" value="65"></label><label><span>敏捷人数</span><output>25人</output><input type="range" data-key="speed" disabled min="0" max="100" step="5" value="25"></label><label><span>智力人数</span><output>10人</output><input type="range" data-key="magic" disabled min="0" max="100" step="5" value="10"></label><label><span>补偿系数</span><output>0</output><input type="range" data-key="bonus" disabled min="0" max="0.6" step="0.05" value="0"></label><label><span>转线保留经验</span><output>100%</output><input type="range" data-key="keep" disabled min="50" max="100" step="5" value="100"></label><label><span>先转去哪条路线</span><output></output><select disabled data-key="target"><option value="0" selected>敏捷</option><option value="1">智力</option></select></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>三条路线各占多少人？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>%</span><span>100</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>力量</span><span class="g-track"><i style="width:65%"></i></span>
+                <strong class="g-reading">65</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>敏捷</span><span class="g-track"><i style="width:25%"></i></span>
+                <strong class="g-reading">25</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>智力</span><span class="g-track"><i style="width:10%"></i></span>
+                <strong class="g-reading">10</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>同样玩一天能拿多少经验？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>点</span><span>2200</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>力量</span><span class="g-track"><i style="width:45.45454545454545%"></i></span>
+                <strong class="g-reading">1000</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>敏捷</span><span class="g-track"><i style="width:45.45454545454545%"></i></span>
+                <strong class="g-reading">1000</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>智力</span><span class="g-track"><i style="width:45.45454545454545%"></i></span>
+                <strong class="g-reading">1000</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>首转路线倍率<strong>1 倍</strong></div><div>冷门比热门多得<strong>0%</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>首转路线占比（%）<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="保留 2 位小数"></label><label>第 1 天结余经验<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="保留 2 位小数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">我走力量路线，有 1 万路线经验、6 万金币和 2 块洗点石。明天转去敏捷路线。</p><div class="g-meters"><div><div class="g-meter-label"><span>路线经验</span><b>10000点</b></div>
+            <div class="g-track"><i style="width:24.390243902439025%"></i></div></div><div><div class="g-meter-label"><span>洗点石</span><b>2块</b></div>
+            <div class="g-track"><i style="width:100%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="14" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >过一天</button><button type="button" disabled data-do="play" >体验两周</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>教学检验要求转线有经验损失，但保留至少 70%。试一组人数不同的路线，冷门经验倍率应更高，但不得高出热门路线 25% 以上。战斗强弱还需实测。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：参考MOBA游戏的动态平衡。</p>
 <details>
 <summary>参考答案</summary>
@@ -1520,30 +1741,64 @@ $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$</p
 </ul>
 <p><strong>动态平衡</strong>：
 $$\text{路线加成} = 1 + \frac{0.3}{\text{选择率} + 0.5}$$
-当某路线选择率过高时，自动降低其加成。每周根据数据更新一次。</p>
-
-<!-- formula-chart:exercise-route-balance -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="46">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-route-balance.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-route-balance" title="交互图表：冷门路线加成高，热门路线却没有被削弱；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-route-balance"><span>公式图解</span>选择率按0–1输入；0%时1.6倍，100%时仍为1.2倍。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-route-balance.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
+每周按人数占比更新一次经验加成。以力量、敏捷、智力各有 60、30、10 人为例，经验倍率分别约为 1.273、1.375、1.500。冷门路线升级较快，是否在战斗中过强仍要实测。</p>
+<p>再看一次转线。30 级角色有 10000 路线经验、60000 金币和 2 块洗点石。第 1 天从力量转到智力，扣 30000 金币和 1 块石头，保留 8000 经验。当天再领 1000 × 1.5 经验，日终有 9500 经验。第 8 天才可再次转线。</p>
+<button class="growth-example" disabled data-example="6">在第 6 题试用示例参数</button>
 </details>
-<h4 id="7">题目7：转生系统收益模型</h4>
+<h4 id="exercise-7"><span id="7"></span>题目7：转生系统收益模型</h4>
 <p>某游戏计划加入转生系统，如何设计转生收益，使得：</p>
 <ol>
 <li>每次转生都有明显提升感</li>
 <li>不会导致新老玩家差距过大</li>
 <li>第10次转生后仍有追求动力</li>
 </ol>
+
+<!-- growth-lab:7 -->
+<section class="growth-lab" data-growth="7" aria-labelledby="growth-7-title">
+<h5 id="growth-7-title">第十次转生后，我还能得到什么？</h5>
+<p class="g-guide">比较第 10 和第 11 转。再把次数拉到 80，观察继承率和对战差距。哪一种奖励能一直积累？</p>
+<div class="g-panel g-controls">
+<p class="g-rules">转生 n 次。继承从 10% 起算，前 10 转每转加 5 个百分点，之后每转减 1 个百分点，再应用下限。累计点数取「基础点数 × n + 50n² ÷ (n + 5)」的整数部分。对新人差距按 √n × 对战系数计算，再应用上限。</p>
+
+<div class="g-fields"><label><span>计划转生</span><output>20次</output><input type="range" data-key="rounds" disabled min="11" max="80" step="1" value="20"></label><label><span>每转基础点数</span><output>75点</output><input type="range" data-key="base" disabled min="50" max="100" step="5" value="75"></label><label><span>继承率下限</span><output>0%</output><input type="range" data-key="floor" disabled min="0" max="30" step="5" value="0"></label><label><span>对战系数</span><output>12%</output><input type="range" data-key="coefficient" disabled min="5" max="20" step="1" value="12"></label><label><span>对战差距上限</span><output>60%</output><input type="range" data-key="cap" disabled min="20" max="100" step="5" value="60"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>继承和对战差距如何变化？</h6><div class="g-graphic"><div class="g-axis"><span>百分比 / %</span><span>→ 转生次数</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="继承和对战差距如何变化？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="继承和对战差距如何变化？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">30</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">60</text><text x="55" y="163" text-anchor="start">0</text><text x="118.25" y="163" text-anchor="middle">5</text><text x="181.5" y="163" text-anchor="middle">10</text><text x="244.75" y="163" text-anchor="middle">15</text><text x="308" y="163" text-anchor="end">20</text><polyline class="g-line g-color-0" points="55.00,120.83 67.65,110.25 80.30,99.67 92.95,89.08 105.60,78.50 118.25,67.92 130.90,57.33 143.55,46.75 156.20,36.17 168.85,25.58 181.50,15.00 194.15,17.12 206.80,19.23 219.45,21.35 232.10,23.47 244.75,25.58 257.40,27.70 270.05,29.82 282.70,31.93 295.35,34.05 308.00,36.17"/><polyline class="g-line g-color-1" points="55.00,142.00 67.65,116.60 80.30,106.08 92.95,98.01 105.60,91.20 118.25,85.20 130.90,79.78 143.55,74.80 156.20,70.16 168.85,65.80 181.50,61.68 194.15,57.76 206.80,54.01 219.45,50.42 232.10,46.96 244.75,43.63 257.40,40.40 270.05,37.27 282.70,34.24 295.35,31.28 308.00,28.41"/><polyline class="g-line g-color-2" points="55.00,120.83 67.65,110.25 80.30,99.67 92.95,89.08 105.60,78.50 118.25,67.92 130.90,57.33 143.55,46.75 156.20,36.17 168.85,25.58 181.50,15.00 194.15,17.12 206.80,19.23 219.45,21.35 232.10,23.47 244.75,25.58 257.40,27.70 270.05,29.82 282.70,31.93 295.35,34.05 308.00,36.17"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 结算继承率</span><span class="g-color-1">┄┄ 对新人差距</span><span class="g-color-2">··· 未保底继承率</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>转生点数怎样积累？</h6><div class="g-graphic"><div class="g-axis"><span>点数</span><span>→ 转生次数</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="转生点数怎样积累？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="转生点数怎样积累？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">1250</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">2500</text><text x="55" y="163" text-anchor="start">0</text><text x="118.25" y="163" text-anchor="middle">5</text><text x="181.5" y="163" text-anchor="middle">10</text><text x="244.75" y="163" text-anchor="middle">15</text><text x="308" y="163" text-anchor="end">20</text><polyline class="g-line g-color-0" points="55.00,142.00 67.65,137.78 80.30,132.96 92.95,127.73 105.60,122.29 118.25,116.60 130.90,110.86 143.55,104.97 156.20,99.02 168.85,93.03 181.50,86.98 194.15,80.89 206.80,74.79 219.45,68.64 232.10,62.50 244.75,56.30 257.40,50.10 270.05,43.91 282.70,37.66 295.35,31.41 308.00,25.16"/><polyline class="g-line g-color-1" points="55.00,142.00 67.65,137.78 80.30,137.17 92.95,136.77 105.60,136.56 118.25,136.31 130.90,136.26 143.55,136.11 156.20,136.06 168.85,136.01 181.50,135.95 194.15,135.90 206.80,135.90 219.45,135.85 232.10,135.85 244.75,135.80 257.40,135.80 270.05,135.80 282.70,135.75 295.35,135.75 308.00,135.75"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 累计持有</span><span class="g-color-1">┄┄ 本转新得</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>最后一转新得<strong>123 点</strong></div><div>对新人差距<strong>53.67%</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>最后一转新得点数<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>最后继承率（%）<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">我还没转生。每次转生把点数存起来，看看哪次能再换一份奖励。</p><div class="g-meters"><div><div class="g-meter-label"><span>累计点数</span><b>0点</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div><div><div class="g-meter-label"><span>对新人差距</span><b>0%</b></div>
+            <div class="g-track"><i style="width:0%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="20" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >转生一次</button><button type="button" disabled data-do="play" >完成计划</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>教学检验要求每转至少新增 100 点，长期继承不低于 10%，对新人差距最多 35%。这些条件不能代替玩家对奖励价值的评价。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：考虑递减收益和上限设计。</p>
 <details>
 <summary>参考答案</summary>
 <p>转生收益模型：</p>
 <p><strong>基础属性继承</strong>：
 $$\text{继承率} = 0.1 + 0.05 \times \min(n, 10) - 0.01 \times \max(0, n-10)$$
-前10次每次+5%，之后递减。</p>
+前 10 转每次加 5 个百分点，之后每次减 1 个百分点。原式在第 70 转为零，第 71 转起为负。模拟结算时另设 10% 的继承下限。</p>
 <p><strong>转生点数系统</strong>：
 $$\text{点数} = 100 \times n + 50 \times n^2 / (n+5)$$
 分配选项：</p>
@@ -1563,17 +1818,10 @@ $$\text{点数} = 100 \times n + 50 \times n^2 / (n+5)$$
 <p><strong>差距控制</strong>：
 PVP中转生差距压缩：
 $$\text{实际差距} = \sqrt{\text{转生差}} \times 10\%$$</p>
-<p>这样10转vs新手，属性差距控制在31.6%以内。</p>
-
-<!-- formula-chart:exercise-rebirth -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="47,48,49">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-rebirth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-rebirth" title="交互图表：转生收益的追求、衰减与差距控制；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-rebirth"><span>公式图解</span>转生次数画到80以暴露负继承；转生差只接受非负值。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-rebirth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
+<p>按上式，10 转对新人的差距约为 31.62%。为限制更长期的差距，本例另设 35% 的对战上限。点数按累计值向下取整，转生时只发与上次的差额。第 10 转累计 1333 点，第 11 转累计 1478 点，因此新增 145 点。继承率从 60% 降到 59%，要结合点数能兑换的奖励，检验继续转生是否值得。</p>
+<button class="growth-example" disabled data-example="7">在第 7 题试用示例参数</button>
 </details>
-<h4 id="8">题目8：成长系统问题诊断</h4>
+<h4 id="exercise-8"><span id="8"></span>题目8：成长系统问题诊断</h4>
 <p>某游戏上线后数据显示：</p>
 <ul>
 <li>15级流失率40%（预期20%）</li>
@@ -1582,47 +1830,62 @@ $$\text{实际差距} = \sqrt{\text{转生差}} \times 10\%$$</p>
 <li>付费玩家与非付费玩家等级差距达到20级</li>
 </ul>
 <p>请分析问题原因并提出改进方案。</p>
+
+<!-- growth-lab:8 -->
+<section class="growth-lab" data-growth="8" aria-labelledby="growth-8-title">
+<h5 id="growth-8-title">复盘两位玩家的 40 天，先验证哪个猜想？</h5>
+<p class="g-guide">先只调一项，比较普通与付费玩家的等级。再观察普通玩家经过 15、30、45 级时遇到什么。哪些指标还得回到游戏里测？</p>
+<div class="g-panel g-controls">
+<p class="g-rules">假设普通玩家从 10 级、付费玩家从 30 级开始。每级 100 经验，14 升 15 额外需 100，过渡任务抵扣这笔额外需求。每天基础 100 经验，付费按倍率获得，普通在当天开始时落后才有追赶加成，最多追平。多余经验带入下一级。</p>
+
+<div class="g-fields"><label><span>过渡任务抵扣</span><output>0经验</output><input type="range" data-key="bridge" disabled min="0" max="100" step="25" value="0"></label><label><span>新玩法开放</span><output>35级</output><input type="range" data-key="unlock" disabled min="30" max="40" step="1" value="35"></label><label><span>45 级新目标</span><output>0个</output><input type="range" data-key="goals" disabled min="0" max="3" step="1" value="0"></label><label><span>付费经验倍率</span><output>1.5倍</output><input type="range" data-key="paid" disabled min="1" max="2" step="0.05" value="1.5"></label><label><span>落后追赶加成</span><output>0%</output><input type="range" data-key="catchup" disabled min="0" max="100" step="5" value="0"></label></div>
+<div class="g-actions"><button type="button" disabled data-do="read" aria-pressed="false">显示读数</button><button type="button" disabled data-do="reset" >恢复初始参数</button></div>
+<noscript>当前展示初始参数下的图形。启用 JavaScript 后即可试算和回放。</noscript>
+</div>
+<div class="g-pair"><figure class="g-panel g-chart" data-chart="0">
+<h6>两人每天到了几级？</h6><div class="g-graphic"><div class="g-axis"><span>等级</span><span>→ 天数</span></div>
+            <div class="g-plot" role="slider" tabindex="0" aria-label="两人每天到了几级？，左右键读数"><svg viewBox="0 0 320 174" role="img" aria-label="两人每天到了几级？"><line class="g-gridline" x1="55" x2="308" y1="142" y2="142"/>
+            <text x="50" y="146" text-anchor="end">0</text><line class="g-gridline" x1="55" x2="308" y1="78.5" y2="78.5"/>
+            <text x="50" y="82.5" text-anchor="end">45</text><line class="g-gridline" x1="55" x2="308" y1="15" y2="15"/>
+            <text x="50" y="19" text-anchor="end">90</text><text x="55" y="163" text-anchor="start">0</text><text x="118.25" y="163" text-anchor="middle">10</text><text x="181.5" y="163" text-anchor="middle">20</text><text x="244.75" y="163" text-anchor="middle">30</text><text x="308" y="163" text-anchor="end">40</text><polyline class="g-line g-color-0" points="55.00,127.89 61.33,126.48 67.65,125.07 73.97,123.66 80.30,122.24 86.63,122.24 92.95,120.83 99.28,119.42 105.60,118.01 111.92,116.60 118.25,115.19 124.58,113.78 130.90,112.37 137.22,110.96 143.55,109.54 149.88,108.13 156.20,106.72 162.53,105.31 168.85,103.90 175.18,102.49 181.50,101.08 187.82,99.67 194.15,98.26 200.47,96.84 206.80,95.43 213.13,94.02 219.45,92.61 225.78,91.20 232.10,89.79 238.43,88.38 244.75,86.97 251.07,85.56 257.40,84.14 263.73,82.73 270.05,81.32 276.38,79.91 282.70,78.50 289.02,77.09 295.35,75.68 301.68,74.27 308.00,72.86"/><polyline class="g-line g-color-1" points="55.00,99.67 61.33,98.26 67.65,95.43 73.97,94.02 80.30,91.20 86.63,89.79 92.95,86.97 99.28,85.56 105.60,82.73 111.92,81.32 118.25,78.50 124.58,77.09 130.90,74.27 137.22,72.86 143.55,70.03 149.88,68.62 156.20,65.80 162.53,64.39 168.85,61.57 175.18,60.16 181.50,57.33 187.82,55.92 194.15,53.10 200.47,51.69 206.80,48.87 213.13,47.46 219.45,44.63 225.78,43.22 232.10,40.40 238.43,38.99 244.75,36.17 251.07,34.76 257.40,31.93 263.73,30.52 270.05,27.70 276.38,26.29 282.70,23.47 289.02,22.06 295.35,19.23 301.68,17.82 308.00,15.00"/><g class="g-marker"></g></svg></div>
+            <div class="g-key"><span class="g-color-0">━━ 普通</span><span class="g-color-1">┄┄ 付费</span></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure><figure class="g-panel g-chart" data-chart="1">
+<h6>普通玩家在哪一天到达？</h6><div class="g-graphic"><div class="g-bars"><div class="g-axis"><span>0</span><span>天</span><span>40</span></div>
+                <button type="button" class="g-bar g-color-0" disabled data-bar="0">
+                <span>15 级</span><span class="g-track"><i style="width:15%"></i></span>
+                <strong class="g-reading">6</strong></button><button type="button" class="g-bar g-color-1" disabled data-bar="1">
+                <span>30 级</span><span class="g-track"><i style="width:52.5%"></i></span>
+                <strong class="g-reading">21</strong></button><button type="button" class="g-bar g-color-2" disabled data-bar="2">
+                <span>新玩法</span><span class="g-track"><i style="width:65%"></i></span>
+                <strong class="g-reading">26</strong></button><button type="button" class="g-bar g-color-0" disabled data-bar="3">
+                <span>45 级</span><span class="g-track"><i style="width:90%"></i></span>
+                <strong class="g-reading">36</strong></button></div></div>
+<figcaption aria-live="polite">悬浮、聚焦或轻点图形读数</figcaption></figure></div>
+<div class="g-stats"><div>40 天后等级差<strong>41 级</strong></div><div>到 30 级后再等<strong>5 天</strong></div></div>
+<form class="g-panel g-quiz"><h6>我的试算</h6><p>按当前参数计算，可只填一格。调参后保留草稿，需重新核对。</p>
+<div class="g-inputs"><label>到达 15 级的天数<input disabled data-guess="0" inputmode="decimal" autocomplete="off" placeholder="填整数"></label><label>第 40 天等级差<input disabled data-guess="1" inputmode="decimal" autocomplete="off" placeholder="填整数"></label></div><div class="g-actions"><button disabled type="submit">核对试算</button><p class="g-feedback" role="status"></p></div></form>
+<div class="g-panel g-player"><h6>玩家体验</h6>
+<div class="g-report" aria-live="polite"><p class="g-frame">我从 10 级出发，付费好友已到 30 级。我们每天各玩一次。</p><div class="g-meters"><div><div class="g-meter-label"><span>我</span><b>10级</b></div>
+            <div class="g-track"><i style="width:9.090909090909092%"></i></div></div><div><div class="g-meter-label"><span>付费好友</span><b>30级</b></div>
+            <div class="g-track"><i style="width:27.272727272727273%"></i></div></div></div></div>
+<label class="g-scrub">回放进度<input disabled type="range" min="0" max="40" value="0"></label>
+<div class="g-actions"><button type="button" disabled data-do="step" >过一天</button><button type="button" disabled data-do="play" >体验 40 天</button><button type="button" disabled data-do="rewind" >回到起点</button></div></div>
+<div class="g-test"><p>教学目标为普通玩家第 4 天内到 15 级、30 级有新玩法、45 级有目标，第 40 天差距不超过 10 级。流失、留存和在线时长的变化须实测。</p><button type="button" disabled data-do="check" >检查当前方案</button><div class="g-verdict" role="status"></div></div>
+</section>
+<!-- /growth-lab -->
+
 <p><strong>提示</strong>：从多个角度分析数据异常。</p>
 <details>
 <summary>参考答案</summary>
-<p><strong>问题诊断</strong>：</p>
-<ol>
-<li>
-<p><strong>15级高流失</strong>：
-- 可能原因：新手引导结束，难度突增
-- 验证方法：查看14-16级的任务完成率
-- 解决方案：增加过渡任务，调整难度曲线</p>
-</li>
-<li>
-<p><strong>30级留存低</strong>：
-- 可能原因：内容重复，缺乏新鲜感
-- 验证方法：统计功能解锁间隔
-- 解决方案：30级开放新玩法系统</p>
-</li>
-<li>
-<p><strong>45级时长骤降</strong>：
-- 可能原因：接近满级，目标缺失
-- 验证方法：查看45级玩家的活动参与率
-- 解决方案：引入转生或其他循环系统</p>
-</li>
-<li>
-<p><strong>付费差距过大</strong>：
-- 可能原因：付费加速过强
-- 验证方法：对比付费/非付费经验获取
-- 解决方案：
-  * 限制每日付费加速上限
-  * 增加非付费追赶机制
-  * 引入经验获取软上限</p>
-</li>
-</ol>
-<p><strong>综合改进方案</strong>：</p>
-<ol>
-<li>重新设计15-35级experience curve，平滑过渡</li>
-<li>每10级解锁重要功能，保持期待感</li>
-<li>45级开启转生系统，提供新目标</li>
-<li>调整付费加速上限为普通速度的2倍（原3-4倍）</li>
-<li>增加全服经验活动，帮助落后玩家追赶</li>
-</ol>
+
+<p>同一组数据可以有多种解释。先把玩家按注册批次、活跃天数和付费情况分组，再安排一次只改一个因素的试验。</p>
+<p>15 级流失率高出预期 20 个百分点。先查 14 到 16 级任务的失败次数和升级耗时。如果引导结束后经验需求突然增加，试加过渡任务，对比两个版本通过该关卡的人数。</p>
+<p>30 级日留存低于预期 15 个百分点。统计玩家多久没有遇到新玩法。给试验组提前开放一个系统，对照次日回访和玩法参与率。</p>
+<p>45 级后在线时长减半。先区分是目标做完了，还是玩家卡住了。对前一类玩家增加阶段目标，观察目标完成率和下一次上线时间。</p>
+<p>付费与非付费玩家相差 20 级。先按相同游玩时长比较经验来源，再分别测试限制付费加速、给落后玩家追赶加成。观察差距缩小的同时，检查两组玩家的升级节奏。</p>
+<p>用实验室复算一组进度。普通玩家从 10 级开始，付费玩家从 30 级开始。过渡任务抵消 100 点额外需求，付费倍率取 1.25，落后时追赶加成取 50%。30 级开放新玩法，45 级增加 2 个目标。普通玩家分别在第 4、14、24 天跨过 15、30、45 级，第 40 天两人分别为 70 和 80 级。</p>
+<p>上面的模拟只能验证进度和解锁时机。要判断流失率、留存率或在线时长是否改善，还要看真实对照组和试验组的数据。</p>
+<button class="growth-example" disabled data-example="8">在第 8 题试用示例参数</button>
 </details>
             </article>
             

@@ -177,7 +177,7 @@ FORMULA_DETAILS: dict[FormulaRef, tuple[str, str, str]] = {
     36: ("属性来源", "最终属性=成长+突破+装备+系统", "四类同单位贡献相加，形成最终属性"),
     37: ("等级碾压倍率", "差距=(1+等级差×k)ⁿ", "等级差为0时等于1，所以左侧实质是倍率"),
     38: ("伤害钳制", "倍率=clamp(1+0.02等级差,0.5,1.5)", "无论等级差多大，结果限制在0.5–1.5倍"),
-    39: ("成长断层", "Tₙ/Tₙ₋₁ > 1.5", "相邻等级停留时间突然增加50%以上就触发警报"),
+    39: ("成长断层", "Tₙ/Tₙ₋₁ > 1.5", "相邻等级停留时间增长超过 50% 就触发警报"),
     40: ("月度通胀", "通胀率=(本月均值−上月均值)/上月均值", "同一玩家口径下比较相邻月份均值"),
     41: ("饱和属性", "属性=上限×(1−e⁻ᵏˡᵉᵛᵉˡ)", "前期增长快，后期无限接近但不越过上限"),
     42: ("选择率抑制", "系数=1/(1+0.1×选择率)", "本式把选择率按0–100个百分点输入；热门路线只会被压低"),
@@ -195,17 +195,17 @@ SPEC_ROWS: tuple[tuple[str, tuple[FormulaRef, ...], str, str, str, str, str, str
     ("experience-models", (1, 2, 3, 4), "四种经验模型怎么越长越快", "线性、二次、三次和指数经验增长形状的归一化对比", "各模型1→50级归一为0–100%；面板内写出完整教学参数，只比较形状。", "线性最容易预期；多项式和指数越到后期越敏感，参数选择比函数名字更重要。", "四个小图纵轴都是自身区间的进度；比较弯曲形状，不比较绝对高度或斜率。", "small-multiples"),
     ("piecewise-experience", (5,), "分段经验原式藏着两次断层", "分段经验在10、30、60级附近的数值与跳变", "严格按正文原式计算；60级后的const没有给值，因此只画到60级。", "10→11级从1000跳到2650，30→31级反而从34000降到21150，都会制造体验断层。", "顺着折线看等级边界，空心和实心点不在同一高度就表示发生跳变。", "line"),
     ("attribute-growth", (6, 9, 10, 11), "四种属性成长的手感差异", "线性、幂次、自然对数和平方根属性成长形状的归一化对比", "各模型1→60级归一为0–100%；面板内写出完整教学参数与ln底数口径。", "线性稳定，幂次后期加速，对数和根号持续增长但越来越慢；对数没有有限上限。", "四个小图纵轴都是自身区间的进度；比较弯曲形状，不比较绝对高度或斜率。", "small-multiples"),
-    ("milestone-growth", (7, 8), "里程碑成长的公式与示例表不一致", "累加成长在普通等级和里程碑等级的阶梯差异", "普通成长=10、里程碑奖励=50；同时画原公式的替代规则和示例表的相加规则。", "同一个10级节点，按原公式只加50，按示例表会加60，必须先统一口径。", "看每一级柱子的高度，再看累计阶梯；里程碑处两种规则会分叉。", "step"),
+    ("milestone-growth", (7, 8), "里程碑成长的公式与示例表不一致", "累加成长在普通等级和里程碑等级的阶梯差异", "普通成长=10、里程碑奖励=50；同时画原公式的替代规则和示例表的相加规则。", "同一个10级节点，按原公式只加50，按示例表会加60，必须先统一口径。", "蓝实线在里程碑等级只加奖励，红虚线还加普通成长。看两条线从几级开始分开。", "step"),
     ("attribute-bonus-order", (12,), "属性加成顺序是一条流水线", "基础值、固定加成、百分比和特殊乘区逐步计算最终属性", "示例：基础100、固定20、百分比50%、特殊乘区1.2，最终为216。", "加法项先合并，再依次乘百分比和独立乘区；换顺序会改变结果。", "从左到右跟着箭头，每一格写出这一阶段的数值和运算。", "flow"),
     ("enhancement-investment", (13, 14, "14A"), "强化越深：成功率下降、成本跳涨、收益过线减半", "强化成功率、五级成本档位和属性软上限三联图", "P0=100%、lambda=0.12、基础成本100、软上限100；均为教学参数。", "按原式第5级就涨价；软上限后每多投2点只生效1点，成功率则连续下降。", "分别看三块：概率往下、成本向上跳、实际属性在阈值后变平。", "triple"),
-    ("weighted-power", (15,), "加权战力是一张贡献账单", "多项属性按权重换算后的战力贡献堆叠条", "使用正文典型权重和示例属性；每块长度表示战力贡献而非原始属性。", "权重先解决量纲，再把贡献相加；总战力高不代表每项都强。", "先读每个彩色块内的贡献，再看所有块拼出的总战力。", "stacked"),
+    ("weighted-power", (15,), "加权战力是一张贡献账单", "多项属性按权重换算后的战力贡献堆叠条", "使用正文典型权重和示例属性；每块长度表示战力贡献而非原始属性。", "权重先解决量纲，再把贡献相加；总战力高不代表每项都强。", "上方图例列出每项贡献。对照颜色，看哪项占得最长，再核对它们的总和。", "stacked"),
     ("synergy-effect-power", (16, 17), "协同和特效需要单独估值", "暴击协同热力图与特效期望战力的概率频率网格", "暴击率按0–1、暴伤按总倍率输入；特效频率按每分钟次数输入。", "两个公式都依赖口径：百分比、倍率或时间单位写错，战力会成倍偏离。", "左边找攻击与暴击组合，右边找概率与频率交叉格；格内数字才是估值。", "heatmap-pair"),
     ("combat-match-score", (18, 19), "实战修正与匹配评分解决不同问题", "战力依次乘无量纲实战系数与复合匹配分贡献的双面板", "实战示例100×0.9×1.2×0.8=86.4；匹配四项先统一成0–100分。", "实战模型解释‘为什么同战力表现不同’，匹配模型决定‘谁应该遇见谁’。", "左边按顺序核对基础战力和三个无量纲系数，右边看四项权重如何拼成匹配分。", "dual"),
     ("power-compression", ("20A", 20), "压缩绝对大数，再看相对位置", "对数压缩和服务器均值归一化的双面板", "旧战力必须大于0；相对战力以服务器平均值为10000。", "对数压缩缩小绝对差距，相对战力保留玩家相对服务器平均的位置。", "左图看旧数值如何被压扁，右图看个人÷平均后的相对刻度。", "dual-line"),
     ("breakthrough-attribute", (21,), "突破次数和超出等级是两个乘区", "不同突破次数下超出等级与属性倍率的关系", "基础属性归一为100；对比0–5次突破、超出0–20级。", "突破次数抬高整条线，超出等级继续按每级1%放大，两者会相乘。", "先选突破次数，再沿超出等级向右；纵轴读最终属性。", "family-line"),
     ("rebirth-loop", (22, 23, 24), "转生把阶梯点数、累积收益和经验加速串成循环", "转生等级点数、累计收益和经验倍率三联图", "成就点设为0、基础收益100；经验倍率严格按原式且不加上限。", "更高等级给更多转生点，更多转生又加快下轮经验；原式的收益和速度都会持续扩大。", "按左→中→右阅读：本轮带回多少点、累计多少收益、下轮快多少。", "triple"),
     ("material-demand", (25,), "每次翻倍很快变成材料墙", "第1到第8次突破的指数材料需求柱状图", "基础需求=20；每次需求是上一次的2倍。", "第5次需要320，是第1次的16倍；若产出不跟着增长，周期会迅速拉长。", "柱子每向右一格应翻倍；顶部数字就是本次材料需求。", "bar"),
-    ("pokemon-stats", (26, 27, 28), "宝可梦属性由哪些数值共同组成", "非HP、HP属性随等级变化及差异来源分解", "示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。", "HP比非HP多等级与10点常数；种族、个体和努力值的影响还会被等级、性格与取整改变。", "先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。", "combo"),
+    ("pokemon-stats", (26, 27, 28), "宝可梦属性由哪些数值共同组成", "非HP、HP属性随等级变化及差异来源分解", "示例固定种族值100、IV31、EV252、性格1.0；差异公式标明为近似。", "本例的核心项相同、性格修正为 1，HP 比非 HP 多“等级 + 5”点。到 100 级，两者相差 105 点。", "先看两条等级曲线，再看右侧贡献条说明同级差异来自哪里。", "combo"),
     ("genshin-investment", (29, 30), "突破收益与体力成本必须用同一口径", "等级系数和突破加成的攻击构成与原石换体力流程", "攻击图使用教学系数；原石图把总需求和单次刷新分开列单位。", "攻击是乘法成长加固定突破值；正文原石式若再乘刷新次数会重复计算总需求。", "左边看攻击构成，右边沿体力→刷新→原石的单位链检查是否重复。", "dual"),
     ("mmo-growth", (31, 32), "MMO后段经验和版本属性都在加速", "MMO等级经验与每版本三倍属性膨胀的双面板", "经验图假设30级前条件乘区为1；版本n从0开始计算。", "31级后经验额外加速；每版本3倍会在少数版本内把属性推到天文数字。", "两图横轴含义不同：左是等级，右是版本；只比较各自的膨胀速度。", "dual-line"),
     ("level-stat-squish", (33, 34), "压等级和压属性不是同一种映射", "旧等级到新等级的阶梯映射与属性0.3次幂压缩", "等级范围1–120；属性图取k=100作为可见的教学标定。", "等级压缩因向上取整形成阶梯；属性幂压缩保持次序但大幅缩小比例。", "左图看多个旧等级落到同一级，右图看大属性之间的距离被压近。", "dual-line"),
@@ -602,11 +602,12 @@ def _bar_panel(
     *,
     colors: tuple[str, ...] = COLORS,
     threshold: float | None = None,
+    compact_labels: bool = False,
 ) -> None:
     x, y, width, height = box
     canvas._rect(x, y, width, height, fill="#FBFDFF", stroke=GRID, radius=9)
     canvas._text(x + 10, y + 16, title, size=10.5, weight=750, fill=INK, data_role="panel-title")
-    plot_left, plot_right = x + 30, x + width - 10
+    plot_left, plot_right = x + (10 if compact_labels else 30), x + width - 10
     plot_top, plot_bottom = y + 30, y + height - 30
     top_value = max([*values, threshold or 0]) * 1.12 or 1
     sy = _scale((0, top_value), (plot_bottom, plot_top))
@@ -633,6 +634,8 @@ def _bar_panel(
         value_text = f"{value:g}"
         value_y = top_y - 4
         backdrop_width = max(18, len(value_text) * 7 + 8)
+        if compact_labels:
+            backdrop_width = min(step, backdrop_width)
         canvas._group_start(data_role="bar-value-label", data_value=value_text)
         canvas._rect(
             center - backdrop_width / 2,
@@ -653,6 +656,8 @@ def _stacked_panel(
     box: tuple[float, float, float, float],
     title: str,
     components: list[tuple[str, float, str]],
+    *,
+    compact_legend: bool = False,
 ) -> None:
     x, y, width, height = box
     canvas._rect(x, y, width, height, fill="#FBFDFF", stroke=GRID, radius=9)
@@ -668,6 +673,9 @@ def _stacked_panel(
     legend_columns = max(1, min(len(components), int((width - 28) // widest_legend)))
     legend_rows = math.ceil(len(components) / legend_columns)
     legend_cell_width = (width - 28) / legend_columns
+    value_offset = legend_cell_width - 8
+    if compact_legend:
+        value_offset = min(value_offset, widest_legend + 12)
     for index, (label, value, color) in enumerate(components):
         row, column = divmod(index, legend_columns)
         legend_x = x + 14 + column * legend_cell_width
@@ -688,7 +696,7 @@ def _stacked_panel(
             data_role="stacked-component-label",
         )
         canvas._text(
-            legend_x + legend_cell_width - 8,
+            legend_x + value_offset,
             legend_y,
             f"{value:g}",
             size=10,
@@ -870,6 +878,10 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
             ("31–60级", CORAL, "3 5", [(level, piecewise_experience(level)) for level in range(31, 61)]),
         ]
         sx, sy = _line_panel(canvas, box, "按原式分段（纵轴压缩到0–90k）", segments, x_range=(1, 60), y_range=(0, 90_000), x_label="等级", y_label="经验")
+        for level, color in ((11, TEAL), (31, CORAL)):
+            canvas._circle(sx(level), sy(piecewise_experience(level)), 3.5, fill=color, data_role="segment-start")
+            canvas._text(sx(level - 0.5), sy(0) + 23, f"{level - 1}→{level}", size=10,
+                         weight=700, anchor="middle", data_role="segment-boundary")
         _callout(canvas, (sx(10), sy(1_000)), (sx(12), sy(20_000)), "10→11：1000 跳到 2650")
         _callout(canvas, (sx(30), sy(34_000)), (sx(34), sy(50_000)), "30→31：34000 反降到 21150", color=GOLD)
 
@@ -921,7 +933,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
 
     elif slug == "enhancement-investment":
         boxes = _panel_boxes(3)
-        sx1, sy1 = _line_panel(canvas, boxes[0], "成功率连续下降", [("公式13", BLUE, None, _sample(1, 20, 40, lambda n: enhancement_probability(100, 0.12, n)))], x_label="尝试次数", y_label="%")
+        sx1, sy1 = _line_panel(canvas, boxes[0], "强化成功率（%）", [("公式13", BLUE, None, _sample(1, 20, 40, lambda n: enhancement_probability(100, 0.12, n)))], y_range=(0, 100), x_label="尝试次数")
         tier_colors = ("#8DBAF8",) * 4 + (BLUE,) * 5 + ("#1558A6",)
         _bar_panel(
             canvas,
@@ -930,6 +942,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
             [str(n) for n in range(1, 11)],
             [step_cost(100, n) for n in range(1, 11)],
             colors=tier_colors,
+            compact_labels=True,
         )
         sx3, sy3 = _line_panel(canvas, boxes[2], "软上限后斜率减半", [("原始值", GRID, "3 5", [(v, v) for v in range(0, 201, 10)]), ("实际值", CORAL, None, [(v, soft_cap(v, threshold=100)) for v in range(0, 201, 10)])], x_range=(0, 200), y_range=(0, 200), x_label="原始值")
         _callout(canvas, (sx1(1), sy1(enhancement_probability(100, 0.12, 1))), (boxes[0][0] + 12, boxes[0][1] + 92), "第1次已衰减", color=BLUE)
@@ -941,7 +954,11 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
             if slug == "weighted-power"
             else [("ATK", 2_000, BLUE), ("DEF", 1_200, TEAL), ("HP", 2_000, CORAL), ("暴击", 600, GOLD), ("暴伤", 1_500, COLORS[4])]
         )
-        _stacked_panel(canvas, _panel_boxes(1)[0], "每项已经乘过自己的权重", components)
+        _stacked_panel(canvas, _panel_boxes(1)[0], "每项已经乘过自己的权重", components, compact_legend=True)
+        if slug == "weighted-power":
+            x, y, _, _ = _panel_boxes(1)[0]
+            canvas._text(x + 28, y + 176, "攻击 1000 × 1  +  防御 500 × 0.8  +  生命 5000 × 0.1  +  速度 80 × 5  =  2300 战力",
+                         size=13, fill=INK, weight=650)
 
     elif slug == "synergy-effect-power":
         boxes = _panel_boxes(2)
@@ -982,7 +999,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
             "100×0.9×1.2×0.8=86.4",
             [("基础战力", "100"), ("职业", "×0.9"), ("操作", "×1.2"), ("适配", "×0.8"), ("结果", "86.4")],
         )
-        _stacked_panel(canvas, boxes[1], "匹配分贡献（四项都先归一到100）", [("战力40", 40, BLUE), ("段位30", 30, TEAL), ("胜率20", 20, CORAL), ("近期10", 10, GOLD)])
+        _stacked_panel(canvas, boxes[1], "匹配分贡献（四项都先归一到100）", [("战力40", 40, BLUE), ("段位30", 30, TEAL), ("胜率20", 20, CORAL), ("近期10", 10, GOLD)], compact_legend=True)
 
     elif slug == "power-compression":
         boxes = _panel_boxes(2)
@@ -1017,11 +1034,11 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
         hp = lambda level: math.floor(core * level / 100 + level + 10)
         _line_panel(canvas, boxes[0], "非HP属性", [("公式26", BLUE, None, [(level, non_hp(level)) for level in range(1, 101)])], x_range=(1, 100), y_range=(0, 310), x_label="等级")
         _line_panel(canvas, boxes[1], "HP属性", [("公式27", TEAL, "10 6", [(level, hp(level)) for level in range(1, 101)])], x_range=(1, 100), y_range=(0, 410), x_label="等级")
-        _stacked_panel(canvas, boxes[2], "100级近似差异来源", [("种族×2", 200, CORAL), ("IV", 31, GOLD), ("EV÷4", 63, COLORS[4])])
+        _stacked_panel(canvas, boxes[2], "100级近似差异来源", [("种族×2", 200, CORAL), ("IV", 31, GOLD), ("EV÷4", 63, COLORS[4])], compact_legend=True)
 
     elif slug == "genshin-investment":
         boxes = _panel_boxes(2)
-        _stacked_panel(canvas, boxes[0], "攻击构成示例", [("基础×等级", 800, BLUE), ("突破加成", 120, CORAL)])
+        _stacked_panel(canvas, boxes[0], "攻击构成示例", [("基础×等级", 800, BLUE), ("突破加成", 120, CORAL)], compact_legend=True)
         _flow_panel(canvas, boxes[1], "单位链：总需求不应再乘刷新次数", [("体力需求", "1800体力"), ("除以180", "10组"), ("乘160", "1600原石")])
 
     elif slug == "mmo-growth":
@@ -1037,7 +1054,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
     elif slug == "level-stat-squish":
         boxes = _panel_boxes(2)
         sx1, sy1 = _line_panel(canvas, boxes[0], "等级压缩（向上取整）", [("公式33", BLUE, "10 6", [(level, math.ceil(level / 120 * 50)) for level in range(1, 121)])], x_range=(1, 120), y_range=(0, 52), x_label="旧等级")
-        sx2, sy2 = _line_panel(canvas, boxes[1], "属性0.3次幂（k=100）", [("公式34", TEAL, "3 5", _sample(1, 1_000_000, 80, lambda value: value**0.3 * 100))], x_range=(1, 1_000_000), x_label="旧属性")
+        sx2, sy2 = _line_panel(canvas, boxes[1], "属性0.3次幂（k=100）", [("公式34", TEAL, "3 5", _sample(1, 1_000_000, 80, lambda value: value**0.3 * 100))], x_range=(1, 1_000_000), y_range=(0, 7_000), x_label="旧属性")
         _callout(canvas, (sx1(120), sy1(50)), (boxes[0][0] + 8, boxes[0][1] + 90), "120级 → 50级")
         _callout(canvas, (sx2(1_000_000), sy2(1_000_000**0.3 * 100)), (boxes[1][0] + 8, boxes[1][1] + 90), "100万被压成约6310", color=TEAL)
 
@@ -1062,7 +1079,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
 
     elif slug == "inflation-control":
         boxes = _panel_boxes(2)
-        _bar_panel(canvas, boxes[0], "月度通胀率", ["1月", "2月", "3月", "4月", "5月"], [4, 6, 9, 16, 7], threshold=10)
+        _bar_panel(canvas, boxes[0], "月度通胀率（%）", ["1月", "2月", "3月", "4月", "5月"], [4, 6, 9, 16, 7], threshold=10)
         rate = math.log(2) / 10
         sx2, sy2 = _line_panel(canvas, boxes[1], "上限1000，10级到一半", [("公式41", BLUE, "10 6", _sample(0, 60, 80, lambda level: saturated_attribute(1_000, rate, level)))], x_range=(0, 60), y_range=(0, 1_050), x_label="等级")
         _callout(canvas, (boxes[0][0] + boxes[0][2] * 0.72, boxes[0][1] + 62), (boxes[0][0] + 8, boxes[0][1] + 92), "4月16%越过警戒线")
@@ -1072,7 +1089,7 @@ def render_chapter2_chart(spec: ChartSpec) -> str:
         box = _panel_boxes(1)[0]
         pct_points = [(pct, choice_suppression(pct)) for pct in range(0, 101, 2)]
         fraction = [(pct, choice_suppression(pct / 100)) for pct in range(0, 101, 2)]
-        sx, sy = _line_panel(canvas, box, "同一个显示选择率，两种输入口径", [("按百分点0–100", CORAL, None, pct_points), ("按比例0–1", BLUE, "10 6", fraction)], x_range=(0, 100), y_range=(0, 1.05), x_label="显示选择率（%）", y_label="系数")
+        sx, sy = _line_panel(canvas, box, "同一选择率，两种输入方式得到的抑制系数", [("按百分点0–100", CORAL, None, pct_points), ("按比例0–1", BLUE, "10 6", fraction)], x_range=(0, 100), y_range=(0, 1.05), x_label="显示选择率（%）")
         _callout(canvas, (sx(50), sy(choice_suppression(50))), (sx(10), sy(0.65)), "50%：输入50→0.167；输入0.5→0.952")
 
     elif slug == "reward-cadence":
@@ -1213,8 +1230,6 @@ def _insertion_point(
     html_mode: bool,
 ) -> int:
     anchor_end = _chart_anchor_end(document, matches, spec, html_mode=html_mode)
-    if spec.slug in _EXERCISE_SLUGS:
-        return _find_required_boundary(document, "</details>", anchor_end, spec.slug)
     if html_mode:
         closing_tag = _HTML_LIST_HOST_SLUGS.get(spec.slug)
         if closing_tag is not None:
@@ -1251,16 +1266,25 @@ def _replace_existing_figure(document: str, spec: ChartSpec) -> str:
     return refreshed
 
 
+def remove_answer_figures(document: str) -> str:
+    """Keep the standalone exercise SVGs, but leave in-chapter rendering to the live labs."""
+    return re.sub(
+        r'<!-- formula-chart:exercise-[\w-]+ -->\s*<figure\b.*?</figure>\n?',
+        '', document, flags=re.DOTALL,
+    )
+
+
 def inject_formula_figures(document: str, *, html_mode: bool) -> str:
-    """Insert all Chapter 2 charts at semantic reading boundaries.
+    """Insert the Chapter 2 body charts at semantic reading boundaries.
 
     Display-formula signatures and the two explicit inline/text anchors are
     validated before any content is changed. Existing figures are refreshed
     in place, so repeated generation is byte-stable.
     """
 
+    document = remove_answer_figures(document)
     matches = _chapter_formula_matches(document, html_mode=html_mode)
-    specs = list(chapter2_chart_specs())
+    specs = [spec for spec in chapter2_chart_specs() if spec.slug not in _EXERCISE_SLUGS]
     missing = [spec for spec in specs if f"<!-- formula-chart:{spec.slug} -->" not in document]
     insertion_jobs = [
         (_insertion_point(document, matches, spec, html_mode=html_mode), spec)
@@ -1339,7 +1363,7 @@ def main(argv: list[str] | None = None) -> int:
             serialized_cache = json.dumps(cache_data, ensure_ascii=True, indent=2) + "\n"
         arguments.markdown.write_text(injected_markdown, encoding="utf-8")
         arguments.html.write_text(injected_html, encoding="utf-8")
-        print(f"Injected {len(chapter2_chart_specs())} chart figures into Markdown and HTML.")
+        print(f"Injected {injected_html.count('<!-- formula-chart:')} chart figures into Markdown and HTML.")
         if arguments.cache is not None and serialized_cache is not None:
             arguments.cache.write_text(serialized_cache, encoding="utf-8")
             print(f"Synchronized {CHAPTER_CONFIG.cache_key} in {arguments.cache}.")

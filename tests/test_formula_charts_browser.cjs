@@ -674,9 +674,12 @@ const chapterScenarios = [
         key: 'chapter2',
         pageName: 'chapter2.html',
         assetSubdir: 'chapter2',
-        figureCount: 27,
-        frameCount: 16,
-        imageCount: 11,
+        svgCount: 27, // Four standalone exercise SVGs have live in-chapter counterparts.
+        figureCount: 23,
+        frameCount: 13,
+        imageCount: 10,
+        strictMarkerTextCollisions: true,
+        strictTooltipTextCollisions: true,
         firstGraphic: 'img',
         noXAxis: null,
         xAxisCounts: {

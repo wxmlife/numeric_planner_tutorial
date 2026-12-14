@@ -90,7 +90,7 @@
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <rect x="100" y="248" width="382" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
-  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">月度通胀率</text>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">月度通胀率（%）</text>
   <line x1="130" y1="474" x2="472" y2="474" stroke="#14213D" stroke-width="1.1"/>
   <line x1="130" y1="364.625" x2="472" y2="364.625" stroke="#F16B5B" stroke-width="1.7" stroke-dasharray="6 4" data-role="threshold-line"/>
   <text x="472" y="360.625" font-size="10" font-weight="700" fill="#F16B5B" text-anchor="end">警戒 10</text>

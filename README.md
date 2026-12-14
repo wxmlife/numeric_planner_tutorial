@@ -6,12 +6,15 @@
 - [教程目录](index.md)
 - [第一章：战斗数值系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html)
 - [第一章互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#_3) · [第 5 题护甲对决](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-5)
+- [进入第二章的 8 道互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#29) · [第 1 题 · 调出 30 天满级曲线](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-1)
 - [第五章：游戏经济系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter5.html)
 - [第六章：抽卡与掉落系统](https://wxmlife.github.io/numeric_planner_tutorial/chapter6.html)
 
 本项目基于 [zsc/numeric_planner_tutorial](https://github.com/zsc/numeric_planner_tutorial)，保留原项目历史，并加入第一至第六章的公式图解与交互学习内容。第六章包含独立抽取、PRD、软硬保底、指定 UP、掉落收益和收入假设六种调参练习，可同时观察理论结果与玩家体验。
 
 第一章的 8 道习题都能在题目下方看图试算、调参和回放。以[第 1 题](https://wxmlife.github.io/numeric_planner_tutorial/chapter1.html#exercise-1)为例，先看伤害曲线，再选一档防御比较两种模型的柱高，换个模型试打，最后展开参考答案核对推导。
+
+第二章 8 道练习各有两张联动图。读者可以逐日升级、领取突破材料、调整路线和转生收益，也能比较普通玩家与付费玩家的进度。维护者更改第二章成长模型后，在项目根目录执行 `python3 tools/generate_chapter2_growth_labs.py`，用本机 Node.js 同步初始图形、章节和缓存。
 
 ## 本地阅读
 

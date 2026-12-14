@@ -232,7 +232,7 @@ $$\text{Attr}_n = \text{Base} \times (1 + \alpha \times n^{\beta})$$
 
 其中 $\alpha$ 控制增长幅度，$\beta$ 控制曲线形状（通常1.5-2.5）
 
-**对数成长**（前期快后期慢，带上限）：
+**对数成长**（前期快后期慢，无固定上限）：
 $$\text{Attr}_n = \text{Base} + k \times \log(1 + \gamma \times n)$$
 
 **平方根成长**（递减收益）：
@@ -1322,33 +1322,44 @@ $$\text{下次奖励时间} = T_{base} \times (1 + 0.1 \times \sqrt{\text{当前
 
 ## 2.9 练习题
 
-本章练习题分为基础题和挑战题两部分，旨在帮助读者巩固角色成长系统的设计原理并提升实践能力。
+先猜结果，再看图调参。试算时可以只填一格，回放时可以逐步前进或拖动进度条。最后展开参考答案，核对自己的推导。开放题允许多种方案，实验室会单独说明示例的检查条件。
+
+<!-- growth-links -->
+[1 经验曲线](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-1) · [2 属性成长](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-2) · [3 战力权重](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-3) · [4 突破材料](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-4) · [5 长期成长](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-5) · [6 路线平衡](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-6) · [7 转生收益](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-7) · [8 成长诊断](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-8)
+<!-- /growth-links -->
 
 ### 基础题（理解与应用）
 
 #### 题目1：经验曲线设计
 某休闲RPG计划设置50级等级上限，目标让普通玩家在30天内达到满级，每日游戏时间2小时。请设计一个合理的经验需求曲线。
 
+<!-- growth-lab:1 -->
+[在第二章调参、试算和回放 · 经验曲线](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-1)
+<!-- /growth-lab -->
+
 **提示**：考虑前期留存和后期延长的平衡。
 
 <details>
 <summary>参考答案</summary>
 
-使用分段函数设计：
-- 1-10级：线性增长，每级需要 $100 \times n$ 经验
-- 11-30级：二次增长，每级需要 $50 \times n^2$ 经验  
-- 31-50级：指数增长，每级需要 $1000 \times 1.15^{n-30}$ 经验
+一种做法是先定每日经验，再反推 49 次升级需要多少经验。角色从 1 级开始，每天玩 2 小时，每小时拿 6300 经验。30 天的总预算是 30 × 2 × 6300 = 378000 经验。
 
-时间分配：
-- 1-10级：2小时（首日完成）
-- 11-30级：20小时（10天）
-- 31-50级：38小时（19天）
+设 L 是升级前的等级。每次所需经验为 600 + 200 × (L − 1) + 540 × max(0, L − 29)。前 29 次每次比上次多 200 经验，从 30 级升 31 级起，每次比上次多 740 经验。
 
-每小时经验获取：当前等级 × 100
+先看第一天。前 9 次升级合计 9 × 600 + 200 × (0 + … + 8) = 12600，正好升到 10 级。
+
+再看全程。49 次共需 49 × 600 + 200 × 1176 + 540 × 210 = 378000 经验。其中 1176 是 0 到 48 的和，210 是 1 到 20 的和。经验可以结转，满级时间正好是 60 小时，也就是第 30 天。
+
+这只是一组可行参数。要让前期升级更快，可以降低起步值，再调高后期增量，观察玩家在哪些天升不了一级。
+
 </details>
 
 #### 题目2：属性成长计算
 某角色基础攻击力100，每级成长20点，在20级、40级、60级有突破，突破分别提供+50、+100、+200额外攻击力。装备提供30%攻击力加成。计算60级时的最终攻击力。
+
+<!-- growth-lab:2 -->
+[在第二章调参、试算和回放 · 属性成长](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-2)
+<!-- /growth-lab -->
 
 **提示**：注意计算顺序。
 
@@ -1368,6 +1379,10 @@ $$\text{下次奖励时间} = T_{base} \times (1 + 0.1 \times \sqrt{\text{当前
 #### 题目3：战力权重设计
 设计一个战力计算公式，包含以下属性：攻击力、防御力、生命值、暴击率、暴击伤害。要求战力数值在1000-100000之间。
 
+<!-- growth-lab:3 -->
+[在第二章调参、试算和回放 · 战力权重](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-3)
+<!-- /growth-lab -->
+
 **提示**：考虑不同属性的价值差异。
 
 <details>
@@ -1384,41 +1399,36 @@ $$CP = ATK \times 1.0 + DEF \times 0.8 + HP \times 0.1 + CritRate \times 2000 + 
 - 暴击伤害：150% → 1500战力
 - 总战力：7300
 
-该公式确保早期角色约1000-5000战力，后期可达50000-100000。
+同一组权重代入题下的初期和后期样本，得到 2180 和 74000。三个样本都在要求的区间内。还要用实际属性上下界复查，不能据此保证所有角色都符合。改动权重只会改变面板评分，训练场的十击伤害不会随之改变。
 
-<!-- formula-chart:exercise-weighted-power -->
-<figure class="formula-chart" data-formulas="44">
-  <a class="formula-chart__link" href="assets/formula-charts/chapter2/exercise-weighted-power.svg" target="_blank" rel="noopener" aria-describedby="formula-chart-caption-exercise-weighted-power" aria-label="打开大图：练习答案的7300战力从哪里来">
-    <img src="assets/formula-charts/chapter2/exercise-weighted-power.svg" alt="五维属性在练习角色战力中的贡献堆叠条" width="960" height="680" loading="lazy" decoding="async">
-  </a>
-  <figcaption id="formula-chart-caption-exercise-weighted-power"><span>公式图解</span>暴击率按0.30、暴伤按1.50代入；使用答案给出的角色数值。</figcaption>
-</figure>
 </details>
 
 #### 题目4：突破材料规划
 设计一个5次突破的材料需求方案，保证玩家平均每周可完成一次突破（前期），后期逐渐放缓。
+
+<!-- growth-lab:4 -->
+[在第二章调参、试算和回放 · 突破材料](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-4)
+<!-- /growth-lab -->
 
 **提示**：考虑材料获取的时间门限制。
 
 <details>
 <summary>参考答案</summary>
 
-材料需求设计：
-```
-突破次数  普通材料  稀有材料  史诗材料  获取天数
-1        20       5        0        3
-2        40       10       1        5
-3        80       20       3        7
-4        160      40       5        14
-5        320      80       10       21
-```
+先把前期定义为前三次突破，每次相隔 6 到 8 天，三次共 21 天。初始背包为空，每天领 10 个普通和 2 个稀有材料，每逢偶数日再领 1 个史诗材料。当天领取后扣除本次消耗，剩余材料留到下次。
 
-每日产出设定：
-- 普通材料：10-15个/天
-- 稀有材料：2-3个/天
-- 史诗材料：0.5个/天（副本限制）
+| 次数 | 普通 | 稀有 | 史诗 | 完成日 | 间隔 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 60 | 10 | 1 | 6 | 6 天 |
+| 2 | 60 | 16 | 3 | 13 | 7 天 |
+| 3 | 70 | 16 | 5 | 21 | 8 天 |
+| 4 | 90 | 18 | 7 | 32 | 11 天 |
+| 5 | 120 | 22 | 8 | 48 | 16 天 |
 
-这样保证前3次突破在2周内完成，后2次需要1个月。
+逐列累加消耗。普通总量除以 10、稀有总量除以 2，分别向上取整。史诗总量乘 2，取这三个日期中最晚的一天。
+
+例如第三次累计要 190 个普通、42 个稀有和 9 个史诗，分别在第 19、21、18 天凑齐，所以第 21 天才能突破。最后两次的瓶颈换成了史诗材料，等待时间拉长到 11 天和 16 天。
+
 </details>
 
 ### 挑战题（设计与优化）
@@ -1426,41 +1436,25 @@ $$CP = ATK \times 1.0 + DEF \times 0.8 + HP \times 0.1 + CritRate \times 2000 + 
 #### 题目5：防通胀等级系统
 设计一个可以无限扩展但不会数值通胀的等级系统。要求支持持续运营5年以上，每3个月开放一次等级上限。
 
+<!-- growth-lab:5 -->
+[在第二章调参、试算和回放 · 长期成长](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-5)
+<!-- /growth-lab -->
+
 **提示**：考虑对数增长或软上限机制。
 
 <details>
 <summary>参考答案</summary>
 
-核心设计：
+先算有效等级，再把有效等级代入下式。
 
-1. **对数增长模型**：
 $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$
 
-2. **软上限递减**：
-- 1-100级：100%效率
-- 101-200级：50%效率  
-- 201-300级：25%效率
-- 301+级：10%效率
+前 100 级全部计入。第 101 至 200 级每级计 0.5 级，第 201 至 300 级每级计 0.25 级，再往后每级计 0.1 级。
 
-3. **横向扩展**：
-每个版本不只提升等级上限，还增加新的成长维度：
-- 1.0：基础等级
-- 2.0：觉醒等级（独立计算）
-- 3.0：共鸣等级（影响技能）
-- 4.0：超越等级（解锁特殊能力）
+设计版本奖励时，可以把一部分成长放在新技能和新玩法上。例如觉醒时解锁一个技能槽，共鸣时让玩家在两种技能效果中任选一种。
 
-4. **相对值显示**：
-战力显示为服务器排名百分比，而非绝对数值。
+对数增长仍然没有固定上限，分段效率要按每一段新增的等级计算。举例从 50 级起，每季度加 15 级，五年开放 20 次，等级上限达到 350。有效等级为 100 + 100 × 0.5 + 100 × 0.25 + 50 × 0.1 = 180。代入上面的对数公式，得到约 1278.75 点。再设 1400 点的硬上限，超过后让新等级提供技能选择或玩法解锁。把面板战力换成百分比排名，只改变了显示方式，控制实际属性还得靠成长规则。
 
-这种设计可以保证数值增长始终在可控范围内。
-
-<!-- formula-chart:exercise-log-growth -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="45">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-log-growth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-log-growth" title="交互图表：对数增长很慢，但并不等于有上限；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-log-growth"><span>公式图解</span>严格按答案原式计算，并用更长等级范围检验‘不会通胀’的说法。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-log-growth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 #### 题目6：动态平衡的多路线成长
@@ -1468,6 +1462,10 @@ $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$
 1. 每条路线有明显特色
 2. 可以中途切换但有成本
 3. 自动平衡机制防止某路线过强
+
+<!-- growth-lab:6 -->
+[在第二章调参、试算和回放 · 路线平衡](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-6)
+<!-- /growth-lab -->
 
 **提示**：参考MOBA游戏的动态平衡。
 
@@ -1499,15 +1497,10 @@ $$\text{实际属性} = 1000 \times \log_{10}(1 + \text{等级} \times 0.1)$$
 **动态平衡**：
 $$\text{路线加成} = 1 + \frac{0.3}{\text{选择率} + 0.5}$$
 
-当某路线选择率过高时，自动降低其加成。每周根据数据更新一次。
+每周按人数占比更新一次经验加成。以力量、敏捷、智力各有 60、30、10 人为例，经验倍率分别约为 1.273、1.375、1.500。冷门路线升级较快，是否在战斗中过强仍要实测。
 
-<!-- formula-chart:exercise-route-balance -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="46">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-route-balance.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-route-balance" title="交互图表：冷门路线加成高，热门路线却没有被削弱；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-route-balance"><span>公式图解</span>选择率按0–1输入；0%时1.6倍，100%时仍为1.2倍。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-route-balance.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
+再看一次转线。30 级角色有 10000 路线经验、60000 金币和 2 块洗点石。第 1 天从力量转到智力，扣 30000 金币和 1 块石头，保留 8000 经验。当天再领 1000 × 1.5 经验，日终有 9500 经验。第 8 天才可再次转线。
+
 </details>
 
 #### 题目7：转生系统收益模型
@@ -1515,6 +1508,10 @@ $$\text{路线加成} = 1 + \frac{0.3}{\text{选择率} + 0.5}$$
 1. 每次转生都有明显提升感
 2. 不会导致新老玩家差距过大
 3. 第10次转生后仍有追求动力
+
+<!-- growth-lab:7 -->
+[在第二章调参、试算和回放 · 转生收益](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-7)
+<!-- /growth-lab -->
 
 **提示**：考虑递减收益和上限设计。
 
@@ -1526,7 +1523,7 @@ $$\text{路线加成} = 1 + \frac{0.3}{\text{选择率} + 0.5}$$
 **基础属性继承**：
 $$\text{继承率} = 0.1 + 0.05 \times \min(n, 10) - 0.01 \times \max(0, n-10)$$
 
-前10次每次+5%，之后递减。
+前 10 转每次加 5 个百分点，之后每次减 1 个百分点。原式在第 70 转为零，第 71 转起为负。模拟结算时另设 10% 的继承下限。
 
 **转生点数系统**：
 $$\text{点数} = 100 \times n + 50 \times n^2 / (n+5)$$
@@ -1549,15 +1546,8 @@ $$\text{点数} = 100 \times n + 50 \times n^2 / (n+5)$$
 PVP中转生差距压缩：
 $$\text{实际差距} = \sqrt{\text{转生差}} \times 10\%$$
 
-这样10转vs新手，属性差距控制在31.6%以内。
+按上式，10 转对新人的差距约为 31.62%。为限制更长期的差距，本例另设 35% 的对战上限。点数按累计值向下取整，转生时只发与上次的差额。第 10 转累计 1333 点，第 11 转累计 1478 点，因此新增 145 点。继承率从 60% 降到 59%，要结合点数能兑换的奖励，检验继续转生是否值得。
 
-<!-- formula-chart:exercise-rebirth -->
-<figure class="formula-chart formula-chart--interactive" data-formulas="47,48,49">
-  <div class="formula-chart__viewport">
-    <iframe class="formula-chart__frame" src="assets/formula-charts/chapter2/exercise-rebirth.svg" width="960" height="680" loading="lazy" aria-describedby="formula-chart-caption-exercise-rebirth" title="交互图表：转生收益的追求、衰减与差距控制；悬浮、按 Tab 聚焦或轻点圆点可查看关键说明"></iframe>
-  </div>
-  <figcaption id="formula-chart-caption-exercise-rebirth"><span>公式图解</span>转生次数画到80以暴露负继承；转生差只接受非负值。<a class="formula-chart__open" href="assets/formula-charts/chapter2/exercise-rebirth.svg" target="_blank" rel="noopener">单独打开图表</a></figcaption>
-</figure>
 </details>
 
 #### 题目8：成长系统问题诊断
@@ -1569,40 +1559,27 @@ $$\text{实际差距} = \sqrt{\text{转生差}} \times 10\%$$
 
 请分析问题原因并提出改进方案。
 
+<!-- growth-lab:8 -->
+[在第二章调参、试算和回放 · 成长诊断](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-8)
+<!-- /growth-lab -->
+
 **提示**：从多个角度分析数据异常。
 
 <details>
 <summary>参考答案</summary>
 
-**问题诊断**：
+同一组数据可以有多种解释。先把玩家按注册批次、活跃天数和付费情况分组，再安排一次只改一个因素的试验。
 
-1. **15级高流失**：
-- 可能原因：新手引导结束，难度突增
-- 验证方法：查看14-16级的任务完成率
-- 解决方案：增加过渡任务，调整难度曲线
+15 级流失率高出预期 20 个百分点。先查 14 到 16 级任务的失败次数和升级耗时。如果引导结束后经验需求突然增加，试加过渡任务，对比两个版本通过该关卡的人数。
 
-2. **30级留存低**：
-- 可能原因：内容重复，缺乏新鲜感
-- 验证方法：统计功能解锁间隔
-- 解决方案：30级开放新玩法系统
+30 级日留存低于预期 15 个百分点。统计玩家多久没有遇到新玩法。给试验组提前开放一个系统，对照次日回访和玩法参与率。
 
-3. **45级时长骤降**：
-- 可能原因：接近满级，目标缺失
-- 验证方法：查看45级玩家的活动参与率
-- 解决方案：引入转生或其他循环系统
+45 级后在线时长减半。先区分是目标做完了，还是玩家卡住了。对前一类玩家增加阶段目标，观察目标完成率和下一次上线时间。
 
-4. **付费差距过大**：
-- 可能原因：付费加速过强
-- 验证方法：对比付费/非付费经验获取
-- 解决方案：
-  * 限制每日付费加速上限
-  * 增加非付费追赶机制
-  * 引入经验获取软上限
+付费与非付费玩家相差 20 级。先按相同游玩时长比较经验来源，再分别测试限制付费加速、给落后玩家追赶加成。观察差距缩小的同时，检查两组玩家的升级节奏。
 
-**综合改进方案**：
-1. 重新设计15-35级experience curve，平滑过渡
-2. 每10级解锁重要功能，保持期待感
-3. 45级开启转生系统，提供新目标
-4. 调整付费加速上限为普通速度的2倍（原3-4倍）
-5. 增加全服经验活动，帮助落后玩家追赶
+用实验室复算一组进度。普通玩家从 10 级开始，付费玩家从 30 级开始。过渡任务抵消 100 点额外需求，付费倍率取 1.25，落后时追赶加成取 50%。30 级开放新玩法，45 级增加 2 个目标。普通玩家分别在第 4、14、24 天跨过 15、30、45 级，第 40 天两人分别为 70 和 80 级。
+
+上面的模拟只能验证进度和解锁时机。要判断流失率、留存率或在线时长是否改善，还要看真实对照组和试验组的数据。
+
 </details>

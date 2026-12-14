@@ -96,106 +96,105 @@
   </g>
   <rect x="82" y="230" width="812" height="292" rx="14" fill="#FFFFFF" stroke="#DDE5EE"/>
   <rect x="100" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
-  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">成功率连续下降</text>
+  <text x="110" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">强化成功率（%）</text>
   <line x1="134" y1="468" x2="338.667" y2="468" stroke="#DDE5EE" stroke-width="1"/>
   <text x="129" y="471" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">0</text>
   <line x1="134" y1="382" x2="338.667" y2="382" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">47.53</text>
+  <text x="129" y="385" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">50</text>
   <line x1="134" y1="296" x2="338.667" y2="296" stroke="#DDE5EE" stroke-width="1"/>
-  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">95.06</text>
+  <text x="129" y="299" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="y-axis-tick">100</text>
   <line x1="134" y1="468" x2="338.667" y2="468" stroke="#14213D" stroke-width="1.2"/>
   <line x1="134" y1="296" x2="134" y2="468" stroke="#14213D" stroke-width="1.2"/>
   <g data-role="line-series" data-series-name="公式13">
-  <polyline points="134,307.525 139.248,316.638 144.496,325.233 149.744,333.34 154.991,340.987 160.239,348.199 165.487,355.002 170.735,361.419 175.983,367.471 181.231,373.18 186.479,378.564 191.726,383.643 196.974,388.433 202.222,392.951 207.47,397.213 212.718,401.233 217.966,405.024 223.214,408.6 228.462,411.973 233.709,415.155 238.957,418.156 244.205,420.986 249.453,423.656 254.701,426.174 259.949,428.549 265.197,430.789 270.444,432.902 275.692,434.895 280.94,436.775 286.188,438.548 291.436,440.221 296.684,441.798 301.932,443.286 307.179,444.689 312.427,446.013 317.675,447.262 322.923,448.439 328.171,449.55 333.419,450.598 338.667,451.586" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="134,315.45 139.248,324.112 144.496,332.283 149.744,339.99 154.991,347.259 160.239,354.115 165.487,360.582 170.735,366.682 175.983,372.435 181.231,377.862 186.479,382.981 191.726,387.808 196.974,392.362 202.222,396.657 207.47,400.709 212.718,404.53 217.966,408.134 223.214,411.533 228.462,414.74 233.709,417.764 238.957,420.617 244.205,423.308 249.453,425.846 254.701,428.239 259.949,430.497 265.197,432.627 270.444,434.635 275.692,436.53 280.94,438.317 286.188,440.003 291.436,441.592 296.684,443.092 301.932,444.506 307.179,445.841 312.427,447.099 317.675,448.286 322.923,449.405 328.171,450.461 333.419,451.457 338.667,452.397" fill="none" stroke="#2F80ED" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
   <line x1="110" y1="280" x2="130" y2="280" stroke="#2F80ED" stroke-width="2.6"/>
   <text x="136" y="284" font-size="10" font-weight="700" fill="#1557A6" text-anchor="start" data-role="series-label">公式13</text>
   <text x="134" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="start" data-role="x-axis-tick">1</text>
   <text x="338.667" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">20</text>
   <text x="338.667" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">尝试次数</text>
-  <text x="138" y="308" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="start" data-role="y-axis-title">%</text>
   <rect x="362.667" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
   <text x="372.667" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">成本按5级跳档</text>
-  <line x1="392.667" y1="474" x2="603.333" y2="474" stroke="#14213D" stroke-width="1.1"/>
+  <line x1="372.667" y1="474" x2="603.333" y2="474" stroke="#14213D" stroke-width="1.1"/>
   <g data-role="bar-mark" data-label="1" data-value="100">
-  <rect x="396.669" y="396.222" width="13.061" height="77.778" rx="3" fill="#8DBAF8"/>
+  <rect x="377.049" y="396.222" width="14.301" height="77.778" rx="3" fill="#8DBAF8"/>
   <g data-role="bar-value-label" data-value="100">
-  <rect x="388.7" y="381.222" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="403.2" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
+  <rect x="372.667" y="381.222" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="384.2" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
   </g>
-  <text x="403.2" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1</text>
+  <text x="384.2" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">1</text>
   </g>
   <g data-role="bar-mark" data-label="2" data-value="100">
-  <rect x="417.736" y="396.222" width="13.061" height="77.778" rx="3" fill="#8DBAF8"/>
+  <rect x="400.116" y="396.222" width="14.301" height="77.778" rx="3" fill="#8DBAF8"/>
   <g data-role="bar-value-label" data-value="100">
-  <rect x="409.767" y="381.222" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="424.267" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
+  <rect x="395.733" y="381.222" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="407.267" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
   </g>
-  <text x="424.267" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">2</text>
+  <text x="407.267" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">2</text>
   </g>
   <g data-role="bar-mark" data-label="3" data-value="100">
-  <rect x="438.803" y="396.222" width="13.061" height="77.778" rx="3" fill="#8DBAF8"/>
+  <rect x="423.183" y="396.222" width="14.301" height="77.778" rx="3" fill="#8DBAF8"/>
   <g data-role="bar-value-label" data-value="100">
-  <rect x="430.833" y="381.222" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="445.333" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
+  <rect x="418.8" y="381.222" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="430.333" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
   </g>
-  <text x="445.333" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">3</text>
+  <text x="430.333" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">3</text>
   </g>
   <g data-role="bar-mark" data-label="4" data-value="100">
-  <rect x="459.869" y="396.222" width="13.061" height="77.778" rx="3" fill="#8DBAF8"/>
+  <rect x="446.249" y="396.222" width="14.301" height="77.778" rx="3" fill="#8DBAF8"/>
   <g data-role="bar-value-label" data-value="100">
-  <rect x="451.9" y="381.222" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="466.4" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
+  <rect x="441.867" y="381.222" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="453.4" y="392.222" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">100</text>
   </g>
-  <text x="466.4" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">4</text>
+  <text x="453.4" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">4</text>
   </g>
   <g data-role="bar-mark" data-label="5" data-value="150">
-  <rect x="480.936" y="357.333" width="13.061" height="116.667" rx="3" fill="#2F80ED"/>
+  <rect x="469.316" y="357.333" width="14.301" height="116.667" rx="3" fill="#2F80ED"/>
   <g data-role="bar-value-label" data-value="150">
-  <rect x="472.967" y="342.333" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="487.467" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
+  <rect x="464.933" y="342.333" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="476.467" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
   </g>
-  <text x="487.467" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">5</text>
+  <text x="476.467" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">5</text>
   </g>
   <g data-role="bar-mark" data-label="6" data-value="150">
-  <rect x="502.003" y="357.333" width="13.061" height="116.667" rx="3" fill="#2F80ED"/>
+  <rect x="492.383" y="357.333" width="14.301" height="116.667" rx="3" fill="#2F80ED"/>
   <g data-role="bar-value-label" data-value="150">
-  <rect x="494.033" y="342.333" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="508.533" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
+  <rect x="488" y="342.333" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="499.533" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
   </g>
-  <text x="508.533" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">6</text>
+  <text x="499.533" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">6</text>
   </g>
   <g data-role="bar-mark" data-label="7" data-value="150">
-  <rect x="523.069" y="357.333" width="13.061" height="116.667" rx="3" fill="#2F80ED"/>
+  <rect x="515.449" y="357.333" width="14.301" height="116.667" rx="3" fill="#2F80ED"/>
   <g data-role="bar-value-label" data-value="150">
-  <rect x="515.1" y="342.333" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="529.6" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
+  <rect x="511.067" y="342.333" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="522.6" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
   </g>
-  <text x="529.6" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">7</text>
+  <text x="522.6" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">7</text>
   </g>
   <g data-role="bar-mark" data-label="8" data-value="150">
-  <rect x="544.136" y="357.333" width="13.061" height="116.667" rx="3" fill="#2F80ED"/>
+  <rect x="538.516" y="357.333" width="14.301" height="116.667" rx="3" fill="#2F80ED"/>
   <g data-role="bar-value-label" data-value="150">
-  <rect x="536.167" y="342.333" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="550.667" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
+  <rect x="534.133" y="342.333" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="545.667" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
   </g>
-  <text x="550.667" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">8</text>
+  <text x="545.667" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">8</text>
   </g>
   <g data-role="bar-mark" data-label="9" data-value="150">
-  <rect x="565.203" y="357.333" width="13.061" height="116.667" rx="3" fill="#2F80ED"/>
+  <rect x="561.583" y="357.333" width="14.301" height="116.667" rx="3" fill="#2F80ED"/>
   <g data-role="bar-value-label" data-value="150">
-  <rect x="557.233" y="342.333" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="571.733" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
+  <rect x="557.2" y="342.333" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="568.733" y="353.333" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">150</text>
   </g>
-  <text x="571.733" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">9</text>
+  <text x="568.733" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">9</text>
   </g>
   <g data-role="bar-mark" data-label="10" data-value="225">
-  <rect x="586.269" y="299" width="13.061" height="175" rx="3" fill="#1558A6"/>
+  <rect x="584.649" y="299" width="14.301" height="175" rx="3" fill="#1558A6"/>
   <g data-role="bar-value-label" data-value="225">
-  <rect x="578.3" y="284" width="29" height="14" rx="4" fill="#FBFDFF"/>
-  <text x="592.8" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">225</text>
+  <rect x="580.267" y="284" width="23.067" height="14" rx="4" fill="#FBFDFF"/>
+  <text x="591.8" y="295" font-size="10" font-weight="700" fill="#5D6B82" text-anchor="middle" data-role="bar-value-text">225</text>
   </g>
-  <text x="592.8" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">10</text>
+  <text x="591.8" y="486" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="middle" data-role="x-axis-tick">10</text>
   </g>
   <rect x="625.333" y="248" width="250.667" height="256" rx="9" fill="#FBFDFF" stroke="#DDE5EE"/>
   <text x="635.333" y="264" font-size="10.5" font-weight="750" fill="#14213D" text-anchor="start" data-role="panel-title">软上限后斜率减半</text>
@@ -221,9 +220,9 @@
   <text x="864" y="481" font-size="10" font-weight="500" fill="#5D6B82" text-anchor="end" data-role="x-axis-tick">200</text>
   <text x="864" y="499" font-size="10" font-weight="650" fill="#5D6B82" text-anchor="end" data-role="x-axis-title">原始值</text>
   <g data-role="annotation-trigger" data-annotation-index="0" tabindex="0" role="button" aria-label="第1次已衰减">
-  <circle cx="134" cy="307.525" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
-  <circle cx="134" cy="307.525" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
-  <circle cx="134" cy="307.525" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
+  <circle cx="134" cy="315.45" r="22" fill="#FFFFFF" opacity="0.001" data-role="annotation-hit"/>
+  <circle cx="134" cy="315.45" r="10" fill="none" stroke="#2F80ED" stroke-width="2" opacity="0" data-role="annotation-focus-ring"/>
+  <circle cx="134" cy="315.45" r="4.5" fill="#FFFFFF" stroke="#2F80ED" stroke-width="3"/>
   <g data-role="annotation-tooltip" role="note">
   <rect x="112" y="317" width="94" height="30" rx="8" fill="#FFFFFF" stroke="#2F80ED"/>
   <text x="122" y="337" font-size="12" font-weight="700" fill="#1557A6" text-anchor="start">第1次已衰减</text>

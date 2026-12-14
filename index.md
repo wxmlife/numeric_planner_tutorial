@@ -35,6 +35,8 @@
 - 常见陷阱：伤害溢出、属性稀释、收益递减设计
 
 ### [第2章：角色成长与等级系统](chapter2.md)
+[进入第二章的 8 道互动练习](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#29) · [第 1 题 · 调出 30 天满级曲线](https://wxmlife.github.io/numeric_planner_tutorial/chapter2.html#exercise-1)
+
 **核心内容：** 经验曲线、属性成长、战力评分
 
 - 经验值曲线设计（多项式、指数、分段函数）
